@@ -40,8 +40,8 @@ export const research: Piece[] = [
     firstAuthor: true,
     language: 'Thai',
     summary:
-      'Payment records show who the Half-Half merchants were. Of about 1.3 million over 5 phases, about 70% were women. Merchants with a bachelor’s degree or higher made up 30%, against 9% in the Labour Force Survey comparison group.',
-    links: [{ label: 'Read the article', href: 'https://www.pier.or.th/en/abridged/2025/15/', note: 'In Thai' }],
+      'Payment records show who the Half-Half merchants were. Of about 1.3 million over 5 phases, about 70% were women. Merchants with a bachelor’s degree or higher made up 30%. In the Labour Force Survey comparison group, the share is 9%.',
+    links: [{ label: 'Read the article', href: 'https://www.pier.or.th/en/abridged/2025/15/', note: 'in Thai' }],
     caseStudy: '/work/half-half-payments/',
   },
   {
@@ -54,8 +54,8 @@ export const research: Piece[] = [
     authors: ['Tanisa Tawichsri', 'Nuttapol Lertmethaphat', 'Nada Wasi'],
     language: 'Thai',
     summary:
-      'The article explains what GenAI and LLMs are and how economists use them in research: literature review, classifying text and scanned documents, help with code and math, writing, and simulated survey respondents. It cautions that outputs can contain errors.',
-    links: [{ label: 'Read the article', href: 'https://www.pier.or.th/en/abridged/2025/12/', note: 'In Thai' }],
+      'The article explains what GenAI and LLMs are and how economists use them in research: literature review, classifying text and scanned documents, help with code and math, writing and simulated survey respondents. It cautions that outputs can contain errors.',
+    links: [{ label: 'Read the article', href: 'https://www.pier.or.th/en/abridged/2025/12/', note: 'in Thai' }],
   },
   {
     id: 'beveridge-abridged',
@@ -67,10 +67,10 @@ export const research: Piece[] = [
     authors: ['Nuarpear Lekfuangfu', 'Nuttapol Lertmethaphat', 'Pucktada Treeratpituk'],
     language: 'Thai',
     summary:
-      'The article explains the Beveridge curve and builds examples for Thailand from 2 sources: Department of Employment data and online job platforms. In the Department’s data, vacancies per jobseeker stayed just under 1 before January 2020 and reached about 3.6 in late 2023.',
+      'The article explains the Beveridge curve and builds examples for Thailand from 2 sources: Department of Employment data and online job platforms. In the Department’s data, vacancies per job seeker stayed just under 1 before January 2020 and reached about 3.6 in late 2023.',
     links: [
-      { label: 'Read the article', href: 'https://www.pier.or.th/en/abridged/2025/04/', note: 'In Thai' },
-      { label: 'English edition', href: '/research/beveridge-curve-english-edition/', note: 'Machine-translated' },
+      { label: 'Read the article', href: 'https://www.pier.or.th/en/abridged/2025/04/', note: 'in Thai' },
+      { label: 'English edition', href: '/research/beveridge-curve-english-edition/', note: 'machine-translated' },
     ],
     caseStudy: '/work/beveridge-curve/',
   },
@@ -84,7 +84,7 @@ export const research: Piece[] = [
     authors: ['Nuarpear Lekfuangfu', 'Nuttapol Lertmethaphat'],
     language: 'English',
     summary:
-      'The paper shows how to build a Beveridge curve for Thailand from 2 sources: Department of Employment job-center records and online job portals. It proposes how to compute vacancy and jobseeker rates from each, discusses coverage, and reintroduces a labor market tightness measure.',
+      'The paper shows how to build a Beveridge curve for Thailand from 2 sources: Department of Employment job-center records and online job platforms. It proposes how to compute vacancy and job seeker rates from each, discusses coverage and reintroduces a labor market tightness measure.',
     links: [
       { label: 'Read the paper', href: 'https://www.pier.or.th/en/dp/232/' },
       { label: 'PDF', href: 'https://www.pier.or.th/files/dp/pier_dp_232.pdf' },
@@ -104,7 +104,7 @@ export const research: Piece[] = [
     firstAuthor: true,
     language: 'English',
     summary:
-      'The paper develops an algorithm that standardizes hand-written job titles from online job sites in Thailand, in Thai and English, into ISCO-08 occupation codes down to the 4-digit level. Among 6 models tested with 5-fold cross-validation, gradient boosting on sentence embeddings performed best.',
+      'The paper develops an algorithm that standardizes hand-written job titles from online job platforms in Thailand, in Thai and English, into ISCO-08 occupation codes down to the 4-digit level. Among 6 models tested with 5-fold cross-validation, gradient boosting on sentence embeddings performed best.',
     links: [
       { label: 'Read the paper', href: 'https://www.pier.or.th/en/dp/228/' },
       { label: 'PDF', href: 'https://www.pier.or.th/files/dp/pier_dp_228.pdf' },
@@ -125,7 +125,7 @@ export const research: Piece[] = [
     language: 'Thai',
     summary:
       'From more than 300,000 postings by more than 5,500 employers (October 2020 to July 2023), about 60% of those asking for a bachelor’s degree or less set an age ceiling of 36 or younger. Nearly 40% of postings below bachelor’s level specify a gender.',
-    links: [{ label: 'Read the post', href: 'https://www.pier.or.th/en/blog/2023/1102/', note: 'In Thai' }],
+    links: [{ label: 'Read the post', href: 'https://www.pier.or.th/en/blog/2023/1102/', note: 'in Thai' }],
   },
 ];
 

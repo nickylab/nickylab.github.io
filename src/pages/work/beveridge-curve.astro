@@ -22,27 +22,27 @@ const sections = [
 
 <CaseStudy
   slug="beveridge-curve"
-  description="How a Beveridge curve for Thailand can be built from 2 partial sources: job-center records and online job portals. Method, results and limits, from PIER Discussion Paper No. 232."
+  description="How Thailand’s Beveridge curve can be built from 2 partial sources: job-center records and online job platforms. Method, results and limits."
   meta={[
-    { label: 'Type', html: 'Methods note on a PIER Discussion Paper and its aBRIDGEd article' },
+    { label: 'Type', html: 'Case study of a PIER Discussion Paper and its aBRIDGEd article' },
     { label: 'Published', html: '<time datetime="2025-05-08">May 8, 2025</time> (paper) and <time datetime="2025-07-15">July 15, 2025</time> (article, in Thai)' },
-    { label: 'Authors', html: 'Nuarpear Lekfuangfu and <strong>Nuttapol Lertmethaphat</strong>. Pucktada Treeratpituk joins on the article.' },
+    { label: 'Authors', html: 'Nuarpear Lekfuangfu and <strong>Nuttapol Lertmethaphat</strong>. Pucktada Treeratpituk is the third author of the article.' },
     { label: 'Source', html: '<a href="https://www.pier.or.th/en/dp/232/" rel="noopener">Discussion Paper No. 232</a> · <a href="https://www.pier.or.th/files/dp/pier_dp_232.pdf" rel="noopener">PDF</a>' },
   ]}
   results={[
-    { value: '2 sources', label: 'job-center records and online job portals, each with partial coverage', source: DP, where: 'abstract' },
-    { value: '0.5', qual: 'about', label: 'vacancies per jobseeker on 1 job portal, November 2020 to November 2021. Platform users only.', source: DP, where: 'section 4.1' },
-    { value: '3.6', qual: 'about', label: 'vacancies per jobseeker at job centers in the fourth quarter of 2023. Job-center registrations only.', source: DP, where: 'section 2.3' },
+    { value: '2 sources', label: 'job-center records and online job platforms, each with partial coverage', source: DP, where: 'abstract' },
+    { value: '0.5', qual: 'about', label: 'vacancies per job seeker on 1 online job platform, November 2020 to November 2021. Platform users only.', source: DP, where: 'section 4.1' },
+    { value: '3.6', qual: 'about', label: 'vacancies per job seeker at job centers in the fourth quarter of 2023. Job-center registrations only.', source: DP, where: 'section 2.3' },
   ]}
   sections={sections}
 >
   <Section n={1} id="question" title="Question">
     <p>
-      Thailand lacks consistent data on job vacancies. Thus, the view of its labor market has relied on a few indices, mainly the unemployment rate. That rate has stayed around 1% to 3%
+      Without vacancy data, the view of Thailand’s labor market has relied on a few indices, mainly the unemployment rate. That rate has stayed around 1% to 3%
       and has reacted little to other economic drivers.
     </p>
     <p>
-      A Beveridge curve adds job vacancies to the picture. It plots the vacancy rate against the rate of unemployed people or jobseekers, and movements along it track labor market
+      A Beveridge curve adds job vacancies to the picture. It plots the vacancy rate against the rate of unemployed people or job seekers. Movements along it track labor market
       tightness. We asked how far 2 existing data sources could go toward building this curve for Thailand. Each source has partial coverage.
     </p>
   </Section>
@@ -57,70 +57,71 @@ const sections = [
   <Section n={3} id="data" title="Data and scale">
     <ul>
       <li>
-        <strong>Source 1, job centers:</strong> monthly counts of jobseekers and vacancies from Department of Employment job centers, January 2014 to July 2024. Until early 2020, jobseekers
-        and postings each averaged about 35,000 per month. Jobseekers then stayed between 20,000 and 40,000, and postings passed 100,000 by the first quarter of 2024.
+        <strong>Source 1, job centers:</strong> The data are monthly counts of job seekers and vacancies from Department of Employment (DOE) job centers, January 2014 to July 2024. Until early 2020, job seekers
+        and postings each averaged about 35,000 per month. Job seekers then stayed between 20,000 and 40,000, and postings passed 100,000 by the first quarter of 2024.
       </li>
       <li>
-        <strong>Source 2, online portals:</strong> job-portal data scraped every week from 2 platforms, September 2020 to August 2023. Of 36 months scraped, 13 months from 1 platform were
-        usable, because the platforms changed structure. The paper left out the second platform to avoid duplicate jobseekers and posts.
+        <strong>Source 2, online job platforms:</strong> Job seeker and job posting data are scraped every week from 2 platforms, September 2020 to August 2023. The platforms changed structure.
+        Thus, only 13 of the 36 months scraped from 1 platform were usable. The paper left out the second platform to avoid duplicate job seekers and postings.
       </li>
-      <li><strong>Comparison:</strong> the Labour Force Survey, by occupation, age, education and region.</li>
+      <li><strong>Comparison group:</strong> The Labour Force Survey comparison group is broken down by occupation, age, education and region.</li>
     </ul>
 
-    <Figure n={1} title="Each source sees a different labor market. Online vacancies lean to service and office work. Job-center vacancies lean to elementary occupations." source={DP} where="Table 1, columns 1, 3 and 5" wide>
+    <Figure n={1} title="Each source sees a different labor market. Online vacancies lean to service and office work. Job-center vacancies lean to elementary occupations." source={DP} where="Table 1, columns 1, 3 and 5" note="Periods differ. Online platform: November 2020 to November 2021. Job centers: January 2014 to July 2024. Labour Force Survey: average of 2020 and 2021. The paper notes that some service jobs in the job-center data may be coded as elementary occupations, and this would overstate group 9 (footnote 16)." wide>
       <ShareDots />
     </Figure>
   </Section>
 
   <Section n={4} id="method" title="Method">
     <ol>
-      <li><strong>Collect.</strong> Jobseeker profiles and job posts are scraped, and each time stamp is kept.</li>
+      <li><strong>Collect:</strong> Job seeker profiles and job postings are scraped, and each time stamp is kept.</li>
       <li>
-        <strong>Sort job titles.</strong> An algorithm turns hand-written Thai and English titles into occupation codes (ISCO, up to 4 digits). Discussion Paper No. 228 describes it:
+        <strong>Sort job titles:</strong> An algorithm turns hand-written Thai and English titles into occupation codes (ISCO, up to 4 digits). Discussion Paper No. 228 describes it:
         Universal Sentence Encoder embeddings feed an XGBoost model. The online-platform curves by occupation inherit the classifier’s errors.
       </li>
-      <li><strong>Check coverage.</strong> Each source is compared with the Labour Force Survey by occupation, age, education and region.</li>
+      <li><strong>Check coverage:</strong> Each source is compared with the Labour Force Survey comparison group by occupation, age, education and region.</li>
       <li>
-        <strong>Choose the base.</strong> The platform’s users resemble young, skilled workers in Bangkok. Thus, the labor force base is narrowed to 2 groups from the Labour Force Survey:
-        about 1,000,000 workers aged 20 to 30 in the Bangkok area (L1) and about 500,000 of them with a college degree or higher (L2).
+        <strong>Choose the base:</strong> The platform’s users resemble young, skilled workers in Bangkok. Thus, the labor force base is narrowed to 2 groups from the Labour Force Survey.
+        L1 is about 1 million workers aged 20 to 30 in the Bangkok area. L2 is about 500,000 of them with a college degree or higher.
       </li>
-      <li><strong>Convert counts to rates.</strong> Jobseekers (U) and vacancies (V) become a jobseeker rate, 100 × U / L, and a vacancy rate, 100 × V / (L + V).</li>
-      <li><strong>Measure tightness.</strong> Vacancies per jobseeker (V / U) above 1 means more jobs than jobseekers.</li>
-      <li><strong>Plot.</strong> The jobseeker rate runs on the horizontal axis and the vacancy rate on the vertical axis, with 1 point per period.</li>
+      <li><strong>Convert counts to rates:</strong> Job seekers (U) and vacancies (V) become a job seeker rate, <span class="nowrap">100 × U / L</span>, and a vacancy rate, <span class="nowrap">100 × V / (L + V)</span>.</li>
+      <li><strong>Measure tightness:</strong> Vacancies per job seeker (<span class="nowrap">V / U</span>) above 1 means more jobs than job seekers.</li>
+      <li><strong>Plot:</strong> The job seeker rate runs on the horizontal axis and the vacancy rate on the vertical axis. Each period is 1 point.</li>
     </ol>
   </Section>
 
   <Section n={5} id="evaluation" title="Evaluation">
     <p>The paper presents its curves as a showcase and reports descriptive results.</p>
     <p>
-      On the online platform, from November 2020 to November 2021, there were about 0.5 vacancies per jobseeker. The monthly ratio ranged from 0.40 to 0.62 under both labor force bases.
+      On the online platform, from November 2020 to November 2021, there were about 0.5 vacancies per job seeker. The monthly ratio ranged from 0.40 to 0.62 under both labor force bases.
       The platform curve appears to slope downward. The paper estimates no slope and urges more caution on the levels of the rates than on the shape. From April to July 2021, the vacancy
-      rate fell while the jobseeker rate rose.
+      rate fell while the job seeker rate rose.
     </p>
 
-    <Figure n={2} title="Monthly vacancy and jobseeker rates on 1 online platform, November 2020 to November 2021. Each point is 1 month." source={DP} where="Table 5, columns 1 to 3" note="Rates use the employed workforce aged 20 to 30 in the Bangkok area as the base. Redrawn.">
+    <Figure n={2} title="Monthly vacancy and job seeker rates on 1 online platform, November 2020 to November 2021. Each point is 1 month." source={DP} where="Table 5, columns 1 to 3" note="Rates use the employed workforce aged 20 to 30 in the Bangkok area as the base. Neither axis starts at 0. The paper describes the movement as somewhat moderate. Redrawn.">
       <BeveridgeCurve tone="paper" id="fig2" />
     </Figure>
 
     <p>
-      By occupation group, the ratio differs widely. Craft and related trades stayed near 2 vacancies per jobseeker. Professionals stayed near 0.3. Service and sales fell from 0.84 in
-      November 2020 to 0.45 in June 2021.
+      By occupation group, the ratio differs widely. Craft and related trades ranged from 1.5 to 2.4 vacancies per job seeker. Professionals stayed near 0.3. Service and sales fell from 0.84 in
+      November 2020 to 0.45 in June 2021. The paper treats groups 2, 3, 4 and 5 as the groups with large counts of postings and job seekers. It calls the statistics for groups 1, 6, 7 and 8
+      less reliable (section 4.4). Table 6 lists group 9 beside them.
     </p>
 
-    <Figure n={3} title="Vacancies per jobseeker by occupation group on the online platform, on a ratio scale. The dotted line marks 1 vacancy per jobseeker." source={DP} where="Table 6" wide>
+    <Figure n={3} title="Vacancies per job seeker by occupation group on the online platform, on a ratio scale. The dotted line marks 1 vacancy per job seeker." source={DP} where="Table 6" note="Groups 1, 7, 8 and 9 have far fewer postings and job seekers on the platform, and the paper calls such statistics less reliable." wide>
       <TightnessLines />
     </Figure>
 
     <p>
-      In job-center data, vacancies per jobseeker stayed just under 1 before January 2020 and reached about 3.6 in the fourth quarter of 2023. The 2 ratios are not comparable, because each source covers a
-      different part of the labor market.
+      In job-center data, vacancies per job seeker stayed just under 1 before January 2020 and reached about 3.6 in the fourth quarter of 2023. Each source covers a
+      different part of the labor market. Thus, the 2 ratios are not comparable.
     </p>
   </Section>
 
   <Section n={6} id="limits" title="Limits">
     <ul>
       <li>Neither source represents the national labor market.</li>
-      <li>About 75% of online jobseekers hold a bachelor’s degree or higher, and about 80% live in the Bangkok area. Among job-center jobseekers, 29% live there.</li>
+      <li>About 75% of online job seekers hold a bachelor’s degree or higher, and about 80% live in the Bangkok area. Among job-center job seekers, 29% live there.</li>
       <li>The online curve rests on 1 platform and 13 months that overlap the COVID-19 pandemic.</li>
       <li>The levels of the rates change with the labor force base.</li>
       <li>The curves by occupation inherit the errors of the job-title classifier.</li>
@@ -130,7 +131,7 @@ const sections = [
 
   <Section n={7} id="output" title="Output">
     <p>
-      The work produced a documented procedure for computing jobseeker and vacancy rates from each source. It also produced monthly and biweekly online-platform curves for November 2020 to
+      The work produced a documented procedure for computing job seeker and vacancy rates from each source. It also produced monthly and biweekly online-platform curves for November 2020 to
       November 2021, annual job-center curves for 2014 to 2024, curves by occupation group and a tightness series from job-center data.
     </p>
   </Section>
@@ -142,8 +143,8 @@ const sections = [
         <span class="tags"><span class="tag solid">Discussion Paper No. 232</span><span class="tag">English</span></span>
       </li>
       <li>
-        <a href="https://www.pier.or.th/files/dp/pier_dp_232.pdf" rel="noopener">The paper as a PDF</a>
-        <span class="tags"><span class="tag">PDF</span><span class="tag">English</span></span>
+        <a href="https://www.pier.or.th/files/dp/pier_dp_232.pdf" rel="noopener">Paper (PDF)</a>
+        <span class="tags"><span class="tag">English</span></span>
       </li>
       <li>
         <a href="https://www.pier.or.th/en/abridged/2025/04/" rel="noopener"><span lang="th">Beveridge curve: ตัวชี้วัดสำคัญของตลาดแรงงานและสภาวะเศรษฐกิจ</span></a>

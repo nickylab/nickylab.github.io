@@ -5,7 +5,7 @@ import Base from '../../layouts/Base.astro';
 import Arrow from '../../components/Arrow.astro';
 ---
 
-<Base title="Beveridge curve: a key indicator of labor markets (English edition)" description="Machine-translated English edition of the PIER aBRIDGEd article on constructing Thailand's Beveridge curve from 2 alternative data sources.">
+<Base title="Beveridge curve: a key indicator of labor markets (English edition)" description="Machine-translated English edition of the PIER aBRIDGEd article on constructing Thailand’s Beveridge curve from 2 alternative data sources.">
   <article>
     <header class="wrap head">
       <p class="label crumb"><a href="/research/">Research</a><span class="sep" aria-hidden="true">/</span>English edition</p>
@@ -18,6 +18,7 @@ import Arrow from '../../components/Arrow.astro';
           original is authoritative.
         </span>
       </p>
+      <p class="small muted orig-note">The original carries this note: the views expressed do not necessarily reflect the views of the Puey Ungphakorn Institute for Economic Research or the Bank of Thailand.</p>
       <dl class="facts rule-top">
         <div><dt class="label-micro faint">Authors</dt><dd class="small">Nuarpear Lekfuangfu, <strong>Nuttapol Lertmethaphat</strong>, Pucktada Treeratpituk</dd></div>
         <div><dt class="label-micro faint">Series</dt><dd class="small">PIER aBRIDGEd</dd></div>
@@ -33,73 +34,73 @@ import Arrow from '../../components/Arrow.astro';
     <div class="wrap body">
       <div class="prose">
         <p>
-          The Beveridge curve captures the relationship between unemployment and job vacancies. It helps us track shifts in labor-market conditions, so it has become a core tool in
-          macroeconomic analysis for both labor policy and monetary policy. Because the Beveridge curve reflects labor-market tightness, central banks can use it alongside the Phillips curve
-          to better understand how labor-market dynamics relate to inflation.
+          The Beveridge curve captures the relationship between unemployment and job vacancies. It helps us track shifts in labor market conditions. Thus, it has become a core tool in
+          macroeconomic analysis for both labor policy and monetary policy. Because the Beveridge curve reflects labor market tightness, central banks can use it alongside the Phillips curve
+          to better understand how labor market dynamics relate to inflation.
         </p>
         <p>
-          Thailand has not routinely produced a Beveridge curve, largely because of data limitations, especially the lack of a reliable time series on vacancies. This note illustrates how
-          to construct a Beveridge curve for Thailand by leveraging 2 relevant sources: administrative statistics from the Department of Employment, Ministry of Labour, and online
-          job-platform data. We outline how to compute vacancy and jobseeker measures from each source, discuss coverage differences, and show how the curve can be assembled for Thai
-          labor-market monitoring.
+          Data limitations, especially the lack of a reliable time series on vacancies, have kept Thailand from routinely producing a Beveridge curve. This note illustrates how
+          to construct a Beveridge curve for Thailand by using 2 relevant sources: administrative statistics from the Department of Employment (DOE), Ministry of Labour, and online
+          job platform data. We outline how to compute vacancy and job seeker measures from each source, discuss coverage differences and show how the curve can be assembled for Thai
+          labor market monitoring.
         </p>
 
         <h2>Why the Beveridge curve matters</h2>
         <p>
           The Beveridge curve shows a negative relationship between unemployment (U) and vacancies (V). When vacancies rise, unemployment tends to fall. Movements along a given curve
           reflect cyclical tightness or slack. In tight labor markets, unemployment is low while vacancies are high. This is typically associated with wage pressure and appears in the upper
-          left of the curve. In slack markets, we observe the opposite, shown in the lower right.
+          left of the curve. In slack markets, we observe the opposite. This appears in the lower right.
         </p>
         <p>
-          By contrast, shifts of the curve reflect changes in matching efficiency. An inward shift suggests improved matching, consistent with better information flows or more efficient
-          intermediation. An outward shift suggests worse matching due to structural change or frictions that make it harder to connect jobseekers with openings. As a result, central banks
+          By contrast, shifts of the curve reflect changes in matching efficiency. An inward shift suggests improved matching. This is consistent with better information flows or more efficient
+          intermediation. An outward shift suggests worse matching due to structural change or frictions that make it harder to connect job seekers with openings. As a result, central banks
           use the Beveridge curve, together with the Phillips curve, to diagnose the sources of inflationary pressure and gauge how quickly wages may adjust.
         </p>
 
         <h2>Building a Beveridge curve for Thailand</h2>
         <p>
-          Thailand faces practical hurdles because there is no single, long-running official vacancy series that covers the whole economy. Still, we can combine 2 sources to approximate
-          vacancies and job search intensity, then construct a curve.
+          There is no single, long-running official vacancy series that covers the whole economy. Thus, Thailand faces practical hurdles. Still, we can combine 2 sources to approximate
+          vacancies and job search intensity. We then construct a curve.
         </p>
         <ul>
           <li>
-            <strong>Department of Employment (DOE) monthly postings.</strong> Publicly available aggregates begin in January 2014 and extend to the present. These reflect employers who use
-            DOE channels (on-site and online), so coverage is incomplete across all sectors.
+            <strong>DOE monthly postings:</strong> Publicly available aggregates begin in January 2014 and extend to the present. These data reflect employers who use
+            DOE channels (on site and online). Thus, coverage is incomplete across sectors.
           </li>
           <li>
-            <strong>Online job-platform postings.</strong> Employers post openings directly on job platforms. These data require additional processing, since they are unstructured and must
+            <strong>Online job platform postings:</strong> Employers post openings directly on online job platforms. These data are unstructured. Thus, they require additional processing and must
             be mapped to standard occupation codes using machine-learning tools.
           </li>
         </ul>
         <p>
-          Unemployment is available from Thailand’s official labor force survey. For the job-platform data, we harmonize titles and map them to ISCO-compatible codes, following our related
+          Unemployment is available from Thailand’s official Labour Force Survey. For the job platform data, we harmonize titles and map them to ISCO-compatible codes. This follows our related
           work. See Lertmethaphat et al. (2025) for details.
         </p>
 
         <h2>Examples from Thailand</h2>
         <p>
-          <strong>Labor-market tightness (V/U).</strong> Using DOE data, the vacancy-to-jobseeker ratio hovered just under 1 during the years prior to January 2020, implying more jobseekers
-          than openings. The ratio rose after 2020 and reached about 3.6 in late 2023, indicating tighter conditions. From the same source we can also construct a Beveridge curve for the
+          <strong>Labor market tightness (V/U):</strong> Using DOE data, the ratio of vacancies to job seekers hovered just under 1 during the years prior to January 2020. This implies more job seekers
+          than openings. The ratio rose after 2020 and reached about 3.6 in late 2023. This indicates tighter conditions. From the same source we can also construct a Beveridge curve for the
           DOE-covered segment of the market.
         </p>
         <p>
-          <strong>Monthly Beveridge curves.</strong> A DOE-based monthly curve for November 2020 through November 2021 displays an atypical shape with high month-to-month volatility. This
+          <strong>Monthly Beveridge curves:</strong> A DOE-based monthly curve for November 2020 through November 2021 displays an atypical shape with high month-to-month volatility. This
           short, post-pandemic window makes it hard to separate movements along the curve from shifts of the curve itself.
         </p>
         <p>
-          <strong>Online-platform curve.</strong> A platform-based curve for the same period exhibits the more familiar downward slope. From late 2020 to mid-2021, vacancies trend down while
-          jobseeker measures increase, consistent with easing tightness. Volatility is moderate compared with DOE aggregates.
+          <strong>Online platform curve:</strong> A platform-based curve for the same period exhibits the more familiar downward slope. From late 2020 to mid-2021, vacancies trend down while
+          job seeker measures increase. This is consistent with easing tightness. Volatility is moderate compared with DOE aggregates.
         </p>
 
         <h2>Looking ahead</h2>
         <p>
-          The Beveridge curve and the tightness index are widely used abroad as core indicators for diagnosing labor-market conditions and supporting policy design. Our demonstration shows
-          that, despite data limitations, Thailand can assemble a reasonable, repeatable approach by combining official DOE statistics with online-platform measures. Each source covers
-          different parts of the market. DOE data skew toward regional placements, while platform data over-represent urban, higher-skill jobs. Using them together yields a more complete
+          The Beveridge curve and the tightness index are widely used abroad as core indicators for diagnosing labor market conditions and supporting policy design. Our demonstration shows
+          that, despite data limitations, Thailand can assemble a reasonable, repeatable approach by combining official DOE statistics with online platform measures. Each source covers
+          different parts of the market. DOE data skew toward regional placements. In contrast, platform data over-represent urban, higher-skill jobs. Using them together yields a more complete
           picture for policymakers.
         </p>
         <p>
-          We encourage continued collection and publication of vacancy and jobseeker series so that Thailand can monitor labor-market behavior over long horizons at monthly frequency, by
+          We encourage continued collection and publication of vacancy and job seeker series so that Thailand can monitor labor market behavior over long horizons at monthly frequency, by
           sector and region.
         </p>
 
@@ -162,6 +163,11 @@ import Arrow from '../../components/Arrow.astro';
     border-radius: 3px;
     font-size: var(--fs-small);
     line-height: 1.5;
+    max-width: 46rem;
+  }
+
+  .orig-note {
+    margin-top: var(--s-4);
     max-width: 46rem;
   }
 

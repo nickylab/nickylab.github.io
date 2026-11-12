@@ -39,20 +39,23 @@ export const beveridge = {
 /**
  * Labor market tightness (vacancies per jobseeker) by ISCO major group, online platform.
  * DP 232, Table 6. Group 6 is not available in the database.
+ * The paper treats groups 2, 3, 4 and 5 as the groups with large counts ("Group A"). It calls the statistics of
+ * groups 1, 6, 7 and 8 less reliable, and Table 6 prints group 9 beside them ("Group B"). Section 4.4.
  */
 export const tightnessByGroup = {
   source: DP232,
   where: 'Table 6',
+  largeCounts: [2, 3, 4, 5],
   months: ['2020-11', '2020-12', '2021-01', '2021-02', '2021-03', '2021-04', '2021-05', '2021-06', '2021-07', '2021-08', '2021-09', '2021-10', '2021-11'],
   groups: [
-    { code: 1, name: 'Managers', values: [0.68, 0.63, 0.6, 0.56, 0.62, 0.6, 0.63, 0.53, 0.54, 0.55, 0.55, 0.49, 0.61] },
-    { code: 2, name: 'Professionals', values: [0.35, 0.33, 0.32, 0.32, 0.34, 0.32, 0.31, 0.27, 0.26, 0.26, 0.28, 0.26, 0.35] },
-    { code: 3, name: 'Technicians and associate professionals', values: [0.68, 0.62, 0.59, 0.6, 0.61, 0.62, 0.55, 0.43, 0.46, 0.42, 0.44, 0.42, 0.54] },
-    { code: 4, name: 'Clerical support', values: [0.41, 0.4, 0.39, 0.4, 0.41, 0.42, 0.43, 0.39, 0.38, 0.37, 0.42, 0.37, 0.46] },
-    { code: 5, name: 'Service and sales', values: [0.84, 0.84, 0.78, 0.75, 0.79, 0.75, 0.64, 0.45, 0.47, 0.46, 0.52, 0.47, 0.61] },
-    { code: 7, name: 'Craft and related trades', values: [2.03, 2.04, 1.9, 1.94, 2.04, 1.94, 1.88, 1.48, 1.51, 1.55, 1.69, 1.52, 2.38] },
-    { code: 8, name: 'Plant and machine operators', values: [0.98, 0.88, 0.85, 0.81, 0.87, 0.89, 1.02, 0.91, 0.89, 0.89, 0.99, 1.04, 1.73] },
-    { code: 9, name: 'Elementary occupations', values: [1.02, 1.01, 0.91, 0.96, 1.11, 1.2, 1.26, 1.2, 1.12, 1.13, 1.43, 1.41, 1.91] },
+    { code: 1, name: 'Managers', short: 'Managers', values: [0.68, 0.63, 0.6, 0.56, 0.62, 0.6, 0.63, 0.53, 0.54, 0.55, 0.55, 0.49, 0.61] },
+    { code: 2, name: 'Professionals', short: 'Professionals', values: [0.35, 0.33, 0.32, 0.32, 0.34, 0.32, 0.31, 0.27, 0.26, 0.26, 0.28, 0.26, 0.35] },
+    { code: 3, name: 'Technicians and associate professionals', short: 'Technicians', values: [0.68, 0.62, 0.59, 0.6, 0.61, 0.62, 0.55, 0.43, 0.46, 0.42, 0.44, 0.42, 0.54] },
+    { code: 4, name: 'Clerical support', short: 'Clerical support', values: [0.41, 0.4, 0.39, 0.4, 0.41, 0.42, 0.43, 0.39, 0.38, 0.37, 0.42, 0.37, 0.46] },
+    { code: 5, name: 'Service and sales', short: 'Service and sales', values: [0.84, 0.84, 0.78, 0.75, 0.79, 0.75, 0.64, 0.45, 0.47, 0.46, 0.52, 0.47, 0.61] },
+    { code: 7, name: 'Craft and related trades', short: 'Craft and trades', values: [2.03, 2.04, 1.9, 1.94, 2.04, 1.94, 1.88, 1.48, 1.51, 1.55, 1.69, 1.52, 2.38] },
+    { code: 8, name: 'Plant and machine operators', short: 'Machine operators', values: [0.98, 0.88, 0.85, 0.81, 0.87, 0.89, 1.02, 0.91, 0.89, 0.89, 0.99, 1.04, 1.73] },
+    { code: 9, name: 'Elementary occupations', short: 'Elementary', values: [1.02, 1.01, 0.91, 0.96, 1.11, 1.2, 1.26, 1.2, 1.12, 1.13, 1.43, 1.41, 1.91] },
   ],
 };
 
@@ -141,8 +144,8 @@ export const postingsGender = {
   where: 'Table 1',
   levels: [
     { level: 'Secondary or vocational', none: 62.2, male: 23.7, female: 14.2 },
-    { level: "Bachelor's degree", none: 74.9, male: 14.3, female: 10.7 },
-    { level: "Master's degree or higher", none: 93.8, male: 3.8, female: 2.4 },
+    { level: 'Bachelor’s degree', none: 74.9, male: 14.3, female: 10.7 },
+    { level: 'Master’s degree or higher', none: 93.8, male: 3.8, female: 2.4 },
   ],
 };
 

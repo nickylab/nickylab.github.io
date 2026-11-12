@@ -126,7 +126,7 @@ const shortCareer = career.filter((r) => r.short);
               <article class="short">
                 <h3 class="short-title">{s.title}</h3>
                 <p class="muted">{s.text}</p>
-                <p class="label-micro faint">{s.meta}</p>
+                <p class="label-micro faint">{s.meta.join(" · ")}</p>
               </article>
             ))
           }

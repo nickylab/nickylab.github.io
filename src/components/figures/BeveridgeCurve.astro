@@ -1,26 +1,34 @@
 ---
-// Thailand's Beveridge curve from an online job platform, redrawn from the 13 monthly points
-// published in PIER Discussion Paper No. 232, Table 5. Each point is one month.
+// Thailand's Beveridge curve from 1 online job platform, redrawn from the 13 monthly points
+// published in PIER Discussion Paper No. 232, Table 5. Each point is 1 month.
+//
+// The lines are an SVG that stretches with the box. The text and the points are HTML placed
+// by percent, so they keep their size on a phone and on a desktop.
 import { beveridge, monthLabel } from '../../data/figures';
 
 interface Props {
-  /** "band" for the dark figure band, "paper" for a light page. */
+  /** "band" for the dark figure band, "paper" for a figure plate on a light page. */
   tone?: 'band' | 'paper';
   id?: string;
 }
 const { tone = 'paper', id = 'beveridge' } = Astro.props;
 
-const W = 720;
-const H = 560;
-const M = { l: 58, r: 26, t: 26, b: 58 };
 const X = [8.4, 10.9];
 const Y = [4.1, 6.2];
-const sx = (u: number) => M.l + ((u - X[0]) / (X[1] - X[0])) * (W - M.l - M.r);
-const sy = (v: number) => M.t + ((Y[1] - v) / (Y[1] - Y[0])) * (H - M.t - M.b);
-const r1 = (n: number) => Math.round(n * 10) / 10;
+const px = (u: number) => ((u - X[0]) / (X[1] - X[0])) * 100;
+const py = (v: number) => ((Y[1] - v) / (Y[1] - Y[0])) * 100;
+const r2 = (n: number) => Math.round(n * 100) / 100;
 
-const pts = beveridge.points.map((p, i) => ({ ...p, x: r1(sx(p.u)), y: r1(sy(p.v)), i }));
-const path = pts.map((p, i) => `${i ? 'L' : 'M'}${p.x} ${p.y}`).join(' ');
+const pts = beveridge.points.map((p, i) => ({ ...p, i, x: r2(px(p.u)), y: r2(py(p.v)) }));
+const at = (month: string) => pts.find((p) => p.month === month)!;
+const first = pts[0];
+const last = pts[pts.length - 1];
+
+// The stretch the paper singles out: April to July 2021 (section 4.1).
+const from = at('2021-04').i;
+const to = at('2021-07').i;
+const segs = pts.slice(1).map((b, i) => ({ a: pts[i], b, i, hi: i >= from && i < to }));
+
 const xTicks = [8.5, 9, 9.5, 10, 10.5];
 const yTicks = [4.5, 5, 5.5, 6];
 
@@ -28,89 +36,122 @@ const yTicks = [4.5, 5, 5.5, 6];
 const rays = [0.45, 0.55, 0.65].map((k) => {
   const u0 = Math.max(X[0], Y[0] / k);
   const u1 = Math.min(X[1], Y[1] / k);
-  return { k, x1: r1(sx(u0)), y1: r1(sy(k * u0)), x2: r1(sx(u1)), y2: r1(sy(k * u1)), top: k * X[1] > Y[1] };
+  return { k, x1: r2(px(u0)), y1: r2(py(k * u0)), x2: r2(px(u1)), y2: r2(py(k * u1)), top: k * X[1] > Y[1] };
 });
 
-const first = pts[0];
-const last = pts[pts.length - 1];
-const low = pts.find((p) => p.month === '2021-08')!;
-const left = pts.find((p) => p.month === '2020-12')!;
 const say = (p: (typeof pts)[number]) =>
-  `${monthLabel(p.month, true)}: jobseeker rate ${p.u.toFixed(1)} percent, vacancy rate ${p.v.toFixed(1)} percent, ${p.t.toFixed(2)} vacancies per jobseeker.`;
+  `${monthLabel(p.month, true)}: job seeker rate ${p.u.toFixed(1)} percent, vacancy rate ${p.v.toFixed(1)} percent, ${p.t.toFixed(2)} vacancies per job seeker.`;
 ---
 
 <figure class:list={['bc', `tone-${tone}`]} data-figure={id}>
-  <div class="plot">
-    <svg viewBox={`0 0 ${W} ${H}`} role="group" aria-labelledby={`${id}-title ${id}-desc`}>
-      <title id={`${id}-title`}>Thailand's Beveridge curve from an online job platform, November 2020 to November 2021</title>
-      <desc id={`${id}-desc`}>
-        A connected scatter plot of 13 monthly points. The jobseeker rate runs along the horizontal axis and the vacancy rate along the vertical axis. From May to August 2021 the
-        points move down and to the right, then return toward the start by November 2021.
-      </desc>
+  <div class="chart" role="group" aria-labelledby={`${id}-name`} aria-describedby={`${id}-desc`}>
+    <p class="visually-hidden" id={`${id}-name`}>Chart: Thailand’s Beveridge curve from 1 online job platform, November 2020 to November 2021</p>
+    <p class="visually-hidden" id={`${id}-desc`}>
+      A connected scatter plot of 13 monthly points. The job seeker rate runs along the horizontal axis, from 8.4 to 10.9 percent. The vacancy rate runs along the vertical axis, from 4.1 to
+      6.2 percent. From April to July 2021 the points move down and to the right. By November 2021 they return toward the start. Each month can be selected, and the table below the chart
+      lists all 13 points.
+    </p>
 
-      <g class="grid" aria-hidden="true">
-        {xTicks.map((t) => <line x1={sx(t)} x2={sx(t)} y1={M.t} y2={H - M.b} />)}
-        {yTicks.map((t) => <line x1={M.l} x2={W - M.r} y1={sy(t)} y2={sy(t)} />)}
-      </g>
+    <p class="axis-title ay" aria-hidden="true">Vacancy rate, %</p>
 
-      <g class="axis" aria-hidden="true">
-        {
-          xTicks.map((t) => (
-            <text x={sx(t)} y={H - M.b + 22} text-anchor="middle">
-              {t.toFixed(1)}
-            </text>
-          ))
-        }
+    <div class="plot">
+      <svg class="geo" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <g class="grid">
+          {xTicks.map((t) => <line x1={r2(px(t))} x2={r2(px(t))} y1="0" y2="100" />)}
+          {yTicks.map((t) => <line x1="0" x2="100" y1={r2(py(t))} y2={r2(py(t))} />)}
+        </g>
+        <g class="rays">
+          {rays.map((r) => <line x1={r.x1} y1={r.y1} x2={r.x2} y2={r.y2} />)}
+        </g>
+        <g class="guides">
+          <line class="guide gv" x1={last.x} y1={last.y} x2={last.x} y2="100" />
+          <line class="guide gh" x1="0" y1={last.y} x2={last.x} y2={last.y} />
+        </g>
+        <g class="trace">
+          {segs.map((s) => <line class:list={['seg', { hi: s.hi }]} x1={s.a.x} y1={s.a.y} x2={s.b.x} y2={s.b.y} />)}
+        </g>
+      </svg>
+
+      <div class="ticks" aria-hidden="true">
         {
           yTicks.map((t) => (
-            <text x={M.l - 12} y={sy(t) + 4} text-anchor="end">
+            <span class="tick ty num" style={`top:${r2(py(t))}%`}>
               {t.toFixed(1)}
-            </text>
+            </span>
           ))
         }
-        <text class="axis-title" x={W - M.r} y={H - 10} text-anchor="end">Jobseeker rate, percent</text>
-        <text class="axis-title" x={M.l} y={M.t - 10} text-anchor="start">Vacancy rate, percent</text>
-      </g>
-
-      <g class="rays" aria-hidden="true">
         {
-          rays.map((r) => (
-            <>
-              <line x1={r.x1} y1={r.y1} x2={r.x2} y2={r.y2} />
-              <text x={r.top ? r.x2 + 10 : r.x2 - 6} y={r.top ? r.y2 + 14 : r.y2 - 8} text-anchor={r.top ? 'start' : 'end'}>
-                {r.top ? `${r.k.toFixed(2)} vacancies per jobseeker` : r.k.toFixed(2)}
-              </text>
-            </>
+          xTicks.map((t) => (
+            <span class="tick tx num" style={`left:${r2(px(t))}%`}>
+              {t.toFixed(1)}
+            </span>
           ))
         }
-      </g>
+      </div>
 
-      <path class="trace" d={path} pathLength="1" fill="none" aria-hidden="true"></path>
+      <div class="notes" aria-hidden="true">
+        {
+          rays.map((r) =>
+            r.top ? (
+              <span class="note ray ray-top" style={`left:${r.x2}%`}>
+                {r.k.toFixed(2)} <span class="wide">vacancies </span>per job seeker
+              </span>
+            ) : (
+              <span class="note ray ray-end" style={`top:${r.y2}%`}>
+                {r.k.toFixed(2)}
+              </span>
+            ),
+          )
+        }
+        <span class="note n-start" style={`left:${first.x}%;top:${first.y}%`}>{monthLabel(first.month)}</span>
+        <span class="note n-end" style={`left:${last.x}%;top:${last.y}%`}>{monthLabel(last.month)}</span>
+        <span class="note n-move">
+          <span class="wide">April to July 2021</span>
+          <span class="narrow">
+            Apr to Jul<br />2021
+          </span>
+        </span>
+      </div>
 
-      <g class="notes" aria-hidden="true">
-        <text x={first.x + 12} y={first.y - 12}>{monthLabel(first.month)}</text>
-        <text x={left.x - 10} y={left.y + 22} text-anchor="middle">{monthLabel(left.month)}</text>
-        <text x={low.x + 2} y={low.y + 26} text-anchor="middle">June to August 2021</text>
-        <text class="end" x={last.x + 14} y={last.y + 5}>{monthLabel(last.month)}</text>
-      </g>
-
-      <g class="points">
+      <div class="pts" role="radiogroup" aria-label="Month">
         {
           pts.map((p) => (
-            <g class:list={['pt', { start: p.i === 0, end: p.i === pts.length - 1 }]} style={`--i:${p.i}`} tabindex="0" role="img" aria-label={say(p)} data-month={monthLabel(p.month, true)} data-u={p.u.toFixed(1)} data-v={p.v.toFixed(1)} data-t={p.t.toFixed(2)}>
-              <circle class="hit" cx={p.x} cy={p.y} r="16" />
-              <circle class="dot" cx={p.x} cy={p.y} r={p.i === 0 || p.i === pts.length - 1 ? 5.5 : 4} />
-            </g>
+            <button
+              type="button"
+              role="radio"
+              aria-checked={p === last ? 'true' : 'false'}
+              tabindex={p === last ? 0 : -1}
+              class:list={['pt', { on: p === last, cap: p === first || p === last, end: p === last }]}
+              style={`--x:${p.x}%;--y:${p.y}%`}
+              aria-label={say(p)}
+              data-x={p.x}
+              data-y={p.y}
+              data-month={monthLabel(p.month, true)}
+              data-u={p.u.toFixed(1)}
+              data-v={p.v.toFixed(1)}
+              data-t={p.t.toFixed(2)}
+            />
           ))
         }
-      </g>
-    </svg>
+      </div>
+    </div>
 
-    <p class="readout" aria-hidden="true">
-      <span class="r-month" data-r="month">{monthLabel(last.month, true)}</span>
-      <span class="r-pair"><span class="r-k">Jobseekers</span><span class="r-v num" data-r="u">{last.u.toFixed(1)}%</span></span>
-      <span class="r-pair"><span class="r-k">Vacancies</span><span class="r-v num" data-r="v">{last.v.toFixed(1)}%</span></span>
-      <span class="r-pair"><span class="r-k">Per jobseeker</span><span class="r-v num" data-r="t">{last.t.toFixed(2)}</span></span>
+    <p class="axis-title ax" aria-hidden="true">Job seeker rate, %</p>
+  </div>
+
+  <div class="readout" aria-hidden="true">
+    <p class="r-month" data-r="month">{monthLabel(last.month, true)}</p>
+    <p class="r-pair">
+      <span class="r-k">Job seekers</span>
+      <span class="r-v num"><span data-r="u">{last.u.toFixed(1)}</span>%</span>
+    </p>
+    <p class="r-pair">
+      <span class="r-k">Vacancies</span>
+      <span class="r-v num"><span data-r="v">{last.v.toFixed(1)}</span>%</span>
+    </p>
+    <p class="r-pair">
+      <span class="r-k">Per job seeker</span>
+      <span class="r-v num" data-r="t">{last.t.toFixed(2)}</span>
     </p>
   </div>
 
@@ -118,15 +159,15 @@ const say = (p: (typeof pts)[number]) =>
     <summary><span class="label-micro">The 13 points as a table</span></summary>
     <div class="scroll">
       <table>
-        <caption class="visually-hidden">Jobseeker rate, vacancy rate and tightness by month</caption>
+        <caption class="visually-hidden">Job seeker rate, vacancy rate and vacancies per job seeker by month</caption>
         <thead>
-          <tr><th scope="col">Month</th><th scope="col">Jobseeker rate, %</th><th scope="col">Vacancy rate, %</th><th scope="col">Vacancies per jobseeker</th></tr>
+          <tr><th scope="col">Month</th><th scope="col">Job seekers, %</th><th scope="col">Vacancies, %</th><th scope="col">Per job seeker</th></tr>
         </thead>
         <tbody>
           {
             pts.map((p) => (
               <tr>
-                <th scope="row">{monthLabel(p.month, true)}</th>
+                <th scope="row">{monthLabel(p.month)}</th>
                 <td class="num">{p.u.toFixed(1)}</td>
                 <td class="num">{p.v.toFixed(1)}</td>
                 <td class="num">{p.t.toFixed(2)}</td>
@@ -141,36 +182,132 @@ const say = (p: (typeof pts)[number]) =>
 
 <script>
   document.querySelectorAll<HTMLElement>('figure.bc').forEach((fig) => {
-    const out = (k: string) => fig.querySelector<HTMLElement>(`[data-r="${k}"]`);
-    const pts = [...fig.querySelectorAll<SVGGElement>('.pt')];
-    const show = (p: SVGGElement) => {
-      pts.forEach((q) => q.classList.toggle('on', q === p));
-      const d = p.dataset;
-      out('month')!.textContent = d.month!;
-      out('u')!.textContent = d.u + '%';
-      out('v')!.textContent = d.v + '%';
-      out('t')!.textContent = d.t!;
-    };
-    pts.forEach((p) => {
-      p.addEventListener('pointerenter', () => show(p));
-      p.addEventListener('focus', () => show(p));
-      p.addEventListener('click', () => show(p));
-    });
-    if (pts.length) pts[pts.length - 1].classList.add('on');
+    const plot = fig.querySelector<HTMLElement>('.plot')!;
+    const pts = [...fig.querySelectorAll<HTMLButtonElement>('.pt')];
+    const segs = [...fig.querySelectorAll<SVGLineElement>('.seg')];
+    const out = (k: string) => fig.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+    const gv = fig.querySelector<SVGLineElement>('.gv')!;
+    const gh = fig.querySelector<SVGLineElement>('.gh')!;
+    if (!pts.length) return;
 
-    // Draw the trace once, when the figure first comes into view.
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
-      fig.classList.add('armed');
-      new IntersectionObserver(
-        (entries, io) => {
-          if (entries.some((e) => e.isIntersecting)) {
-            fig.classList.add('drawn');
-            io.disconnect();
-          }
-        },
-        { threshold: 0.35 },
-      ).observe(fig);
-    }
+    const select = (p: HTMLButtonElement, focus = false) => {
+      if (p.classList.contains('on')) {
+        if (focus) p.focus();
+        return;
+      }
+      pts.forEach((q) => {
+        const on = q === p;
+        q.classList.toggle('on', on);
+        q.setAttribute('aria-checked', String(on));
+        q.tabIndex = on ? 0 : -1;
+      });
+      const d = p.dataset;
+      out('month').textContent = d.month!;
+      out('u').textContent = d.u!;
+      out('v').textContent = d.v!;
+      out('t').textContent = d.t!;
+      gv.setAttribute('x1', d.x!);
+      gv.setAttribute('x2', d.x!);
+      gv.setAttribute('y1', d.y!);
+      gh.setAttribute('x2', d.x!);
+      gh.setAttribute('y1', d.y!);
+      gh.setAttribute('y2', d.y!);
+      if (focus) p.focus();
+    };
+
+    // The nearest point to the pointer, anywhere on the plot.
+    const nearest = (e: PointerEvent) => {
+      const r = plot.getBoundingClientRect();
+      let best = pts[0];
+      let min = Infinity;
+      for (const p of pts) {
+        const dx = e.clientX - r.left - (Number(p.dataset.x) / 100) * r.width;
+        const dy = e.clientY - r.top - (Number(p.dataset.y) / 100) * r.height;
+        const d = dx * dx + dy * dy;
+        if (d < min) {
+          min = d;
+          best = p;
+        }
+      }
+      return best;
+    };
+    plot.addEventListener('pointerdown', (e) => select(nearest(e)));
+    plot.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'mouse' || e.buttons || e.pressure > 0) select(nearest(e));
+    });
+
+    // Keyboard: 1 tab stop, and the arrow keys step through the months.
+    pts.forEach((p, i) => {
+      p.addEventListener('click', (e) => {
+        if (e.detail === 0) select(p);
+      });
+      p.addEventListener('keydown', (e) => {
+        const to =
+          e.key === 'ArrowRight' || e.key === 'ArrowDown'
+            ? Math.min(pts.length - 1, i + 1)
+            : e.key === 'ArrowLeft' || e.key === 'ArrowUp'
+              ? Math.max(0, i - 1)
+              : e.key === 'Home'
+                ? 0
+                : e.key === 'End'
+                  ? pts.length - 1
+                  : -1;
+        if (to < 0) return;
+        e.preventDefault();
+        select(pts[to], true);
+      });
+    });
+
+    // Draw the trace month by month, once, when the figure first comes into view.
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    fig.classList.add('armed');
+    const draw = () => {
+      const r = plot.getBoundingClientRect();
+      const g = segs.map((l) => {
+        const x1 = l.x1.baseVal.value;
+        const y1 = l.y1.baseVal.value;
+        const x2 = l.x2.baseVal.value;
+        const y2 = l.y2.baseVal.value;
+        return { l, x1, y1, x2, y2, len: Math.hypot(((x2 - x1) * r.width) / 100, ((y2 - y1) * r.height) / 100) || 1 };
+      });
+      const total = g.reduce((a, s) => a + s.len, 0);
+      const T = 2600;
+      let t0 = 0;
+      pts[0].classList.add('in');
+      const step = (now: number) => {
+        if (!t0) t0 = now;
+        const t = Math.min(1, (now - t0) / T);
+        const e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        const d = e * total;
+        let acc = 0;
+        g.forEach((s, i) => {
+          const f = Math.max(0, Math.min(1, (d - acc) / s.len));
+          s.l.setAttribute('x2', String(s.x1 + (s.x2 - s.x1) * f));
+          s.l.setAttribute('y2', String(s.y1 + (s.y2 - s.y1) * f));
+          s.l.classList.toggle('in', f > 0);
+          if (f >= 1) pts[i + 1].classList.add('in');
+          acc += s.len;
+        });
+        if (t < 1) requestAnimationFrame(step);
+        else {
+          g.forEach((s) => {
+            s.l.setAttribute('x2', String(s.x2));
+            s.l.setAttribute('y2', String(s.y2));
+          });
+          fig.classList.add('drawn');
+        }
+      };
+      requestAnimationFrame(step);
+    };
+    new IntersectionObserver(
+      (entries, io) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          io.disconnect();
+          draw();
+        }
+      },
+      { threshold: 0.4 },
+    ).observe(plot);
   });
 </script>
 
@@ -181,7 +318,8 @@ const say = (p: (typeof pts)[number]) =>
     --fg-3: var(--ink-3);
     --line: var(--rule);
     --hi: var(--accent);
-    --ground: var(--paper);
+    --ground: var(--paper-2);
+    container-type: inline-size;
   }
 
   .bc.tone-band {
@@ -193,142 +331,249 @@ const say = (p: (typeof pts)[number]) =>
     --ground: var(--band);
   }
 
+  /* Frame: room at left for the vertical ticks and below for the horizontal ticks. */
+  .chart {
+    padding-left: 2.125rem;
+  }
+
   .plot {
     position: relative;
+    aspect-ratio: 4 / 3;
+    margin-top: 0.7rem;
+    touch-action: pan-y;
   }
 
-  svg {
-    width: 100%;
-    height: auto;
-    overflow: visible;
-  }
-
-  .grid line {
-    stroke: var(--line);
-    stroke-width: 1;
-    vector-effect: non-scaling-stroke;
-  }
-
-  text {
+  .axis-title,
+  .tick,
+  .note {
     font-family: var(--mono);
-    font-size: 11.5px;
+    font-size: 0.6875rem;
+    line-height: 1.2;
     letter-spacing: 0.03em;
-    fill: var(--fg-3);
+    color: var(--fg-3);
   }
 
   .axis-title {
     letter-spacing: 0.07em;
     text-transform: uppercase;
-    font-size: 10.5px;
+  }
+
+  .ay {
+    margin-left: -2.125rem;
+  }
+
+  .ax {
+    margin-top: 2.1rem;
+    text-align: right;
+  }
+
+  /* Lines */
+  .geo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    max-width: none;
+  }
+
+  .geo line {
+    vector-effect: non-scaling-stroke;
+  }
+
+  .grid line {
+    stroke: var(--line);
+    stroke-width: 1;
   }
 
   .rays line {
     stroke: var(--fg-3);
     stroke-width: 1;
     stroke-dasharray: 2 5;
-    vector-effect: non-scaling-stroke;
-    opacity: 0.8;
   }
 
-  .rays text {
-    font-size: 10.5px;
-    opacity: 0.9;
-  }
-
-  .trace {
+  .seg {
     stroke: var(--fg);
-    stroke-width: 1.6;
-    stroke-linejoin: round;
-    stroke-linecap: round;
-    vector-effect: non-scaling-stroke;
-  }
-
-  .notes text {
-    fill: var(--fg);
-    font-size: 12px;
-  }
-
-  .notes .end {
-    fill: var(--hi);
-  }
-
-  .pt {
-    cursor: pointer;
-    outline: none;
-  }
-
-  .pt .hit {
-    fill: transparent;
-  }
-
-  .pt .dot {
-    fill: var(--ground);
-    stroke: var(--fg);
-    stroke-width: 1.6;
-    vector-effect: non-scaling-stroke;
-    transition:
-      r var(--fast) var(--ease),
-      fill var(--fast) var(--ease);
-  }
-
-  .pt.end .dot {
-    fill: var(--hi);
-    stroke: var(--hi);
-  }
-
-  .pt.on .dot,
-  .pt:hover .dot {
-    fill: var(--hi);
-    stroke: var(--hi);
-    r: 6.5px;
-  }
-
-  .pt:focus-visible .hit {
-    stroke: var(--hi);
     stroke-width: 1.5;
-    vector-effect: non-scaling-stroke;
+    stroke-linecap: round;
+    opacity: 0.62;
   }
 
+  .seg.hi {
+    stroke-width: 2.5;
+    opacity: 1;
+  }
+
+  /* Hairlines from the selected point to both axes, drawn under the trace. */
+  .guide {
+    stroke: var(--hi);
+    stroke-width: 1;
+    opacity: 0.7;
+  }
+
+  /* Ticks */
+  .tick {
+    position: absolute;
+    white-space: nowrap;
+  }
+
+  .ty {
+    right: calc(100% + 0.6rem);
+    transform: translateY(-50%);
+  }
+
+  .tx {
+    top: calc(100% + 0.55rem);
+    transform: translateX(-50%);
+  }
+
+  /* Labels on the plot. Each sits on a patch of the ground so that no line runs through it. */
+  .note {
+    position: absolute;
+    white-space: nowrap;
+    padding: 0.1rem 0.25rem;
+    background: var(--ground);
+    border-radius: 2px;
+    pointer-events: none;
+  }
+
+  .ray-top {
+    top: 0;
+    transform: translate(0.45rem, 0.1rem);
+  }
+
+  .ray-end {
+    right: 0;
+    transform: translateY(20%);
+    padding-right: 0;
+  }
+
+  .n-start,
+  .n-end,
+  .n-move {
+    color: var(--fg);
+    font-size: 0.75rem;
+  }
+
+  .n-start {
+    transform: translate(0.6rem, -115%);
+  }
+
+  .n-end {
+    transform: translate(0.6rem, calc(-100% - 1.05rem));
+  }
+
+  .n-move {
+    right: 0;
+    top: 46%;
+    transform: translateY(-50%);
+    padding-right: 0;
+    text-align: right;
+    font-weight: 500;
+    line-height: 1.25;
+  }
+
+  .narrow {
+    display: none;
+  }
+
+  /* Points: real buttons, 1.75 rem to touch, drawn as small rings. */
+  .pt {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    transform: translate(-50%, -50%);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .pt::before {
+    content: '';
+    width: 0.5625rem;
+    height: 0.5625rem;
+    border-radius: 50%;
+    border: 1.5px solid var(--fg);
+    background: var(--ground);
+  }
+
+  .pt.cap::before {
+    width: 0.6875rem;
+    height: 0.6875rem;
+  }
+
+  .pt.end::before {
+    background: var(--fg);
+  }
+
+  .pt.on::before {
+    width: 0.8125rem;
+    height: 0.8125rem;
+    background: var(--hi);
+    border-color: var(--hi);
+    box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--hi) 22%, transparent);
+  }
+
+  .pt.on {
+    z-index: 1;
+  }
+
+  .pt:focus-visible {
+    outline: 2px solid var(--hi);
+    outline-offset: -0.2rem;
+  }
+
+  /* Readout */
   .readout {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.35rem 1.75rem;
-    margin-top: var(--s-4);
-    padding-top: var(--s-4);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) repeat(3, auto);
+    column-gap: 1.75rem;
+    align-items: end;
+    margin-top: 1.1rem;
+    padding-top: 1rem;
     border-top: 1px solid var(--line);
     color: var(--fg);
   }
 
   .r-month {
     font-family: var(--display);
-    font-size: 1.375rem;
+    font-size: 1.5rem;
+    line-height: 1.1;
     letter-spacing: -0.015em;
     font-variation-settings: 'opsz' 48;
-    flex: 1 0 8.5em;
   }
 
   .r-pair {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0.6rem;
+    display: grid;
+    row-gap: 0.2rem;
   }
 
   .r-k {
     font-family: var(--mono);
-    font-size: var(--fs-micro);
+    font-size: 0.6875rem;
+    line-height: 1.2;
     letter-spacing: 0.07em;
     text-transform: uppercase;
     color: var(--fg-3);
+    white-space: nowrap;
   }
 
   .r-v {
     font-family: var(--mono);
-    font-size: 0.9375rem;
+    font-size: 1rem;
+    line-height: 1.2;
   }
 
+  /* The table of the 13 points */
   .data {
-    margin-top: var(--s-4);
+    margin-top: 0.75rem;
     color: var(--fg-2);
   }
 
@@ -336,7 +581,7 @@ const say = (p: (typeof pts)[number]) =>
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-    min-height: 1.75rem;
+    min-height: 2.75rem;
     list-style: none;
     color: var(--fg-3);
   }
@@ -361,21 +606,20 @@ const say = (p: (typeof pts)[number]) =>
 
   .scroll {
     overflow-x: auto;
-    margin-top: var(--s-3);
   }
 
   table {
     border-collapse: collapse;
     font-family: var(--mono);
     font-size: 0.8125rem;
-    min-width: 26rem;
     width: 100%;
+    max-width: 30rem;
   }
 
   th,
   td {
     text-align: right;
-    padding: 0.4rem 0 0.4rem 1.25rem;
+    padding: 0.4rem 0 0.4rem 0.75rem;
     border-top: 1px solid var(--line);
     font-weight: 400;
     white-space: nowrap;
@@ -387,7 +631,7 @@ const say = (p: (typeof pts)[number]) =>
   }
 
   thead th {
-    font-size: var(--fs-micro);
+    font-size: 0.6875rem;
     letter-spacing: 0.05em;
     text-transform: uppercase;
     color: var(--fg-3);
@@ -396,39 +640,81 @@ const say = (p: (typeof pts)[number]) =>
     vertical-align: bottom;
   }
 
-  /* Draw-in: only when JavaScript has armed the figure and motion is allowed. */
-  .bc.armed .trace {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
+  /* Narrow boxes: a taller plot, shorter labels and the readout on 2 rows. */
+  @container (max-width: 30rem) {
+    .plot {
+      aspect-ratio: 1 / 1.04;
+    }
+
+    .wide {
+      display: none;
+    }
+
+    .narrow {
+      display: inline;
+    }
+
+    .n-move {
+      top: 42%;
+    }
+
+    .n-start,
+    .n-end,
+    .n-move {
+      font-size: 0.6875rem;
+    }
+
+    .readout {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: 0.75rem;
+      row-gap: 0.85rem;
+    }
+
+    .r-month {
+      grid-column: 1 / -1;
+    }
   }
 
-  .bc.armed .pt,
-  .bc.armed .notes {
+  /* Draw-in: only when JavaScript has armed the figure and motion is allowed. */
+  .bc.armed:not(.drawn) .seg:not(.in) {
+    opacity: 0;
+  }
+
+  .bc.armed:not(.drawn) .pt:not(.in) {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+
+  .bc.armed .pt {
+    transition:
+      opacity 0.25s linear,
+      transform 0.3s var(--ease-out);
+  }
+
+  .bc.armed .notes,
+  .bc.armed .guide {
+    transition: opacity 0.6s linear;
+  }
+
+  .bc.armed:not(.drawn) .notes,
+  .bc.armed:not(.drawn) .guide {
     opacity: 0;
   }
 
   @media print {
-    .bc.armed .trace {
-      stroke-dashoffset: 0;
+    .bc.armed .seg {
+      opacity: 0.62 !important;
     }
-    .bc.armed .pt,
+    .bc.armed .seg.hi,
     .bc.armed .notes {
-      opacity: 1;
+      opacity: 1 !important;
     }
-  }
-
-  .bc.armed.drawn .trace {
-    stroke-dashoffset: 0;
-    transition: stroke-dashoffset 2.2s cubic-bezier(0.45, 0.05, 0.25, 1);
-  }
-
-  .bc.armed.drawn .pt {
-    opacity: 1;
-    transition: opacity 0.3s linear calc(var(--i) * 0.17s);
-  }
-
-  .bc.armed.drawn .notes {
-    opacity: 1;
-    transition: opacity 0.6s linear 2s;
+    .bc.armed .pt {
+      opacity: 1 !important;
+      transform: translate(-50%, -50%) !important;
+    }
+    .guide {
+      display: none;
+    }
   }
 </style>

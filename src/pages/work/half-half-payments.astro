@@ -21,28 +21,28 @@ const sections = [
 
 <CaseStudy
   slug="half-half-payments"
-  description="What payment records show about the informal merchants of Thailand's Half-Half program: who joined, who left, and how support was shared. From a PIER aBRIDGEd article."
+  description="What payment records show about informal merchants in Thailand’s Half-Half program: who joined, who left and how support was shared."
   meta={[
-    { label: 'Type', html: 'Notes on a PIER aBRIDGEd article, in Thai' },
+    { label: 'Type', html: 'Case study of a PIER aBRIDGEd article, in Thai' },
     { label: 'Published', html: '<time datetime="2025-12-23">December 23, 2025</time>' },
     { label: 'Authors', html: '<strong>Nuttapol Lertmethaphat</strong> (first author), Nada Wasi, Athiphat Muthitacharoen, Phitawat Poonpolkul' },
     { label: 'Source', html: '<a href="https://www.pier.or.th/en/abridged/2025/15/" rel="noopener">aBRIDGEd article at PIER</a>' },
   ]}
   results={[
     { value: '1.3 million', qual: 'about', label: 'merchants across 5 program phases, from October 2020 to October 2022', source: AB, where: 'section 1' },
-    { value: '30% against 9%', label: 'hold a bachelor’s degree or higher: merchants against the Labour Force Survey group', source: AB, where: 'section 2' },
+    { value: '30%', label: 'of merchants hold a bachelor’s degree or higher. The Labour Force Survey comparison group has 9%.', source: AB, where: 'section 2' },
     { value: '74%', label: 'of the government support recorded in the payment data went to the top 20% of merchants', source: AB, where: 'section 4' },
   ]}
   sections={sections}
 >
   <Section n={1} id="question" title="Question">
     <p>
-      Support for informal micro-entrepreneurs could be hard to assess, because government data do not show clearly who they are. They make up more than 70% of Thailand’s 3 million or more
-      micro and small businesses. In a downturn, informal work absorbs laid-off employees. These merchants often run short of cash.
+      Government data do not show clearly who informal micro-entrepreneurs are. As a result, support for them could be hard to assess. Informal micro-entrepreneurs make up more than 70% of
+      Thailand’s 3 million or more micro and small businesses. In a downturn, informal work absorbs laid-off employees. These merchants often run short of cash.
     </p>
     <p>
-      Half-Half (<span lang="th">คนละครึ่ง</span>) offered a way to look. The government paid half of each purchase at small merchants. All program payments moved through electronic payment
-      applications. Thus, the payment records could show who joined, how much the program helped them, and whether support was concentrated or spread out.
+      Half-Half (<span lang="th">คนละครึ่ง</span>) made it possible to see them. The government paid half of each purchase at small merchants. All program payments moved through electronic payment
+      applications. Thus, the payment records could show who joined, how much the program helped them and whether support was concentrated or spread out.
     </p>
   </Section>
 
@@ -60,17 +60,17 @@ const sections = [
 
   <Section n={3} id="data" title="Data and scale">
     <ul>
-      <li><strong>Records:</strong> de-identified electronic payment records. Transfers from government accounts mark the participating merchants. Account-holder data add age, gender, education and location.</li>
-      <li><strong>Comparison group:</strong> the Labour Force Survey gives about 2.4 million self-employed owners in eligible business types.</li>
+      <li><strong>Records:</strong> De-identified electronic payment records. Transfers from government accounts mark the participating merchants. Account-holder data add age, gender, education and location.</li>
+      <li><strong>Labour Force Survey comparison group:</strong> The Labour Force Survey gives about 2.4 million self-employed owners in eligible business types.</li>
       <li><strong>Period:</strong> October 23, 2020 to October 31, 2022, in 5 phases.</li>
-      <li><strong>Size:</strong> about 1.3 million merchants took part. The budget was above 230 billion baht.</li>
+      <li><strong>Size:</strong> About 1.3 million merchants took part. The budget was more than 230 billion baht.</li>
       <li>
-        <strong>Sales sample:</strong> the sales analysis uses 140,000 merchants expected to be paid mainly by transfer, about 11% of the 1.3 million. Each received transfers into the
+        <strong>Sales sample:</strong> The sales analysis uses 140,000 of the 1.3 million merchants. These are the ones expected to be paid mainly by transfer. Each received transfers into the
         owner’s personal account at least 30 times a month in the third quarter of 2020, and none left the program after joining.
       </li>
     </ul>
 
-    <Figure n={1} title="Budget and merchants peaked in phase 3, at 126 billion baht and about 1.1 million merchants." source={AB} where="Table 1" note="Merchant counts are research team estimates.">
+    <Figure n={1} title="Budget and merchants peaked in phase 3, at 126 billion baht and about 1.1 million merchants." source={AB} where="Table 1" note="Merchant counts are research team estimates. Table 1 counts the merchants in each phase. Table 2 counts each merchant once, in the phase of first entry, and adds to about 1.3 million.">
       <div class="pair">
         <div>
           <p class="label-micro faint pair-title">Merchants, thousand</p>
@@ -100,34 +100,34 @@ const sections = [
 
   <Section n={4} id="method" title="Method">
     <ol>
-      <li><strong>Find the merchants.</strong> Transfers from government accounts show who took part and when they entered.</li>
-      <li><strong>Describe the group.</strong> Merchants are grouped by entry phase and compared with the Labour Force Survey group on age, gender and education.</li>
-      <li><strong>Track exits.</strong> Merchants are followed from phase to phase. Leavers and stayers are checked against the Revenue Department’s bank reporting thresholds.</li>
+      <li><strong>Find the merchants:</strong> Transfers from government accounts show who took part and when they entered.</li>
+      <li><strong>Describe the group:</strong> Merchants are grouped by entry phase and compared with the Labour Force Survey comparison group on age, gender and education.</li>
+      <li><strong>Track exits:</strong> Merchants are followed from phase to phase. Leavers and stayers are checked against the Revenue Department’s bank reporting thresholds.</li>
       <li>
-        <strong>Estimate sales.</strong> For the 140,000 merchants paid mainly by transfer, weekly sales combine regular account inflows with program receipts that are doubled to estimate
+        <strong>Estimate sales:</strong> For the 140,000 merchants paid mainly by transfer, weekly sales combine regular account inflows with program receipts that are doubled to estimate
         the full purchase. Merchants that had joined are compared with those that had not yet joined.
       </li>
-      <li><strong>Measure concentration.</strong> The 1.3 million merchants are ranked by support received and split into 5 equal groups of about 260,000.</li>
-      <li><strong>Add outside evidence.</strong> A 2024 study of delivery platform merchants compares joined and comparison merchants before and after joining (difference-in-differences).</li>
+      <li><strong>Measure concentration:</strong> The 1.3 million merchants are ranked by support received and split into 5 equal groups of about 260,000.</li>
+      <li><strong>Add outside evidence:</strong> A 2024 study of delivery platform merchants compares joined and comparison merchants before and after joining (difference-in-differences).</li>
     </ol>
   </Section>
 
   <Section n={5} id="evaluation" title="Evaluation">
     <p>
-      <strong>Who joined.</strong> About 70% of merchant account holders are women. Average age is 40 to 48. Of the merchants, 30% hold a bachelor’s degree or higher, against 9% in the Labour
-      Force Survey group.
+      <strong>Who joined:</strong> About 70% of merchant account holders are women. Average age is 40 to 48. Of the merchants, 30% hold a bachelor’s degree or higher. In the Labour
+      Force Survey comparison group, the share is 9%.
     </p>
 
-    <Figure n={2} title="Merchants who joined far more often hold a bachelor’s degree or higher than the survey group. Shares are by the phase of entry." source={AB} where="Table 2" note="Comparison: Labour Force Survey.">
+    <Figure n={2} title="Merchants who joined far more often hold a bachelor’s degree or higher than the comparison group. Shares are by the phase of entry." source={AB} where="Table 2" note="Comparison group: Labour Force Survey.">
       <div class="pair">
         <div>
           <p class="label-micro faint pair-title">Bachelor’s degree or higher, percent</p>
           <BarsH
-            caption="Share with a bachelor's degree or higher, by phase of entry, percent"
+            caption="Share with a bachelor’s degree or higher, by phase of entry, percent"
             labelHead="Group"
             valueHead="Share"
             max={80}
-            rows={[...hh.phases.map((p) => ({ label: `Entered in phase ${p.phase}`, value: p.bachelor, display: `${p.bachelor.toFixed(1)}%` })), { label: 'Survey group', value: hh.comparison.bachelor, display: `${hh.comparison.bachelor}%`, ref: true }]}
+            rows={[...hh.phases.map((p) => ({ label: `Entered in phase ${p.phase}`, value: p.bachelor, display: `${p.bachelor.toFixed(1)}%` })), { label: 'Comparison group', value: hh.comparison.bachelor, display: `${hh.comparison.bachelor}%`, ref: true }]}
           />
         </div>
         <div>
@@ -137,27 +137,27 @@ const sections = [
             labelHead="Group"
             valueHead="Share"
             max={80}
-            rows={[...hh.phases.map((p) => ({ label: `Entered in phase ${p.phase}`, value: p.women, display: `${p.women.toFixed(1)}%` })), { label: 'Survey group', value: hh.comparison.women, display: `${hh.comparison.women}%`, ref: true }]}
+            rows={[...hh.phases.map((p) => ({ label: `Entered in phase ${p.phase}`, value: p.women, display: `${p.women.toFixed(1)}%` })), { label: 'Comparison group', value: hh.comparison.women, display: `${hh.comparison.women}%`, ref: true }]}
           />
         </div>
       </div>
     </Figure>
 
     <p>
-      <strong>Exits.</strong> Departures equaled 6% of the merchants who stayed in the program. In each of 4 phase pairs, leavers were less likely than stayers to meet the Revenue
+      <strong>Exits:</strong> Departures equaled 6% of the merchants who stayed in the program. In each of 4 phase pairs, leavers were less likely than stayers to meet the Revenue
       Department thresholds.
     </p>
     <p>
-      <strong>Sales.</strong> In the sample of 140,000 merchants, median weekly sales in the third quarter of 2020 were about 23,000 baht in all 4 entry groups. The estimated effect of
-      joining was about 50% on average. The 50% compares merchants that had joined with merchants that had not yet joined. The article states no control for self-selection, and merchants
-      chose when to join. Thus, the sales estimate could overstate the effect. Sales outside the program rose about 13%.
+      <strong>Sales:</strong> In the sample of 140,000 merchants, median weekly sales in the third quarter of 2020 were about 23,000 baht in all 4 entry groups. The estimated effect of
+      joining was about 50% on average. The 50% compares merchants that had joined with merchants that had not yet joined. The article notes that joining was not random (footnote 5). Merchants that
+      joined early may have expected to gain more. Thus, the 50% could overstate the effect. Sales outside the program rose about 13%.
     </p>
     <p>
       The 2024 study cited in the article covers delivery platform merchants that joined in phase 3 and sold up to 5,000 baht a week. The study estimates a gain of about 1,500 baht a
       week.
     </p>
     <p>
-      <strong>Support.</strong> The bottom 20% of merchants received 0.5% of the government support recorded in the payment data, or about 4,100 baht each. The top 20% received 74%, or
+      <strong>Support:</strong> The bottom 20% of merchants received 0.5% of the government support recorded in the payment data, or about 4,100 baht each. The top 20% received 74%, or
       about 580,000 baht each.
     </p>
 
@@ -176,7 +176,7 @@ const sections = [
 
   <Section n={6} id="limits" title="Limits">
     <ul>
-      <li>The records cover merchants that joined. The article does not yet see 2 groups that could have lost sales: informal merchants that did not join and registered merchants that did not qualify.</li>
+      <li>The records cover merchants that joined. They cannot show 2 groups that could have lost sales: informal merchants that did not join and registered merchants that did not qualify.</li>
       <li>Merchants paid mostly in cash are outside the sales analysis.</li>
       <li>The sales estimate depends on when each merchant chose to join.</li>
       <li>Income comes from transfers and could include money that is not sales.</li>
@@ -186,7 +186,7 @@ const sections = [
 
   <Section n={7} id="output" title="Output">
     <p>
-      Government data do not show clearly who this group is. The article gives a public profile of about 1.3 million Half-Half merchants: who they are, how many left, how their sales changed
+      The article gives a public profile of about 1.3 million Half-Half merchants: who they are, how many left, how their sales changed
       and how recorded government support was spread.
     </p>
   </Section>
@@ -200,10 +200,6 @@ const sections = [
       <li>
         <span>Muthitacharoen, A. (2024). Using a no-minimum 50:50 co-pay to stimulate consumption: evidence from Thailand’s digital fiscal stimulus. <i>Applied Economics Letters</i>.</span>
         <span class="tags"><span class="tag">Cited study</span><span class="tag">English</span></span>
-      </li>
-      <li>
-        <a href="/work/beveridge-curve/">Case study: Thailand’s Beveridge curve</a>
-        <span class="tags"><span class="tag">This site</span></span>
       </li>
     </ul>
   </Section>

@@ -57,3 +57,6 @@ export const education = [
 ];
 
 export const training = [{ period: 'July 2026', name: 'Agentic AI, 2.5-week intensive', provider: 'Harvard Data Science Review' }];
+
+/** "A, B and C" */
+export const andList = (items: string[]) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`);

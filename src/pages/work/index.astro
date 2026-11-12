@@ -5,14 +5,14 @@ import Plates from '../../components/Plates.astro';
 import { shortEntries } from '../../data/work';
 ---
 
-<Base title="Work" description="Three case studies on job postings, Thailand's Beveridge curve and Half-Half payments, each with its question, role, data, method and limits.">
-  <PageHead label="Work" title="Work" lede="Each case study states the question, my role, the data, the method and the limits. Every number links to a public source." />
+<Base title="Work" description="3 case studies on job postings, Thailand’s Beveridge curve and the Half-Half program, each with its question, role, data, method and limits.">
+  <PageHead label="3 case studies, 2 short entries" title="Work" lede="Each case study states the question, my role, the data, the method, the evaluation and the limits. Every result links to its public source." />
 
   <section class="wrap" aria-labelledby="cases-title">
     <div class="band-grid">
       <div class="band-label">
         <h2 class="label" id="cases-title">Case studies</h2>
-        <p class="small muted note">Built on 2 PIER Discussion Papers and 1 PIER aBRIDGEd article.</p>
+        <p class="small muted note">Built on 2 Discussion Papers and 1 aBRIDGEd article from the Puey Ungphakorn Institute for Economic Research (PIER).</p>
       </div>
       <div class="band-body">
         <Plates level={3} />
@@ -24,7 +24,7 @@ import { shortEntries } from '../../data/work';
     <div class="band-grid">
       <div class="band-label">
         <h2 class="label" id="also-title">Also at the Bank of Thailand</h2>
-        <p class="small muted note">These 2 entries follow the wording of my LinkedIn profile. The model specifications and results are not public.</p>
+        <p class="small muted note">These 2 entries follow the wording of my LinkedIn profile. These 2 entries stay at the level of detail on my LinkedIn profile.</p>
       </div>
       <div class="band-body">
         <div class="shorts rule-top">
@@ -33,7 +33,7 @@ import { shortEntries } from '../../data/work';
               <article class="short">
                 <h3 class="short-title">{s.title}</h3>
                 <p class="muted">{s.text}</p>
-                <p class="label-micro faint">{s.meta}</p>
+                <p class="label-micro faint">{s.meta.join(" · ")}</p>
               </article>
             ))
           }

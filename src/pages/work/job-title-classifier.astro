@@ -23,15 +23,15 @@ const sections = [
   slug="job-title-classifier"
   description="A model that sorts hand-written Thai and English job titles into ISCO-08 occupation codes. Method, evaluation and limits, from PIER Discussion Paper No. 228."
   meta={[
-    { label: 'Type', html: 'Methods note on a PIER Discussion Paper' },
+    { label: 'Type', html: 'Case study of a PIER Discussion Paper' },
     { label: 'Published', html: '<time datetime="2025-01-13">January 13, 2025</time>' },
-    { label: 'Authors', html: '<strong>Nuttapol Lertmethaphat</strong> (first author), Nuarpear Lekfuangfu, Pucktada Treeratpituk' },
+    { label: 'Authors', html: '<strong>Nuttapol Lertmethaphat</strong> (first author), Nuarpear Lekfuangfu and Pucktada Treeratpituk' },
     { label: 'Source', html: '<a href="https://www.pier.or.th/en/dp/228/" rel="noopener">Discussion Paper No. 228</a> · <a href="https://www.pier.or.th/files/dp/pier_dp_228.pdf" rel="noopener">PDF</a>' },
   ]}
   results={[
-    { value: '71%', label: 'top-1 accuracy at the 4-digit ISCO-08 level, in 5-fold cross-validation on Department of Employment records', source: DP, where: 'section 4.1' },
+    { value: '71%', label: 'accuracy at the 4-digit level, in 5-fold cross-validation on Department of Employment records', source: DP, where: 'section 4.1' },
     { value: '83%', label: 'of titles had the right code among the model’s top 3 choices', source: DP, where: 'section 4.2' },
-    { value: '1.1 million', qual: 'over', label: 'job posts from 2 online platforms coded, from late 2020 to late 2023', source: DP, where: 'section 5.2' },
+    { value: '1.1 million', qual: 'more than', label: 'job postings from 2 online job platforms coded, from the fourth quarter of 2020 to the third quarter of 2023', source: DP, where: 'section 5.2' },
   ]}
   sections={sections}
 >
@@ -41,8 +41,9 @@ const sections = [
       paper describes it as a central framework for labor market analysis in academic research and at central banks.
     </p>
     <p>
-      Unemployment comes from the monthly Labour Force Survey. Vacancies had no equivalent, because the Surveys of Labour Demand were irregular and covered only selected sectors. Online job
-      sites post daily and in real time. Yet each job title is written by hand, in Thai or in English. Thus, postings cannot be counted by occupation until the titles are standardized.
+      Unemployment comes from the monthly Labour Force Survey. Vacancies had no equivalent. The Surveys of Labour Demand were irregular and covered only selected manufacturing establishments. Online job
+      platforms post daily and in real time. Yet each job title is written by hand, in Thai or in English. Thus, postings cannot be counted by occupation until the titles are standardized
+      into the International Standard Classification of Occupations (ISCO-08).
     </p>
   </Section>
 
@@ -55,17 +56,20 @@ const sections = [
 
   <Section n={3} id="data" title="Data and scale">
     <p>
-      Training data come from the job-posting archive of Thailand’s Department of Employment (DOE). It holds hundreds of thousands of hand-written records. Each record holds a job title and
+      Training data come from the job-posting archive of Thailand’s Department of Employment (DOE). It contains hundreds of thousands of hand-written records. Each record pairs a job title with
       an ISCO code. DOE staff in different regional offices assigned the 4-digit codes by hand.
     </p>
     <p>
-      The ISCO-08 handbook adds formal descriptions of 415 unit groups. Major groups 0 and 6 are excluded from the study. The paper does not reconcile the 2 counts.
+      The ISCO-08 handbook adds formal descriptions of 415 unit groups. ISCO-08, the occupation classification of the International Labour Organization, has 436 unit groups. Major group 0 holds 3 of them and major group 6 holds 18. The study excludes both groups. Thus, 415 unit groups remain.
     </p>
-    <p>After training, the model was applied to more than 1.1 million job posts from 2 online job platforms. The posts cover the fourth quarter of 2020 to the third quarter of 2023.</p>
+    <p>After training, the model was applied to more than 1.1 million job postings from 2 online job platforms. The postings cover the fourth quarter of 2020 to the third quarter of 2023.</p>
   </Section>
 
   <Section n={4} id="method" title="Method">
     <p>The steps below are reconstructed from sections 2.4 and 3 of the paper. The paper does not number them.</p>
+    <p>
+      Top-1 accuracy counts a title as right when the model’s first choice is the correct code. Top-3 accuracy counts it as right when the correct code is among the first 3 choices.
+    </p>
 
     <Figure n={1} title="From a hand-written title to a 4-digit ISCO-08 code. The Phi-3 re-check was tested and dropped." source={DP} where="sections 2.4, 3 and 4.2" wide>
       <div class="flow">
@@ -100,7 +104,7 @@ const sections = [
         English text. The paper names no translation tool and does not measure translation error.
       </li>
       <li>
-        Turn each title into a list of numbers that captures its meaning (a sentence embedding, here the Universal Sentence Encoder). WangchanBERTa, a Thai language model, was tested and not
+        Turn each title into a list of numbers that captures its meaning (a sentence embedding, here the Universal Sentence Encoder). WangchanBERTa, a Thai language model, was tested. The Universal Sentence Encoder was
         chosen.
       </li>
     </ol>
@@ -110,7 +114,7 @@ const sections = [
         Repair the training labels in 2 phases. The majority rule keeps the code that clearly dominates for a title. If the cosine similarity passes a tuned threshold, the close-match step
         gives each remaining title the code of its closest cleaned title.
       </li>
-      <li>Train 6 models and compare them with 5-fold cross-validation: the data are split into 5 parts, and each part is held out once.</li>
+      <li>Train 6 models and compare them with 5-fold cross-validation. The data are split into 5 parts, and each part is held out once.</li>
       <li>Keep the model with the highest accuracy: XGBoost, a set of small decision trees. Each tree corrects the errors of the one before.</li>
     </ol>
     <p>On a new title, the title goes through steps 1 to 3, and the XGBoost model assigns the code.</p>
@@ -119,7 +123,7 @@ const sections = [
 
   <Section n={5} id="evaluation" title="Evaluation">
     <p>
-      Each model was scored on accuracy with 5-fold cross-validation on Department of Employment records with repaired labels. The paper chose accuracy because precision and recall for each
+      Each model was scored on accuracy with 5-fold cross-validation on DOE records with repaired labels. The paper chose accuracy because precision and recall for each
       of 415 categories would be impractical to analyze.
     </p>
     <p>
@@ -156,7 +160,7 @@ const sections = [
       />
     </Figure>
 
-    <p class="aside">The paper reports no accuracy for online postings, the data the model was applied to.</p>
+    <p class="aside">The paper reports no accuracy for online postings. The model was applied to those postings.</p>
   </Section>
 
   <Section n={6} id="limits" title="Limits">
@@ -166,11 +170,11 @@ const sections = [
       <li>Agriculture and public-sector jobs are rare in both sources.</li>
       <li>ISCO labels limit how well the model can recognize emerging jobs such as green jobs.</li>
       <li>
-        Some neighbors are confused: 24% of Elementary Occupations (group 9) were predicted as Service and Sales Workers (group 5). The paper says this may stem from inconsistent codes in the
+        Some neighbors are confused: 24% of elementary occupations (group 9) were predicted as service and sales workers (group 5). The paper says this may stem from inconsistent codes in the
         training labels. It could also be an error of the model. No human-coded sample tests either reading.
       </li>
     </ul>
-    <p class="aside">The code, the trained model and the DOE records are not linked here. Access and disclosure rules sit with PIER.</p>
+    <p class="aside">This page reports published aggregates and shows no row-level records.</p>
   </Section>
 
   <Section n={7} id="output" title="Output">
@@ -187,8 +191,8 @@ const sections = [
         <span class="tags"><span class="tag solid">Discussion Paper No. 228</span><span class="tag">English</span></span>
       </li>
       <li>
-        <a href="https://www.pier.or.th/files/dp/pier_dp_228.pdf" rel="noopener">The paper as a PDF</a>
-        <span class="tags"><span class="tag">PDF</span><span class="tag">English</span></span>
+        <a href="https://www.pier.or.th/files/dp/pier_dp_228.pdf" rel="noopener">Paper (PDF)</a>
+        <span class="tags"><span class="tag">English</span></span>
       </li>
       <li>
         <a href="/work/beveridge-curve/">Case study: Thailand’s Beveridge curve</a>
@@ -199,7 +203,7 @@ const sections = [
         <span class="tags"><span class="tag solid">Blog</span><span class="tag">In Thai</span></span>
       </li>
     </ul>
-    <p class="aside after">The blog post reports more than 300,000 postings from 1 website. It is a different dataset from the 1.1 million posts above.</p>
+    <p class="aside after">The blog post reports more than 300,000 postings from 1 website, from October 2020 to July 2023. The paper reports more than 1.1 million job postings from 2 online job platforms, from the fourth quarter of 2020 to the third quarter of 2023. No source says whether the 2 datasets overlap.</p>
   </Section>
 </CaseStudy>
 

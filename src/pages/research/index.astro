@@ -19,19 +19,19 @@ const jsonld = papers.map((p) => ({
 }));
 ---
 
-<Base title="Research" description="Six published pieces on job postings, the Beveridge curve, the Half-Half program and generative AI: 2 PIER Discussion Papers in English and 4 articles in Thai." jsonld={jsonld}>
-  <PageHead label="Research" title="Research" lede={`${research.length} pieces, with the newest at the top: 2 Discussion Papers in English, 3 aBRIDGEd articles in Thai and 1 Thai blog post.`} />
+<Base title="Research" description="6 published pieces on job postings, the Beveridge curve, the Half-Half program and generative AI: 2 PIER Discussion Papers in English, 3 aBRIDGEd articles and 1 blog post in Thai." jsonld={jsonld}>
+  <PageHead label={`${research.length} pieces, newest first`} title="Research" lede={`The list has ${research.length} pieces and the newest is at the top. They are 2 Discussion Papers in English, and 3 aBRIDGEd articles and 1 blog post in Thai.`} />
 
   <section class="wrap section-b" aria-label="Published pieces">
     <div class="band-grid">
       <div class="band-label">
         <p class="label">Published by PIER</p>
         <p class="small muted note">
-          The Puey Ungphakorn Institute for Economic Research (PIER) publishes my work under the name <strong>Nuttapol Lertmethaphat</strong>.
+          The Puey Ungphakorn Institute for Economic Research (PIER) has published my work under the name <strong>Nuttapol Lertmethaphat</strong>.
         </p>
-        <p class="small muted note">Discussion Papers are the institute's numbered research papers. aBRIDGEd articles explain research in plain language, in Thai.</p>
+        <p class="small muted note">Discussion Papers are the institute’s numbered research papers. aBRIDGEd articles explain research in plain language, in Thai.</p>
         <p class="small note">
-          <a href={site.links.pier} rel="noopener">PIER member page</a>
+          <a href={site.links.pier} rel="noopener">Publications at PIER</a>
         </p>
       </div>
       <div class="band-body">
