@@ -16,7 +16,7 @@ export interface Piece {
   date: string; // YYYY-MM-DD, the PIER publication date
   /** Authors in the published order, with the PIER spelling. */
   authors: string[];
-  leadAuthor?: boolean;
+  firstAuthor?: boolean;
   language: 'English' | 'Thai';
   /** One or two plain sentences written from the source text. */
   summary: string;
@@ -37,10 +37,10 @@ export const research: Piece[] = [
     kind: 'aBRIDGEd',
     date: '2025-12-23',
     authors: ['Nuttapol Lertmethaphat', 'Nada Wasi', 'Athiphat Muthitacharoen', 'Phitawat Poonpolkul'],
-    leadAuthor: true,
+    firstAuthor: true,
     language: 'Thai',
     summary:
-      'Payment records show who the Half-Half merchants were. Of about 1.3 million over 5 phases, about 70% were women. Merchants with a bachelor’s degree made up 30%, against 9% in the Labour Force Survey comparison group.',
+      'Payment records show who the Half-Half merchants were. Of about 1.3 million over 5 phases, about 70% were women. Merchants with a bachelor’s degree or higher made up 30%, against 9% in the Labour Force Survey comparison group.',
     links: [{ label: 'Read the article', href: 'https://www.pier.or.th/en/abridged/2025/15/', note: 'In Thai' }],
     caseStudy: '/work/half-half-payments/',
   },
@@ -70,7 +70,7 @@ export const research: Piece[] = [
       'The article explains the Beveridge curve and builds examples for Thailand from 2 sources: Department of Employment data and online job platforms. In the Department’s data, vacancies per jobseeker stayed just under 1 before January 2020 and reached about 3.6 in late 2023.',
     links: [
       { label: 'Read the article', href: 'https://www.pier.or.th/en/abridged/2025/04/', note: 'In Thai' },
-      { label: 'English edition', href: '/research/AB_beveridge/abridge-beveridge-curve-en.html', note: 'Machine-translated' },
+      { label: 'English edition', href: '/research/beveridge-curve-english-edition/', note: 'Machine-translated' },
     ],
     caseStudy: '/work/beveridge-curve/',
   },
@@ -101,7 +101,7 @@ export const research: Piece[] = [
     number: 228,
     date: '2025-01-13',
     authors: ['Nuttapol Lertmethaphat', 'Nuarpear Lekfuangfu', 'Pucktada Treeratpituk'],
-    leadAuthor: true,
+    firstAuthor: true,
     language: 'English',
     summary:
       'The paper develops an algorithm that standardizes hand-written job titles from online job sites in Thailand, in Thai and English, into ISCO-08 occupation codes down to the 4-digit level. Among 6 models tested with 5-fold cross-validation, gradient boosting on sentence embeddings performed best.',
@@ -121,7 +121,7 @@ export const research: Piece[] = [
     kind: 'Blog',
     date: '2023-11-23',
     authors: ['Nuttapol Lertmethaphat', 'Nuarpear Lekfuangfu', 'Nada Wasi'],
-    leadAuthor: true,
+    firstAuthor: true,
     language: 'Thai',
     summary:
       'From more than 300,000 postings by more than 5,500 employers (October 2020 to July 2023), about 60% of those asking for a bachelor’s degree or less set an age ceiling of 36 or younger. Nearly 40% of postings below bachelor’s level specify a gender.',

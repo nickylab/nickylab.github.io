@@ -1,5 +1,6 @@
 ---
 import Arrow from './Arrow.astro';
+import Signature from './Signature.astro';
 import { site, longDate } from '../data/site';
 
 interface Props {
@@ -32,6 +33,9 @@ const updated = longDate(new Date());
               LinkedIn <Arrow dir="out" />
             </a>
           </div>
+          <p class="label-micro faint clock" data-clock hidden>
+            Toronto time: <span data-clock-time></span>
+          </p>
         </div>
       </div>
     </section>
@@ -53,15 +57,31 @@ const updated = longDate(new Date());
         <li><a href={site.links.pier} rel="me noopener">PIER profile</a></li>
       </ul>
     </div>
-    <div class="colophon label-micro faint">
-      <p>Last updated {updated}</p>
-      <p>Visits are counted with GoatCounter. It sets no cookies.</p>
-      <p>Set in Fraunces, Instrument Sans and Anuphan. Built as a static site on GitHub Pages.</p>
+    <div class="colophon">
+      <a class="sig" href="/work/beveridge-curve/" aria-label="About the mark: Thailand's Beveridge curve">
+        <Signature size={44} />
+      </a>
+      <div class="label-micro faint lines">
+        <p>The mark traces Thailand’s Beveridge curve over 13 months, from Discussion Paper No. 232.</p>
+        <p>Last updated {updated}. Visits are counted with GoatCounter. It sets no cookies.</p>
+        <p>Set in Fraunces, Instrument Sans, Geist Mono and Anuphan. Built as a static site on GitHub Pages.</p>
+      </div>
     </div>
   </div>
 </footer>
 
 <script>
+  // A small sign of life: the local time where the reader's message will arrive.
+  const clock = document.querySelector<HTMLElement>('[data-clock]');
+  const face = clock?.querySelector<HTMLElement>('[data-clock-time]');
+  if (clock && face) {
+    const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Toronto', hour: 'numeric', minute: '2-digit' });
+    const tick = () => (face.textContent = fmt.format(new Date()));
+    tick();
+    clock.hidden = false;
+    setInterval(tick, 30000);
+  }
+
   document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
     const label = btn.querySelector<HTMLElement>('[data-copy-label]');
     btn.addEventListener('click', async () => {
@@ -116,6 +136,10 @@ const updated = longDate(new Date());
     gap: var(--s-6);
     margin-top: var(--s-6);
     font-size: var(--fs-small);
+  }
+
+  .clock {
+    margin-top: var(--s-6);
   }
 
   .copy {
@@ -182,11 +206,28 @@ const updated = longDate(new Date());
 
   .colophon {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 2rem;
+    align-items: center;
+    gap: 1.25rem;
     margin-top: var(--s-8);
-    padding-top: var(--s-4);
+    padding-top: var(--s-5);
     border-top: 1px solid var(--rule-2);
+  }
+
+  .sig {
+    flex: none;
+    color: var(--ink-2);
+    display: block;
+    padding: 0.25rem;
+    margin: -0.25rem;
+  }
+
+  .sig:hover {
+    color: var(--ink);
+  }
+
+  .lines {
+    display: grid;
+    gap: 0.2rem;
   }
 
   @media (max-width: 56rem) {

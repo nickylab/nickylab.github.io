@@ -25,7 +25,7 @@ export const caseStudies: CaseStudy[] = [
     deck: 'A classifier turns hand-written Thai and English job titles into ISCO-08 occupation codes. Online postings can then be counted by occupation.',
     kind: 'Discussion Paper No. 228',
     date: '2025-01-13',
-    role: 'Lead author',
+    role: 'First author',
     coauthors: ['Nuarpear Lekfuangfu', 'Pucktada Treeratpituk'],
     stat: {
       value: '71%',
@@ -56,7 +56,7 @@ export const caseStudies: CaseStudy[] = [
     deck: 'Payment records from the Half-Half program show who informal micro-entrepreneurs are, how their sales changed and how support was shared.',
     kind: 'aBRIDGEd article',
     date: '2025-12-23',
-    role: 'Lead author',
+    role: 'First author',
     coauthors: ['Nada Wasi', 'Athiphat Muthitacharoen', 'Phitawat Poonpolkul'],
     language: 'In Thai',
     stat: {

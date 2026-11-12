@@ -33,7 +33,7 @@ const program =
         <h2 class="label" id="bio-title">Bio</h2>
       </div>
       <div class="band-body prose">
-        <p>Since January 2026, I have been an Advisor at the BIS Innovation Hub Toronto Centre.</p>
+        {site.showCurrentRole && <p>Since January 2026, I have been an Advisor at the BIS Innovation Hub Toronto Centre.</p>}
         <p>
           I worked at the Bank of Thailand from June 2017 to January 2026. As a Senior Economist from July 2020, I developed and maintained a semi-structural model for policy rate projections and
           scenario analysis. I also built a Financial Cycle model, a Growth-at-Risk framework and a forecasting framework for GDP and loan growth.
@@ -44,7 +44,7 @@ const program =
         </p>
         <p>
           I have co-authored 2 PIER Discussion Papers in English and 4 articles and posts in Thai, from 2023 to 2025. They cover job postings, the Beveridge curve, the Half-Half program and
-          generative AI. I am lead author of Discussion Paper No. 228.
+          generative AI. I am the first author of Discussion Paper No. 228.
         </p>
         <p>I hold an M.S. in Applied Analytics from Columbia University and a B.Econ. in Monetary Economics from Thammasat University.</p>
       </div>
@@ -58,7 +58,7 @@ const program =
       <div class="band-body">
         <ol class="roles" role="list">
           {
-            career.map((r) => (
+            career.filter((r) => site.showCurrentRole || r.role !== 'Advisor').map((r) => (
               <li class="role">
                 <p class="label-micro role-when">{r.period}</p>
                 <div>
@@ -132,7 +132,7 @@ const program =
                 <dd>
                   <span class="small">{p.label}</span>
                   <span class="source">
-                    <a href={p.source.href} rel="noopener">{[p.source.label, p.where].filter(Boolean).join(', ')}</a>
+                    Source: <a href={p.source.href} rel="noopener">{[p.source.label, p.where].filter(Boolean).join(', ')}</a>
                   </span>
                 </dd>
               </div>
@@ -148,10 +148,10 @@ const program =
       </div>
       <div class="band-body">
         <blockquote class="program">
-          <p>{program}</p>
+          <p>{site.showCurrentRole ? program : program.replace('is an Advisor at the BIS Innovation Hub Toronto Centre. From', 'is an economist. From')}</p>
         </blockquote>
         <p class="program-actions small">
-          <button class="go quiet copy" type="button" data-copy={program}><span data-copy-label>Copy this bio</span></button>
+          <button class="go quiet copy" type="button" data-copy={site.showCurrentRole ? program : program.replace('is an Advisor at the BIS Innovation Hub Toronto Centre. From', 'is an economist. From')}><span data-copy-label>Copy this bio</span></button>
         </p>
         <p class="small muted full">{site.disclaimerFull}</p>
       </div>

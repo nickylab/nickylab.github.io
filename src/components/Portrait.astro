@@ -9,11 +9,13 @@ import fallbackUrl from '../assets/portrait/linescreen.webp?url';
 interface Props {
   alt: string;
   class?: string;
+  /** 1 draws lines only. Lower values let the photograph's own tone show through. */
+  mix?: number;
 }
-const { alt, class: cls } = Astro.props;
+const { alt, class: cls, mix = 1 } = Astro.props;
 ---
 
-<div class:list={['portrait', cls]} data-portrait data-tone={toneUrl}>
+<div class:list={['portrait', cls]} data-portrait data-tone={toneUrl} data-mix={mix}>
   <canvas role="img" aria-label={alt}></canvas>
   <span class="print" role="img" aria-label={alt} style={`--src:url(${fallbackUrl})`} hidden></span>
   <noscript><span class="print" role="img" aria-label={alt} style={`--src:url(${fallbackUrl})`}></span></noscript>
@@ -53,7 +55,7 @@ const { alt, class: cls } = Astro.props;
   varying vec2 v;
   uniform sampler2D uTone;
   uniform vec2 uRes, uPtr;
-  uniform float uPitch, uAngle, uRelief, uReveal, uDpr, uInvert;
+  uniform float uPitch, uAngle, uRelief, uReveal, uDpr, uInvert, uMix;
   uniform vec3 uInk;
 
   float lines(vec2 p, float ang, float pitch, float bend, float share, float relief) {
@@ -83,6 +85,9 @@ const { alt, class: cls } = Astro.props;
     float i2 = lines(p, a0 - .82, uPitch * 1.12, bend * .4, .6 * pow(d2, 1.1) * soft, relief) * step(.001, d2);
     ink = ink + i1 - ink * i1;
     ink = ink + i2 - ink * i2;
+    // Blend the line screen with the continuous tone of the photograph, so the face keeps its detail.
+    float tone = pow(mix(0., dark, mask), 1.12) * .97;
+    ink = mix(tone, ink, uMix);
     ink *= fade;
     ink *= smoothstep(0., .22, uReveal * 1.25 - (uv.x * .75 + uv.y * .25));
     gl_FragColor = vec4(uInk * ink, ink);
@@ -130,6 +135,8 @@ const { alt, class: cls } = Astro.props;
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     const U = (n: string) => gl.getUniformLocation(prog, n);
 
+    const q = new URLSearchParams(location.search).get('mix');
+    const mixAmount = q !== null ? +q : +(root.dataset.mix || 1);
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const hover = matchMedia('(hover: hover) and (pointer: fine)').matches;
     const state = { ptr: [0, 0], target: [0, 0], reveal: still ? 1 : 0, t0: 0, raf: 0, dpr: 1, ready: false, seen: false };
@@ -162,6 +169,7 @@ const { alt, class: cls } = Astro.props;
       gl.uniform1f(U('uRelief'), pitch * 1.17);
       gl.uniform1f(U('uReveal'), state.reveal);
       gl.uniform1f(U('uInvert'), invert);
+      gl.uniform1f(U('uMix'), mixAmount);
       gl.uniform2f(U('uPtr'), state.ptr[0], state.ptr[1]);
       gl.uniform3f(U('uInk'), ink[0], ink[1], ink[2]);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);

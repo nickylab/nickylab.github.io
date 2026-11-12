@@ -29,7 +29,7 @@ const person = {
   '@id': `${site.url}/#person`,
   name: site.formalName,
   alternateName: [site.name, 'Nuttapol "Nick" Lertmethaphat', site.thaiName],
-  jobTitle: 'Advisor',
+  ...(site.showCurrentRole ? { jobTitle: 'Advisor' } : {}),
   description: site.shareDescription,
   url: `${site.url}/`,
   image: `${site.url}/og/portrait.jpg`,

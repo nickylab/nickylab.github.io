@@ -28,6 +28,7 @@
   --band-rule: rgb(236 231 218 / 0.2);
   --band-accent: #86d3b4;
   --band-mark: #e49a7c;
+  --mark-dot: #86d3b4;
 
   /* Type */
   --display: var(--font-display), 'Iowan Old Style', Georgia, serif;
@@ -88,6 +89,7 @@
   --selection: #24493c;
   --band: #0a0e0d;
   --band-2: #121916;
+  --mark-dot: #1b5644;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -107,6 +109,7 @@
     --selection: #24493c;
     --band: #0a0e0d;
     --band-2: #121916;
+    --mark-dot: #1b5644;
   }
 }
 
@@ -491,7 +494,7 @@ p {
 }
 
 .source a {
-  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
 }
 
 .visually-hidden {
@@ -545,6 +548,13 @@ p {
         transform: none;
       }
     }
+  }
+}
+
+@media (max-width: 40rem) {
+  .display,
+  h1 {
+    font-weight: 350;
   }
 }
 

@@ -5,7 +5,7 @@ import { caseStudies } from '../data/work';
 
 export const GET: APIRoute = () => {
   const today = new Date().toISOString().slice(0, 10);
-  const paths = ['/', '/work/', ...caseStudies.map((c) => `/work/${c.slug}/`), '/research/', '/about/', '/research/AB_beveridge/abridge-beveridge-curve-en.html'];
+  const paths = ['/', '/work/', ...caseStudies.map((c) => `/work/${c.slug}/`), '/research/', '/research/beveridge-curve-english-edition/', '/about/'];
   const body =
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     paths.map((p) => `  <url><loc>${site.url}${p}</loc><lastmod>${today}</lastmod></url>`).join('\n') +

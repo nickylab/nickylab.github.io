@@ -25,12 +25,12 @@ const sections = [
   meta={[
     { label: 'Type', html: 'Notes on a PIER aBRIDGEd article, in Thai' },
     { label: 'Published', html: '<time datetime="2025-12-23">December 23, 2025</time>' },
-    { label: 'Authors', html: '<strong>Nuttapol Lertmethaphat</strong> (lead author), Nada Wasi, Athiphat Muthitacharoen, Phitawat Poonpolkul' },
+    { label: 'Authors', html: '<strong>Nuttapol Lertmethaphat</strong> (first author), Nada Wasi, Athiphat Muthitacharoen, Phitawat Poonpolkul' },
     { label: 'Source', html: '<a href="https://www.pier.or.th/en/abridged/2025/15/" rel="noopener">aBRIDGEd article at PIER</a>' },
   ]}
   results={[
     { value: '1.3 million', qual: 'about', label: 'merchants across 5 program phases, from October 2020 to October 2022', source: AB, where: 'section 1' },
-    { value: '30% against 9%', label: 'hold a bachelor’s degree: merchants against the Labour Force Survey group', source: AB, where: 'section 2' },
+    { value: '30% against 9%', label: 'hold a bachelor’s degree or higher: merchants against the Labour Force Survey group', source: AB, where: 'section 2' },
     { value: '74%', label: 'of the government support recorded in the payment data went to the top 20% of merchants', source: AB, where: 'section 4' },
   ]}
   sections={sections}
@@ -47,14 +47,14 @@ const sections = [
   </Section>
 
   <Section n={2} id="role" title="My role">
-    <p>I am lead author. My co-authors are Nada Wasi, Athiphat Muthitacharoen and Phitawat Poonpolkul.</p>
+    <p>I am the first author. My co-authors are Nada Wasi, Athiphat Muthitacharoen and Phitawat Poonpolkul.</p>
     <p>
       From February 2025 to January 2026, I was a Visiting Senior Data Scientist at PIER. My LinkedIn profile describes an analytics framework in SQL (Impala dialect) with common table
       expressions, window functions, Parquet storage and partitioning. It turns 68 billion payment transactions from more than 150 million bank accounts into analysis-ready tables.
     </p>
     <p class="aside">
-      The article does not mention this framework or say how many transactions it used. The delivery platform results in the article come from a 2024 study by Athiphat Muthitacharoen, who
-      is also a co-author.
+      The article does not mention this framework or say how many transactions it used. The delivery platform results in the article come from a 2024 study that the article cites
+      (Muthitacharoen, 2024).
     </p>
   </Section>
 
@@ -114,11 +114,11 @@ const sections = [
 
   <Section n={5} id="evaluation" title="Evaluation">
     <p>
-      <strong>Who joined.</strong> About 70% of merchant account holders are women. Average age is 40 to 48. Of the merchants, 30% hold a bachelor’s degree, against 9% in the Labour Force
-      Survey group.
+      <strong>Who joined.</strong> About 70% of merchant account holders are women. Average age is 40 to 48. Of the merchants, 30% hold a bachelor’s degree or higher, against 9% in the Labour
+      Force Survey group.
     </p>
 
-    <Figure n={2} title="Merchants who joined far more often hold a bachelor’s degree than the survey group. Shares are by the phase of entry." source={AB} where="Table 2" note="Comparison: Labour Force Survey.">
+    <Figure n={2} title="Merchants who joined far more often hold a bachelor’s degree or higher than the survey group. Shares are by the phase of entry." source={AB} where="Table 2" note="Comparison: Labour Force Survey.">
       <div class="pair">
         <div>
           <p class="label-micro faint pair-title">Bachelor’s degree or higher, percent</p>
@@ -153,7 +153,7 @@ const sections = [
       chose when to join. Thus, the sales estimate could overstate the effect. Sales outside the program rose about 13%.
     </p>
     <p>
-      A 2024 study by Athiphat Muthitacharoen covers delivery platform merchants that joined in phase 3 and sold up to 5,000 baht a week. The study estimates a gain of about 1,500 baht a
+      The 2024 study cited in the article covers delivery platform merchants that joined in phase 3 and sold up to 5,000 baht a week. The study estimates a gain of about 1,500 baht a
       week.
     </p>
     <p>

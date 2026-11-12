@@ -22,6 +22,10 @@ export const site = {
     focus: 'AI and machine learning for financial supervision and economic research.',
     place: 'Toronto, Ontario',
   },
+  // One switch for every mention of the current role (hero, About, roles, program bio, search metadata).
+  // Set it to false to publish the site without naming the current employer.
+  showCurrentRole: true,
+
   // The 3 rows under the hero statement. The first row repeats the wording of the LinkedIn headline and says nothing more about current work.
   credentials: [
     { label: 'Now', lead: 'Advisor, BIS Innovation Hub Toronto Centre', text: 'AI and machine learning for financial supervision and economic research.' },

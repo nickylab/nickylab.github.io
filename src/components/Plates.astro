@@ -45,7 +45,7 @@ const date = (iso: string) => longDate(new Date(iso + 'T00:00:00Z'));
             <p class="stat-value">{c.stat.value}</p>
             <p class="small muted stat-label">{c.stat.label}</p>
             <p class="source">
-              {c.stat.source.label}, {c.stat.where}
+              Source: {c.stat.source.label}, {c.stat.where}
             </p>
           </div>
           <span class="plate-arrow" aria-hidden="true">

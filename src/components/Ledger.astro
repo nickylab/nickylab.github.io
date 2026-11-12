@@ -24,7 +24,7 @@ const date = (iso: string) => longDate(new Date(iso + 'T00:00:00Z'));
           <p class="row-tags">
             <span class="tag solid">{kindLabel(p)}</span>
             {p.language === 'Thai' && <span class="tag">In Thai</span>}
-            {p.leadAuthor && <span class="tag">Lead author</span>}
+            {p.firstAuthor && <span class="tag">First author</span>}
           </p>
           <h3 class="row-title" lang={p.titleLang === 'th' ? 'th' : undefined}>
             <a href={p.links[0].href} rel="noopener">

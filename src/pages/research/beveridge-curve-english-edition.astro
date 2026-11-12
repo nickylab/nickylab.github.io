@@ -1,0 +1,226 @@
+---
+// English edition of the aBRIDGEd article of July 15, 2025. The text is a machine translation
+// of the Thai original at PIER and is labeled as such.
+import Base from '../../layouts/Base.astro';
+import Arrow from '../../components/Arrow.astro';
+---
+
+<Base title="Beveridge curve: a key indicator of labor markets (English edition)" description="Machine-translated English edition of the PIER aBRIDGEd article on constructing Thailand's Beveridge curve from 2 alternative data sources.">
+  <article>
+    <header class="wrap head">
+      <p class="label crumb"><a href="/research/">Research</a><span class="sep" aria-hidden="true">/</span>English edition</p>
+      <h1 class="display title">Beveridge curve: a key indicator of labor markets and macroeconomic conditions</h1>
+      <p class="lede deck">Constructing Thailand’s Beveridge curve from 2 alternative data sources.</p>
+      <p class="notice">
+        <span class="tag solid">Machine-translated</span>
+        <span>
+          This page is a machine translation of the Thai article published by PIER on <time datetime="2025-07-15">July 15, 2025</time>. Some wording may differ from the original. The Thai
+          original is authoritative.
+        </span>
+      </p>
+      <dl class="facts rule-top">
+        <div><dt class="label-micro faint">Authors</dt><dd class="small">Nuarpear Lekfuangfu, <strong>Nuttapol Lertmethaphat</strong>, Pucktada Treeratpituk</dd></div>
+        <div><dt class="label-micro faint">Series</dt><dd class="small">PIER aBRIDGEd</dd></div>
+        <div>
+          <dt class="label-micro faint">Original</dt>
+          <dd class="small">
+            <a href="https://www.pier.or.th/en/abridged/2025/04/" rel="noopener" lang="th">Beveridge curve: ตัวชี้วัดสำคัญของตลาดแรงงานและสภาวะเศรษฐกิจ</a>
+          </dd>
+        </div>
+      </dl>
+    </header>
+
+    <div class="wrap body">
+      <div class="prose">
+        <p>
+          The Beveridge curve captures the relationship between unemployment and job vacancies. It helps us track shifts in labor-market conditions, so it has become a core tool in
+          macroeconomic analysis for both labor policy and monetary policy. Because the Beveridge curve reflects labor-market tightness, central banks can use it alongside the Phillips curve
+          to better understand how labor-market dynamics relate to inflation.
+        </p>
+        <p>
+          Thailand has not routinely produced a Beveridge curve, largely because of data limitations, especially the lack of a reliable time series on vacancies. This note illustrates how
+          to construct a Beveridge curve for Thailand by leveraging 2 relevant sources: administrative statistics from the Department of Employment, Ministry of Labour, and online
+          job-platform data. We outline how to compute vacancy and jobseeker measures from each source, discuss coverage differences, and show how the curve can be assembled for Thai
+          labor-market monitoring.
+        </p>
+
+        <h2>Why the Beveridge curve matters</h2>
+        <p>
+          The Beveridge curve shows a negative relationship between unemployment (U) and vacancies (V). When vacancies rise, unemployment tends to fall. Movements along a given curve
+          reflect cyclical tightness or slack. In tight labor markets, unemployment is low while vacancies are high. This is typically associated with wage pressure and appears in the upper
+          left of the curve. In slack markets, we observe the opposite, shown in the lower right.
+        </p>
+        <p>
+          By contrast, shifts of the curve reflect changes in matching efficiency. An inward shift suggests improved matching, consistent with better information flows or more efficient
+          intermediation. An outward shift suggests worse matching due to structural change or frictions that make it harder to connect jobseekers with openings. As a result, central banks
+          use the Beveridge curve, together with the Phillips curve, to diagnose the sources of inflationary pressure and gauge how quickly wages may adjust.
+        </p>
+
+        <h2>Building a Beveridge curve for Thailand</h2>
+        <p>
+          Thailand faces practical hurdles because there is no single, long-running official vacancy series that covers the whole economy. Still, we can combine 2 sources to approximate
+          vacancies and job search intensity, then construct a curve.
+        </p>
+        <ul>
+          <li>
+            <strong>Department of Employment (DOE) monthly postings.</strong> Publicly available aggregates begin in January 2014 and extend to the present. These reflect employers who use
+            DOE channels (on-site and online), so coverage is incomplete across all sectors.
+          </li>
+          <li>
+            <strong>Online job-platform postings.</strong> Employers post openings directly on job platforms. These data require additional processing, since they are unstructured and must
+            be mapped to standard occupation codes using machine-learning tools.
+          </li>
+        </ul>
+        <p>
+          Unemployment is available from Thailand’s official labor force survey. For the job-platform data, we harmonize titles and map them to ISCO-compatible codes, following our related
+          work. See Lertmethaphat et al. (2025) for details.
+        </p>
+
+        <h2>Examples from Thailand</h2>
+        <p>
+          <strong>Labor-market tightness (V/U).</strong> Using DOE data, the vacancy-to-jobseeker ratio hovered just under 1 during the years prior to January 2020, implying more jobseekers
+          than openings. The ratio rose after 2020 and reached about 3.6 in late 2023, indicating tighter conditions. From the same source we can also construct a Beveridge curve for the
+          DOE-covered segment of the market.
+        </p>
+        <p>
+          <strong>Monthly Beveridge curves.</strong> A DOE-based monthly curve for November 2020 through November 2021 displays an atypical shape with high month-to-month volatility. This
+          short, post-pandemic window makes it hard to separate movements along the curve from shifts of the curve itself.
+        </p>
+        <p>
+          <strong>Online-platform curve.</strong> A platform-based curve for the same period exhibits the more familiar downward slope. From late 2020 to mid-2021, vacancies trend down while
+          jobseeker measures increase, consistent with easing tightness. Volatility is moderate compared with DOE aggregates.
+        </p>
+
+        <h2>Looking ahead</h2>
+        <p>
+          The Beveridge curve and the tightness index are widely used abroad as core indicators for diagnosing labor-market conditions and supporting policy design. Our demonstration shows
+          that, despite data limitations, Thailand can assemble a reasonable, repeatable approach by combining official DOE statistics with online-platform measures. Each source covers
+          different parts of the market. DOE data skew toward regional placements, while platform data over-represent urban, higher-skill jobs. Using them together yields a more complete
+          picture for policymakers.
+        </p>
+        <p>
+          We encourage continued collection and publication of vacancy and jobseeker series so that Thailand can monitor labor-market behavior over long horizons at monthly frequency, by
+          sector and region.
+        </p>
+
+        <h2>References</h2>
+        <ul class="refs">
+          <li>
+            Lekfuangfu, N., &amp; Lertmethaphat, N. (2025). <a href="https://www.pier.or.th/en/dp/232/" rel="noopener">Building Thailand’s Beveridge Curve: New Insights of Thailand’s Labour Markets with Internet Job Platforms</a> (Discussion Paper No. 232). Puey Ungphakorn Institute for Economic Research.
+          </li>
+          <li>
+            Lertmethaphat, N., Lekfuangfu, N., &amp; Treeratpituk, P. (2025). <a href="https://www.pier.or.th/en/dp/228/" rel="noopener">Exploring the Thai Job Market Through the Lens of Natural Language Processing and Machine Learning</a> (Discussion Paper No. 228). Puey Ungphakorn Institute for Economic Research.
+          </li>
+        </ul>
+
+        <p class="more">
+          <a class="go" href="/work/beveridge-curve/">Read the case study <Arrow /></a>
+        </p>
+      </div>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .head {
+    padding-top: clamp(1.5rem, 0.4rem + 4.2vw, 4.5rem);
+  }
+
+  .crumb {
+    color: var(--ink-2);
+  }
+
+  .crumb a {
+    text-decoration: none;
+  }
+
+  .sep {
+    margin-inline: 0.55em;
+    color: var(--ink-3);
+  }
+
+  .title {
+    font-size: clamp(2.25rem, 1.2rem + 4.3vw, 4.75rem);
+    margin-top: clamp(1.25rem, 0.8rem + 1.4vw, 2rem);
+    max-width: 15em;
+  }
+
+  .deck {
+    margin-top: clamp(1.25rem, 0.9rem + 1.2vw, 2rem);
+    color: var(--ink-2);
+    max-width: 34em;
+  }
+
+  .notice {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 1rem;
+    align-items: baseline;
+    margin-top: var(--s-6);
+    padding: 0.9rem 1rem;
+    background: var(--paper-2);
+    border-radius: 3px;
+    font-size: var(--fs-small);
+    line-height: 1.5;
+    max-width: 46rem;
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--col-gap);
+    margin: clamp(2rem, 1.4rem + 2.4vw, 3.5rem) 0 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .facts > div {
+    padding-block: 1rem 1.5rem;
+  }
+
+  .facts dd {
+    margin: 0.5rem 0 0;
+  }
+
+  .body {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--col-gap);
+    padding-block: var(--section);
+  }
+
+  .prose {
+    grid-column: 4 / -1;
+  }
+
+  .prose h2 {
+    font-size: clamp(1.625rem, 1.3rem + 1.3vw, 2.375rem);
+    margin-top: 2.2em;
+    margin-bottom: 0.7em;
+    font-variation-settings: 'opsz' 96;
+  }
+
+  .refs {
+    font-size: 1rem !important;
+  }
+
+  .more {
+    margin-top: var(--s-7);
+    font-size: var(--fs-small) !important;
+  }
+
+  @media (max-width: 56rem) {
+    .prose {
+      grid-column: 1 / -1;
+    }
+    .facts {
+      grid-template-columns: 1fr;
+    }
+    .facts > div {
+      padding-block: 0.75rem;
+    }
+    .notice {
+      grid-template-columns: 1fr;
+      row-gap: 0.5rem;
+    }
+  }
+</style>
