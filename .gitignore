@@ -1,3 +1,22 @@
-# macOS junk files
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+
+# environment variables
+.env
+.env.production
+
+# macOS
 .DS_Store
 **/.DS_Store
+
+# editors
+.idea/
+.vscode/*
+!.vscode/extensions.json
