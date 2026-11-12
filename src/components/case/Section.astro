@@ -1,0 +1,40 @@
+---
+// One numbered section of a case study.
+interface Props {
+  n: number;
+  id: string;
+  title: string;
+}
+const { n, id, title } = Astro.props;
+---
+
+<section class="case-section" id={id} aria-labelledby={`${id}-h`}>
+  <p class="label-micro mark sec-no">{String(n).padStart(2, '0')}</p>
+  <h2 id={`${id}-h`}>{title}</h2>
+  <div class="sec-body">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .case-section {
+    padding-block: clamp(2rem, 1.4rem + 2vw, 3.25rem);
+    border-top: 1px solid var(--rule);
+    scroll-margin-top: var(--s-5);
+  }
+
+  .case-section:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  h2 {
+    font-size: clamp(1.625rem, 1.3rem + 1.3vw, 2.375rem);
+    margin-top: 0.6rem;
+    font-variation-settings: 'opsz' 96;
+  }
+
+  .sec-body {
+    margin-top: var(--s-5);
+  }
+</style>

@@ -10,21 +10,27 @@ export const site = {
   // Search and share metadata. No employer name in titles or share cards.
   title: 'Nick Lertmethaphat | Economist, AI and Machine Learning',
   description:
-    'Economist who builds machine learning for central banks and supervisors. Case studies and research on job postings, labor markets and payments.',
-  shareDescription: 'Economist who builds machine learning for central banks and supervisors.',
+    'Economist who builds machine learning for economic measurement. Case studies and research on job postings, Thailand’s labor market and the Half-Half program.',
+  shareDescription: 'Economist who builds machine learning for economic measurement.',
 
   // Hero
-  statement: 'reads the economy in job postings and payments.',
-  descriptor: 'Economist who builds machine learning for central banks and supervisors.',
+  statement: 'turns new data into economic indicators.',
+  descriptor: 'Economist who builds machine learning for economic measurement.',
   seat: {
     role: 'Advisor',
     organization: 'BIS Innovation Hub Toronto Centre',
     focus: 'AI and machine learning for financial supervision and economic research.',
     place: 'Toronto, Ontario',
   },
+  // The 3 rows under the hero statement. The first row repeats the wording of the LinkedIn headline and says nothing more about current work.
+  credentials: [
+    { label: 'Now', lead: 'Advisor, BIS Innovation Hub Toronto Centre', text: 'AI and machine learning for financial supervision and economic research.' },
+    { label: 'Before', lead: 'Bank of Thailand, 2017 to 2026', text: 'Policy rate projection model, forecasting and machine learning. Visiting Senior Data Scientist at PIER in 2025.' },
+    { label: 'Studied', lead: 'Columbia University', text: 'M.S. in Applied Analytics.' },
+  ],
   disclaimerShort: 'Personal website. Views are my own.',
   disclaimerFull:
-    'Views on this site are my own. They do not represent the Bank for International Settlements, the Bank of Thailand or the Puey Ungphakorn Institute for Economic Research.',
+    'Views on this site are my own. They do not represent any institution I work for or have worked for.',
 
   // Contact
   email: 'nick.lertmethaphat@gmail.com',
@@ -42,7 +48,7 @@ export const site = {
     { label: 'Contact', href: '#contact' },
   ],
 
-  portraitAlt: 'Portrait of Nick Lertmethaphat in a navy suit and burgundy tie against a grey backdrop.',
+  portraitAlt: 'Portrait of Nick Lertmethaphat in a navy suit and burgundy tie against a gray backdrop.',
 } as const;
 
 /** "November 12, 2026" */

@@ -1,0 +1,316 @@
+---
+import CaseStudy from '../../layouts/CaseStudy.astro';
+import Section from '../../components/case/Section.astro';
+import Figure from '../../components/Figure.astro';
+import BarsH from '../../components/figures/BarsH.astro';
+import { classifierAccuracy as acc } from '../../data/figures';
+
+const DP = { label: 'PIER Discussion Paper No. 228', href: 'https://www.pier.or.th/en/dp/228/' };
+
+const sections = [
+  { id: 'question', title: 'Question' },
+  { id: 'role', title: 'My role' },
+  { id: 'data', title: 'Data and scale' },
+  { id: 'method', title: 'Method' },
+  { id: 'evaluation', title: 'Evaluation' },
+  { id: 'limits', title: 'Limits' },
+  { id: 'output', title: 'Output' },
+  { id: 'links', title: 'Links' },
+];
+---
+
+<CaseStudy
+  slug="job-title-classifier"
+  description="A model that sorts hand-written Thai and English job titles into ISCO-08 occupation codes. Method, evaluation and limits, from PIER Discussion Paper No. 228."
+  meta={[
+    { label: 'Type', html: 'Methods note on a PIER Discussion Paper' },
+    { label: 'Published', html: '<time datetime="2025-01-13">January 13, 2025</time>' },
+    { label: 'Authors', html: '<strong>Nuttapol Lertmethaphat</strong> (lead author), Nuarpear Lekfuangfu, Pucktada Treeratpituk' },
+    { label: 'Source', html: '<a href="https://www.pier.or.th/en/dp/228/" rel="noopener">Discussion Paper No. 228</a> · <a href="https://www.pier.or.th/files/dp/pier_dp_228.pdf" rel="noopener">PDF</a>' },
+  ]}
+  results={[
+    { value: '71%', label: 'top-1 accuracy at the 4-digit ISCO-08 level, in 5-fold cross-validation on Department of Employment records', source: DP, where: 'section 4.1' },
+    { value: '83%', label: 'of titles had the right code among the model’s top 3 choices', source: DP, where: 'section 4.2' },
+    { value: '1.1 million', qual: 'over', label: 'job posts from 2 online platforms coded, from late 2020 to late 2023', source: DP, where: 'section 5.2' },
+  ]}
+  sections={sections}
+>
+  <Section n={1} id="question" title="Question">
+    <p>
+      Without a consistent, representative vacancy series for the whole labor market, Thailand could not build a reliable Beveridge curve. The curve pairs unemployment with vacancies. The
+      paper describes it as a central framework for labor market analysis in academic research and at central banks.
+    </p>
+    <p>
+      Unemployment comes from the monthly Labour Force Survey. Vacancies had no equivalent, because the Surveys of Labour Demand were irregular and covered only selected sectors. Online job
+      sites post daily and in real time. Yet each job title is written by hand, in Thai or in English. Thus, postings cannot be counted by occupation until the titles are standardized.
+    </p>
+  </Section>
+
+  <Section n={2} id="role" title="My role">
+    <p>
+      I am lead author of the paper that reports this classifier. My co-authors are Nuarpear Lekfuangfu and Pucktada Treeratpituk. Nuarpear Lekfuangfu is the corresponding author and
+      acknowledges support from PIER research grant 2022/2.
+    </p>
+  </Section>
+
+  <Section n={3} id="data" title="Data and scale">
+    <p>
+      Training data come from the job-posting archive of Thailand’s Department of Employment (DOE). It holds hundreds of thousands of hand-written records. Each record holds a job title and
+      an ISCO code. DOE staff in different regional offices assigned the 4-digit codes by hand.
+    </p>
+    <p>
+      The ISCO-08 handbook adds formal descriptions of 415 unit groups. Major groups 0 and 6 are excluded from the study. The paper does not reconcile the 2 counts.
+    </p>
+    <p>After training, the model was applied to more than 1.1 million job posts from 2 online job platforms. The posts cover the fourth quarter of 2020 to the third quarter of 2023.</p>
+  </Section>
+
+  <Section n={4} id="method" title="Method">
+    <p>The steps below are reconstructed from sections 2.4 and 3 of the paper. The paper does not number them.</p>
+
+    <Figure n={1} title="From a hand-written title to a 4-digit ISCO-08 code. The Phi-3 re-check was tested and dropped." source={DP} where="sections 2.4, 3 and 4.2" wide>
+      <div class="flow">
+        <div class="lane">
+          <p class="label-micro faint lane-title">Every title</p>
+          <ol class="steps" role="list">
+            <li><span class="n num">1</span><span class="t">Clean</span><span class="d">Tidy the text of the job title.</span></li>
+            <li><span class="n num">2</span><span class="t">Translate</span><span class="d">Thai titles go into English.</span></li>
+            <li><span class="n num">3</span><span class="t">Embed</span><span class="d">Turn the title into numbers that carry its meaning (Universal Sentence Encoder).</span></li>
+          </ol>
+        </div>
+        <div class="lane">
+          <p class="label-micro faint lane-title">Training only</p>
+          <ol class="steps" role="list" start="4">
+            <li><span class="n num">4</span><span class="t">Repair labels</span><span class="d">Majority rule, then close match.</span></li>
+            <li><span class="n num">5</span><span class="t">Compare</span><span class="d">6 models, 5-fold cross-validation.</span></li>
+            <li class="keep"><span class="n num">6</span><span class="t">Keep XGBoost</span><span class="d">The model with the highest accuracy assigns the 4-digit code.</span></li>
+          </ol>
+        </div>
+        <p class="dropped">
+          <span class="label-micro">Tested and dropped</span>
+          <span>A compact language model (Phi-3) re-checked the top 3 codes. Top-1 accuracy fell from 71% to 64%.</span>
+        </p>
+      </div>
+    </Figure>
+
+    <p><strong>Preparing every title, in training and on a new title:</strong></p>
+    <ol>
+      <li>Clean the text of each job title.</li>
+      <li>
+        Translate Thai titles into English. The choice rests on a 3-stage cosine similarity test on selected job-title pairs. In that test, the embedding model in step 3 scored higher on
+        English text. The paper names no translation tool and does not measure translation error.
+      </li>
+      <li>
+        Turn each title into a list of numbers that captures its meaning (a sentence embedding, here the Universal Sentence Encoder). WangchanBERTa, a Thai language model, was tested and not
+        chosen.
+      </li>
+    </ol>
+    <p><strong>Training only:</strong></p>
+    <ol start="4">
+      <li>
+        Repair the training labels in 2 phases. The majority rule keeps the code that clearly dominates for a title. If the cosine similarity passes a tuned threshold, the close-match step
+        gives each remaining title the code of its closest cleaned title.
+      </li>
+      <li>Train 6 models and compare them with 5-fold cross-validation: the data are split into 5 parts, and each part is held out once.</li>
+      <li>Keep the model with the highest accuracy: XGBoost, a set of small decision trees. Each tree corrects the errors of the one before.</li>
+    </ol>
+    <p>On a new title, the title goes through steps 1 to 3, and the XGBoost model assigns the code.</p>
+    <p class="aside">The paper does not report the similarity threshold, the training size after repair, the hyperparameters, the run time or the Phi-3 prompt.</p>
+  </Section>
+
+  <Section n={5} id="evaluation" title="Evaluation">
+    <p>
+      Each model was scored on accuracy with 5-fold cross-validation on Department of Employment records with repaired labels. The paper chose accuracy because precision and recall for each
+      of 415 categories would be impractical to analyze.
+    </p>
+    <p>
+      At the 4-digit level, XGBoost reached 71%, random forest 66% and the neural network 65%. The 2 cosine similarity classifiers fell from about 48% at the 1-digit level to about 25% at
+      the 4-digit level. BERTopic fell from 24% to 13%.
+    </p>
+
+    <Figure n={2} title="Accuracy at the 4-digit ISCO level for 6 models, 5-fold cross-validation on DOE records. XGBoost scored highest." source={DP} where="section 4.1">
+      <BarsH
+        caption="Accuracy at the 4-digit ISCO level by model, percent"
+        labelHead="Model"
+        valueHead="Accuracy"
+        max={100}
+        rows={acc.models.map((m) => ({ label: m.name, value: m.value, hi: m.chosen, about: m.about }))}
+      />
+    </Figure>
+
+    <p>
+      For XGBoost, top-3 accuracy was 83%. A compact language model (Phi-3) was then asked to choose among those 3 codes. Top-1 accuracy fell to 64%. Thus, the final model uses XGBoost
+      alone.
+    </p>
+
+    <Figure n={3} title="XGBoost listed the right code in its top 3 for 83% of titles. Phi-3 re-ranking lowered top-1 accuracy to 64%." source={DP} where="section 4.2">
+      <BarsH
+        caption="XGBoost accuracy with and without the language model re-check, percent"
+        labelHead="Setup"
+        valueHead="Accuracy"
+        max={100}
+        rows={[
+          { label: 'XGBoost, top 1', value: acc.top1, hi: true },
+          { label: 'XGBoost, right code in top 3', value: acc.top3 },
+          { label: 'Top 1 after the Phi-3 re-check', value: acc.rerankedByLlm, note: 'tested and dropped', ref: true },
+        ]}
+      />
+    </Figure>
+
+    <p class="aside">The paper reports no accuracy for online postings, the data the model was applied to.</p>
+  </Section>
+
+  <Section n={6} id="limits" title="Limits">
+    <ul>
+      <li>The Universal Sentence Encoder is a general-purpose model, and it may miss Thai labor market terms.</li>
+      <li>DOE postings are more formal than scraped online postings. This could affect accuracy in use.</li>
+      <li>Agriculture and public-sector jobs are rare in both sources.</li>
+      <li>ISCO labels limit how well the model can recognize emerging jobs such as green jobs.</li>
+      <li>
+        Some neighbors are confused: 24% of Elementary Occupations (group 9) were predicted as Service and Sales Workers (group 5). The paper says this may stem from inconsistent codes in the
+        training labels. It could also be an error of the model. No human-coded sample tests either reading.
+      </li>
+    </ul>
+    <p class="aside">The code, the trained model and the DOE records are not linked here. Access and disclosure rules sit with PIER.</p>
+  </Section>
+
+  <Section n={7} id="output" title="Output">
+    <p>
+      The classifier assigns a 4-digit ISCO-08 code to a hand-written Thai or English job title. Discussion Paper No. 232 refers to this paper for how its job titles were standardized, and it
+      reports labor market tightness by 1-digit ISCO group.
+    </p>
+  </Section>
+
+  <Section n={8} id="links" title="Links">
+    <ul class="linklist">
+      <li>
+        <a href="https://www.pier.or.th/en/dp/228/" rel="noopener">Exploring the Thai Job Market Through the Lens of Natural Language Processing and Machine Learning</a>
+        <span class="tags"><span class="tag solid">Discussion Paper No. 228</span><span class="tag">English</span></span>
+      </li>
+      <li>
+        <a href="https://www.pier.or.th/files/dp/pier_dp_228.pdf" rel="noopener">The paper as a PDF</a>
+        <span class="tags"><span class="tag">PDF</span><span class="tag">English</span></span>
+      </li>
+      <li>
+        <a href="/work/beveridge-curve/">Case study: Thailand’s Beveridge curve</a>
+        <span class="tags"><span class="tag">This site</span></span>
+      </li>
+      <li>
+        <a href="https://www.pier.or.th/en/blog/2023/1102/" rel="noopener"><span lang="th">โอกาสที่ไม่เท่าเทียมของการหางานในตลาดแรงงานไทย: หลักฐานจากประกาศงาน online</span></a>
+        <span class="tags"><span class="tag solid">Blog</span><span class="tag">In Thai</span></span>
+      </li>
+    </ul>
+    <p class="aside after">The blog post reports more than 300,000 postings from 1 website. It is a different dataset from the 1.1 million posts above.</p>
+  </Section>
+</CaseStudy>
+
+<style>
+  .flow {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .lane-title {
+    margin-bottom: 0.6rem;
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0 !important;
+    max-width: none !important;
+    counter-reset: none;
+  }
+
+  .steps li {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 0.75rem;
+    row-gap: 0.2rem;
+    align-content: start;
+    padding: 0.85rem 0.9rem 0.95rem;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    margin: 0 !important;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  .steps li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: -0.75rem;
+    top: 50%;
+    width: 0.75rem;
+    height: 1px;
+    background: var(--ink-3);
+  }
+
+  .steps .n {
+    grid-row: 1 / span 2;
+    font-family: var(--mono);
+    font-size: var(--fs-micro);
+    color: var(--mark);
+    padding-top: 0.25rem;
+  }
+
+  .steps .t {
+    font-weight: 600;
+    font-size: var(--fs-small);
+  }
+
+  .steps .d {
+    grid-column: 2;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--ink-2);
+  }
+
+  .steps .keep {
+    border-color: var(--accent);
+    box-shadow: inset 0 0 0 1px var(--accent);
+  }
+
+  .steps .keep .t {
+    color: var(--accent);
+  }
+
+  .dropped {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 1rem;
+    align-items: baseline;
+    padding: 0.75rem 0.9rem;
+    border: 1px dashed var(--ink-3);
+    border-radius: 2px;
+    font-size: 0.8125rem !important;
+    line-height: 1.45 !important;
+    color: var(--ink-2);
+    max-width: none !important;
+    margin: 0 !important;
+  }
+
+  .after {
+    margin-top: var(--s-5);
+  }
+
+  @media (max-width: 44rem) {
+    .steps {
+      grid-template-columns: 1fr;
+    }
+    .steps li:not(:last-child)::after {
+      right: auto;
+      left: 1.25rem;
+      top: 100%;
+      width: 1px;
+      height: 0.75rem;
+    }
+    .dropped {
+      grid-template-columns: 1fr;
+      row-gap: 0.3rem;
+    }
+  }
+</style>

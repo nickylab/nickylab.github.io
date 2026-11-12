@@ -1,0 +1,204 @@
+---
+import Arrow from './Arrow.astro';
+import { site, longDate } from '../data/site';
+
+interface Props {
+  bare?: boolean;
+}
+const { bare = false } = Astro.props;
+const updated = longDate(new Date());
+---
+
+{
+  !bare && (
+    <section class="contact rule-top" id="contact" aria-labelledby="contact-title">
+      <div class="wrap band-grid section">
+        <div class="band-label">
+          <p class="label">Contact</p>
+        </div>
+        <div class="band-body">
+          <h2 id="contact-title">Write to me</h2>
+          <p class="lede muted invite">{site.contactInvitation}</p>
+          <p class="address">
+            <a class="email" href={`mailto:${site.email}`} aria-label={`Email ${site.name}`}>
+              {site.email}
+            </a>
+          </p>
+          <div class="actions">
+            <button class="go quiet copy" type="button" data-copy={site.email}>
+              <span data-copy-label>Copy address</span>
+            </button>
+            <a class="go go-out quiet" href={site.links.linkedin} rel="me noopener">
+              LinkedIn <Arrow dir="out" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot rule-top-soft">
+      <div class="who">
+        <p class="foot-name">{site.name}</p>
+        <p class="foot-thai" lang="th">{site.thaiName}</p>
+        <p class="small muted place">{site.seat.place}</p>
+      </div>
+      <p class="small muted disclaimer">{site.disclaimerFull}</p>
+      <ul class="links small" role="list">
+        <li><a href={site.links.linkedin} rel="me noopener">LinkedIn</a></li>
+        <li><a href={site.links.github} rel="me noopener">GitHub</a></li>
+        <li><a href={site.links.pier} rel="me noopener">PIER profile</a></li>
+      </ul>
+    </div>
+    <div class="colophon label-micro faint">
+      <p>Last updated {updated}</p>
+      <p>Visits are counted with GoatCounter. It sets no cookies.</p>
+      <p>Set in Fraunces, Instrument Sans and Anuphan. Built as a static site on GitHub Pages.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
+    const label = btn.querySelector<HTMLElement>('[data-copy-label]');
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy || '');
+        if (label) {
+          const was = label.textContent;
+          label.textContent = 'Copied';
+          setTimeout(() => (label.textContent = was), 1800);
+        }
+      } catch {
+        location.href = 'mailto:' + btn.dataset.copy;
+      }
+    });
+  });
+</script>
+
+<style>
+  .contact h2 {
+    font-size: var(--fs-h1);
+  }
+
+  .invite {
+    margin-top: var(--s-5);
+    max-width: 32rem;
+  }
+
+  .address {
+    margin-top: var(--s-7);
+  }
+
+  .email {
+    font-family: var(--display);
+    font-size: clamp(1.375rem, 0.75rem + 2.9vw, 3rem);
+    font-weight: 320;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    font-variation-settings: 'opsz' 100;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.16em;
+    text-decoration-color: var(--rule);
+    overflow-wrap: anywhere;
+  }
+
+  .email:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-6);
+    margin-top: var(--s-6);
+    font-size: var(--fs-small);
+  }
+
+  .copy {
+    background: none;
+    border: 0;
+    border-bottom: 1px solid var(--rule);
+    cursor: pointer;
+    padding-inline: 0;
+  }
+
+  .site-footer {
+    padding-bottom: var(--s-7);
+  }
+
+  .foot {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--col-gap);
+    row-gap: var(--s-6);
+    padding-top: var(--s-7);
+  }
+
+  .who {
+    grid-column: 1 / span 3;
+  }
+
+  .foot-name {
+    font-family: var(--display);
+    font-size: 1.25rem;
+    letter-spacing: -0.012em;
+    font-variation-settings: 'opsz' 30;
+    line-height: 1.2;
+  }
+
+  .foot-thai {
+    font-size: 0.9375rem;
+    color: var(--ink-2);
+    margin-top: 0.15rem;
+  }
+
+  .place {
+    margin-top: var(--s-3);
+  }
+
+  .disclaimer {
+    grid-column: 4 / span 6;
+    max-width: 34rem;
+  }
+
+  .links {
+    grid-column: 10 / -1;
+    display: grid;
+    gap: 0.15rem;
+    margin: 0;
+    justify-items: start;
+  }
+
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.75rem;
+    text-decoration-color: var(--rule);
+  }
+
+  .colophon {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 2rem;
+    margin-top: var(--s-8);
+    padding-top: var(--s-4);
+    border-top: 1px solid var(--rule-2);
+  }
+
+  @media (max-width: 56rem) {
+    .who,
+    .disclaimer,
+    .links {
+      grid-column: 1 / -1;
+    }
+    .links {
+      grid-auto-flow: column;
+      justify-content: start;
+      gap: var(--s-5);
+    }
+  }
+</style>

@@ -1,0 +1,162 @@
+---
+// Horizontal bars as a plain table: readable without CSS, and by screen readers.
+interface Row {
+  label: string;
+  value: number;
+  /** Text shown for the value. Defaults to the number plus the unit. */
+  display?: string;
+  note?: string;
+  hi?: boolean;
+  /** Draw with a hatched end to show an approximate value. */
+  about?: boolean;
+  /** A reference row (for example a comparison group), drawn hollow. */
+  ref?: boolean;
+}
+interface Props {
+  rows: Row[];
+  max?: number;
+  unit?: string;
+  caption: string;
+  labelHead?: string;
+  valueHead?: string;
+}
+const { rows, unit = '%', caption, labelHead = 'Item', valueHead = 'Value' } = Astro.props;
+const max = Astro.props.max ?? Math.max(...rows.map((r) => r.value));
+---
+
+<table class="bars">
+  <caption class="visually-hidden">{caption}</caption>
+  <thead class="visually-hidden">
+    <tr><th scope="col">{labelHead}</th><th scope="col">{valueHead}</th></tr>
+  </thead>
+  <tbody>
+    {
+      rows.map((r) => (
+        <tr class:list={{ hi: r.hi, ref: r.ref, about: r.about }}>
+          <th scope="row">
+            {r.label}
+            {r.note && <span class="note">{r.note}</span>}
+          </th>
+          <td>
+            <span class="track" aria-hidden="true">
+              <span class="bar" style={`width:${Math.max(0.5, (r.value / max) * 100).toFixed(2)}%`} />
+            </span>
+            <span class="val num">{r.display ?? `${r.about ? 'about ' : ''}${r.value}${unit}`}</span>
+          </td>
+        </tr>
+      ))
+    }
+  </tbody>
+</table>
+
+<style>
+  .bars {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th,
+  td {
+    padding: 0.5rem 0;
+    vertical-align: middle;
+    text-align: left;
+    font-weight: 400;
+  }
+
+  tr + tr th,
+  tr + tr td {
+    border-top: 1px solid var(--rule-2);
+  }
+
+  th {
+    width: 34%;
+    padding-right: 1rem;
+    font-size: var(--fs-small);
+    line-height: 1.3;
+  }
+
+  .note {
+    display: block;
+    font-family: var(--mono);
+    font-size: var(--fs-micro);
+    letter-spacing: 0.03em;
+    color: var(--ink-3);
+    margin-top: 0.15rem;
+  }
+
+  td {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 5.5rem;
+    align-items: center;
+    column-gap: 0.9rem;
+  }
+
+  .track {
+    display: block;
+    height: 0.875rem;
+    position: relative;
+  }
+
+  .bar {
+    display: block;
+    height: 100%;
+    background: var(--ink);
+    opacity: 0.82;
+  }
+
+  .hi .bar {
+    background: var(--accent);
+    opacity: 1;
+  }
+
+  .about .bar {
+    background: repeating-linear-gradient(-55deg, var(--ink) 0 1.5px, transparent 1.5px 5px);
+    opacity: 0.75;
+    outline: 1px solid color-mix(in srgb, var(--ink) 55%, transparent);
+    outline-offset: -1px;
+  }
+
+  .ref .bar {
+    background: transparent;
+    outline: 1px solid var(--ink);
+    outline-offset: -1px;
+    opacity: 0.7;
+  }
+
+  .val {
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0.01em;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .hi th,
+  .hi .val {
+    font-weight: 600;
+  }
+
+  @media (max-width: 34rem) {
+    th,
+    td {
+      display: block;
+      width: auto;
+      padding: 0;
+    }
+    tr {
+      display: block;
+      padding-block: 0.6rem;
+    }
+    tr + tr th,
+    tr + tr td {
+      border-top: 0;
+    }
+    tr + tr {
+      border-top: 1px solid var(--rule-2);
+    }
+    td {
+      display: grid;
+      margin-top: 0.35rem;
+    }
+  }
+</style>

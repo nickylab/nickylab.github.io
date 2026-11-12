@@ -1,0 +1,202 @@
+---
+import { site } from '../data/site';
+
+const path = Astro.url.pathname;
+const isHome = path === '/';
+const current = (href: string) => href !== '#contact' && path.startsWith(href);
+---
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="wordmark" href="/" aria-label={`${site.name}, home`} aria-current={isHome ? 'page' : undefined}>
+      <span class="mark-box" aria-hidden="true">N<i>.</i></span>
+      <span class="name" class:list={{ 'on-home': isHome }}>{site.name}</span>
+    </a>
+    <nav aria-label="Main">
+      <ul role="list">
+        {
+          site.nav.map((item) => (
+            <li>
+              <a href={item.href} aria-current={current(item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <button class="theme" type="button" aria-label="Switch between light and dark" title="Light or dark">
+      <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.1"></circle><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"></path></svg>
+    </button>
+  </div>
+</header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.site-header .theme');
+  btn?.addEventListener('click', () => {
+    const root = document.documentElement;
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    const next = dark ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem('theme', next);
+    } catch {}
+    document.dispatchEvent(new CustomEvent('themechange'));
+  });
+</script>
+
+<style>
+  .site-header {
+    position: relative;
+    z-index: 10;
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: var(--s-5);
+    padding-block: 1.35rem;
+  }
+
+  .wordmark {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.8rem;
+    text-decoration: none;
+    margin-right: auto;
+    min-height: 2.75rem;
+    align-items: center;
+  }
+
+  .mark-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.875rem;
+    height: 1.875rem;
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 3px;
+    font-family: var(--display);
+    font-size: 1.3125rem;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-variation-settings: 'opsz' 144;
+    padding-bottom: 0.1em;
+  }
+
+  .mark-box i {
+    font-style: normal;
+    color: var(--band-accent);
+  }
+
+  :global([data-theme='dark']) .mark-box i {
+    color: var(--accent-2);
+  }
+
+  .name {
+    font-family: var(--display);
+    font-size: 1.125rem;
+    font-weight: 400;
+    letter-spacing: -0.012em;
+    font-variation-settings: 'opsz' 30;
+  }
+
+  /* On the home page the hero carries the name, so the bar stays quiet. */
+  .name.on-home {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  nav ul {
+    display: flex;
+    gap: clamp(1rem, 0.4rem + 2vw, 2.25rem);
+    margin: 0;
+  }
+
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-size: var(--fs-small);
+    font-weight: 480;
+    text-decoration: none;
+    color: var(--ink-2);
+    position: relative;
+  }
+
+  nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.55rem;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--fast) var(--ease);
+  }
+
+  nav a:hover,
+  nav a[aria-current='page'] {
+    color: var(--ink);
+  }
+
+  nav a:hover::after,
+  nav a[aria-current='page']::after {
+    transform: scaleX(1);
+  }
+
+  .theme {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-right: -0.85rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink-2);
+    cursor: pointer;
+    border-radius: 50%;
+    transition: color var(--fast) var(--ease);
+  }
+
+  .theme:hover {
+    color: var(--ink);
+  }
+
+  .theme svg {
+    width: 1rem;
+    height: 1rem;
+    transition: transform var(--slow) var(--ease-out);
+  }
+
+  :global([data-theme='dark']) .theme svg {
+    transform: rotate(180deg);
+  }
+
+  @media (max-width: 30rem) {
+    .bar {
+      gap: var(--s-3);
+      padding-block: 0.6rem;
+    }
+    nav ul {
+      gap: 1rem;
+    }
+    .name {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+  }
+</style>

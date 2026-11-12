@@ -1,0 +1,228 @@
+---
+import CaseStudy from '../../layouts/CaseStudy.astro';
+import Section from '../../components/case/Section.astro';
+import Figure from '../../components/Figure.astro';
+import BarsH from '../../components/figures/BarsH.astro';
+import { halfHalf as hh } from '../../data/figures';
+
+const AB = { label: 'PIER aBRIDGEd, December 23, 2025', href: 'https://www.pier.or.th/en/abridged/2025/15/' };
+
+const sections = [
+  { id: 'question', title: 'Question' },
+  { id: 'role', title: 'My role' },
+  { id: 'data', title: 'Data and scale' },
+  { id: 'method', title: 'Method' },
+  { id: 'evaluation', title: 'Evaluation' },
+  { id: 'limits', title: 'Limits' },
+  { id: 'output', title: 'Output' },
+  { id: 'links', title: 'Links' },
+];
+---
+
+<CaseStudy
+  slug="half-half-payments"
+  description="What payment records show about the informal merchants of Thailand's Half-Half program: who joined, who left, and how support was shared. From a PIER aBRIDGEd article."
+  meta={[
+    { label: 'Type', html: 'Notes on a PIER aBRIDGEd article, in Thai' },
+    { label: 'Published', html: '<time datetime="2025-12-23">December 23, 2025</time>' },
+    { label: 'Authors', html: '<strong>Nuttapol Lertmethaphat</strong> (lead author), Nada Wasi, Athiphat Muthitacharoen, Phitawat Poonpolkul' },
+    { label: 'Source', html: '<a href="https://www.pier.or.th/en/abridged/2025/15/" rel="noopener">aBRIDGEd article at PIER</a>' },
+  ]}
+  results={[
+    { value: '1.3 million', qual: 'about', label: 'merchants across 5 program phases, from October 2020 to October 2022', source: AB, where: 'section 1' },
+    { value: '30% against 9%', label: 'hold a bachelor’s degree: merchants against the Labour Force Survey group', source: AB, where: 'section 2' },
+    { value: '74%', label: 'of the government support recorded in the payment data went to the top 20% of merchants', source: AB, where: 'section 4' },
+  ]}
+  sections={sections}
+>
+  <Section n={1} id="question" title="Question">
+    <p>
+      Support for informal micro-entrepreneurs could be hard to assess, because government data do not show clearly who they are. They make up more than 70% of Thailand’s 3 million or more
+      micro and small businesses. In a downturn, informal work absorbs laid-off employees. These merchants often run short of cash.
+    </p>
+    <p>
+      Half-Half (<span lang="th">คนละครึ่ง</span>) offered a way to look. The government paid half of each purchase at small merchants. All program payments moved through electronic payment
+      applications. Thus, the payment records could show who joined, how much the program helped them, and whether support was concentrated or spread out.
+    </p>
+  </Section>
+
+  <Section n={2} id="role" title="My role">
+    <p>I am lead author. My co-authors are Nada Wasi, Athiphat Muthitacharoen and Phitawat Poonpolkul.</p>
+    <p>
+      From February 2025 to January 2026, I was a Visiting Senior Data Scientist at PIER. My LinkedIn profile describes an analytics framework in SQL (Impala dialect) with common table
+      expressions, window functions, Parquet storage and partitioning. It turns 68 billion payment transactions from more than 150 million bank accounts into analysis-ready tables.
+    </p>
+    <p class="aside">
+      The article does not mention this framework or say how many transactions it used. The delivery platform results in the article come from a 2024 study by Athiphat Muthitacharoen, who
+      is also a co-author.
+    </p>
+  </Section>
+
+  <Section n={3} id="data" title="Data and scale">
+    <ul>
+      <li><strong>Records:</strong> de-identified electronic payment records. Transfers from government accounts mark the participating merchants. Account-holder data add age, gender, education and location.</li>
+      <li><strong>Comparison group:</strong> the Labour Force Survey gives about 2.4 million self-employed owners in eligible business types.</li>
+      <li><strong>Period:</strong> October 23, 2020 to October 31, 2022, in 5 phases.</li>
+      <li><strong>Size:</strong> about 1.3 million merchants took part. The budget was above 230 billion baht.</li>
+      <li>
+        <strong>Sales sample:</strong> the sales analysis uses 140,000 merchants expected to be paid mainly by transfer, about 11% of the 1.3 million. Each received transfers into the
+        owner’s personal account at least 30 times a month in the third quarter of 2020, and none left the program after joining.
+      </li>
+    </ul>
+
+    <Figure n={1} title="Budget and merchants peaked in phase 3, at 126 billion baht and about 1.1 million merchants." source={AB} where="Table 1" note="Merchant counts are research team estimates.">
+      <div class="pair">
+        <div>
+          <p class="label-micro faint pair-title">Merchants, thousand</p>
+          <BarsH
+            caption="Merchants by phase, thousand"
+            labelHead="Phase"
+            valueHead="Merchants, thousand"
+            unit=""
+            rows={hh.phases.map((p) => ({ label: `Phase ${p.phase}`, value: p.merchants, display: p.merchants.toLocaleString('en-US'), hi: p.phase === 3 }))}
+          />
+        </div>
+        <div>
+          <p class="label-micro faint pair-title">Budget, billion baht</p>
+          <BarsH
+            caption="Budget by phase, billion baht"
+            labelHead="Phase"
+            valueHead="Budget, billion baht"
+            unit=""
+            rows={hh.phases.map((p) => ({ label: `Phase ${p.phase}`, value: p.budget, display: String(p.budget), hi: p.phase === 3 }))}
+          />
+        </div>
+      </div>
+    </Figure>
+
+    <p class="aside">The article reports aggregates from de-identified records. This page uses only figures published in the article and adds no row-level data.</p>
+  </Section>
+
+  <Section n={4} id="method" title="Method">
+    <ol>
+      <li><strong>Find the merchants.</strong> Transfers from government accounts show who took part and when they entered.</li>
+      <li><strong>Describe the group.</strong> Merchants are grouped by entry phase and compared with the Labour Force Survey group on age, gender and education.</li>
+      <li><strong>Track exits.</strong> Merchants are followed from phase to phase. Leavers and stayers are checked against the Revenue Department’s bank reporting thresholds.</li>
+      <li>
+        <strong>Estimate sales.</strong> For the 140,000 merchants paid mainly by transfer, weekly sales combine regular account inflows with program receipts that are doubled to estimate
+        the full purchase. Merchants that had joined are compared with those that had not yet joined.
+      </li>
+      <li><strong>Measure concentration.</strong> The 1.3 million merchants are ranked by support received and split into 5 equal groups of about 260,000.</li>
+      <li><strong>Add outside evidence.</strong> A 2024 study of delivery platform merchants compares joined and comparison merchants before and after joining (difference-in-differences).</li>
+    </ol>
+  </Section>
+
+  <Section n={5} id="evaluation" title="Evaluation">
+    <p>
+      <strong>Who joined.</strong> About 70% of merchant account holders are women. Average age is 40 to 48. Of the merchants, 30% hold a bachelor’s degree, against 9% in the Labour Force
+      Survey group.
+    </p>
+
+    <Figure n={2} title="Merchants who joined far more often hold a bachelor’s degree than the survey group. Shares are by the phase of entry." source={AB} where="Table 2" note="Comparison: Labour Force Survey.">
+      <div class="pair">
+        <div>
+          <p class="label-micro faint pair-title">Bachelor’s degree or higher, percent</p>
+          <BarsH
+            caption="Share with a bachelor's degree or higher, by phase of entry, percent"
+            labelHead="Group"
+            valueHead="Share"
+            max={80}
+            rows={[...hh.phases.map((p) => ({ label: `Entered in phase ${p.phase}`, value: p.bachelor, display: `${p.bachelor.toFixed(1)}%` })), { label: 'Survey group', value: hh.comparison.bachelor, display: `${hh.comparison.bachelor}%`, ref: true }]}
+          />
+        </div>
+        <div>
+          <p class="label-micro faint pair-title">Women, percent</p>
+          <BarsH
+            caption="Share of women, by phase of entry, percent"
+            labelHead="Group"
+            valueHead="Share"
+            max={80}
+            rows={[...hh.phases.map((p) => ({ label: `Entered in phase ${p.phase}`, value: p.women, display: `${p.women.toFixed(1)}%` })), { label: 'Survey group', value: hh.comparison.women, display: `${hh.comparison.women}%`, ref: true }]}
+          />
+        </div>
+      </div>
+    </Figure>
+
+    <p>
+      <strong>Exits.</strong> Departures equaled 6% of the merchants who stayed in the program. In each of 4 phase pairs, leavers were less likely than stayers to meet the Revenue
+      Department thresholds.
+    </p>
+    <p>
+      <strong>Sales.</strong> In the sample of 140,000 merchants, median weekly sales in the third quarter of 2020 were about 23,000 baht in all 4 entry groups. The estimated effect of
+      joining was about 50% on average. The 50% compares merchants that had joined with merchants that had not yet joined. The article states no control for self-selection, and merchants
+      chose when to join. Thus, the sales estimate could overstate the effect. Sales outside the program rose about 13%.
+    </p>
+    <p>
+      A 2024 study by Athiphat Muthitacharoen covers delivery platform merchants that joined in phase 3 and sold up to 5,000 baht a week. The study estimates a gain of about 1,500 baht a
+      week.
+    </p>
+    <p>
+      <strong>Support.</strong> The bottom 20% of merchants received 0.5% of the government support recorded in the payment data, or about 4,100 baht each. The top 20% received 74%, or
+      about 580,000 baht each.
+    </p>
+
+    <Figure n={3} title="On average, the top 20% of merchants received support on 351 of the program’s 494 days." source={AB} where="section 4 and Table 4" note="Merchants are ranked by support received and split into 5 equal groups.">
+      <p class="label-micro faint pair-title">Average days with support, of 494 program days</p>
+      <BarsH
+        caption="Average days with government support by support group, out of 494 program days"
+        labelHead="Support group"
+        valueHead="Days"
+        unit=""
+        max={hh.programDays}
+        rows={hh.quintiles.map((q, i) => ({ label: q.group, note: q.note, value: q.days, display: `${q.days} days`, hi: i === 4 }))}
+      />
+    </Figure>
+  </Section>
+
+  <Section n={6} id="limits" title="Limits">
+    <ul>
+      <li>The records cover merchants that joined. The article does not yet see 2 groups that could have lost sales: informal merchants that did not join and registered merchants that did not qualify.</li>
+      <li>Merchants paid mostly in cash are outside the sales analysis.</li>
+      <li>The sales estimate depends on when each merchant chose to join.</li>
+      <li>Income comes from transfers and could include money that is not sales.</li>
+      <li>The article covers short-term support.</li>
+    </ul>
+  </Section>
+
+  <Section n={7} id="output" title="Output">
+    <p>
+      Government data do not show clearly who this group is. The article gives a public profile of about 1.3 million Half-Half merchants: who they are, how many left, how their sales changed
+      and how recorded government support was spread.
+    </p>
+  </Section>
+
+  <Section n={8} id="links" title="Links">
+    <ul class="linklist">
+      <li>
+        <a href="https://www.pier.or.th/en/abridged/2025/15/" rel="noopener"><span lang="th">มองผู้ประกอบการรายย่อยนอกระบบผ่านโครงการ “คนละครึ่ง”</span></a>
+        <span class="tags"><span class="tag solid">aBRIDGEd</span><span class="tag">In Thai</span></span>
+      </li>
+      <li>
+        <span>Muthitacharoen, A. (2024). Using a no-minimum 50:50 co-pay to stimulate consumption: evidence from Thailand’s digital fiscal stimulus. <i>Applied Economics Letters</i>.</span>
+        <span class="tags"><span class="tag">Cited study</span><span class="tag">English</span></span>
+      </li>
+      <li>
+        <a href="/work/beveridge-curve/">Case study: Thailand’s Beveridge curve</a>
+        <span class="tags"><span class="tag">This site</span></span>
+      </li>
+    </ul>
+  </Section>
+</CaseStudy>
+
+<style>
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem clamp(1.5rem, 1rem + 2vw, 3rem);
+  }
+
+  .pair-title {
+    margin-bottom: 0.5rem;
+  }
+
+  @media (max-width: 44rem) {
+    .pair {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

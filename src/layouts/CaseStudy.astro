@@ -1,0 +1,382 @@
+---
+import Base from './Base.astro';
+import Arrow from '../components/Arrow.astro';
+import { site, longDate } from '../data/site';
+import { caseStudies } from '../data/work';
+import type { Source } from '../data/figures';
+
+interface Props {
+  slug: string;
+  description: string;
+  /** Rows of the fact sheet under the title. `html` may contain links. */
+  meta: { label: string; html: string }[];
+  results: { value: string; qual?: string; label: string; source: Source; where: string }[];
+  sections: { id: string; title: string }[];
+}
+
+const { slug, description, meta, results, sections } = Astro.props;
+const index = caseStudies.findIndex((c) => c.slug === slug);
+const study = caseStudies[index];
+const next = caseStudies[(index + 1) % caseStudies.length];
+const url = `${site.url}/work/${slug}/`;
+
+const jsonld = [
+  {
+    '@type': 'Article',
+    '@id': `${url}#article`,
+    headline: study.title,
+    description,
+    url,
+    inLanguage: 'en',
+    datePublished: study.date,
+    author: { '@id': `${site.url}/#person` },
+    isPartOf: { '@id': `${site.url}/#website` },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Work', item: `${site.url}/work/` },
+      { '@type': 'ListItem', position: 3, name: study.title, item: url },
+    ],
+  },
+];
+---
+
+<Base title={study.title} description={description} jsonld={jsonld} image={`/og/${slug}.png`}>
+  <article class="case">
+    <header class="wrap case-head">
+      <p class="label crumb">
+        <a href="/work/">Work</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <span class="mark">No. {study.no}</span>
+        <span class="sep" aria-hidden="true">/</span>
+        Case study
+      </p>
+      <h1 class="display case-title">{study.title}</h1>
+      <p class="lede case-deck">{study.deck}</p>
+
+      <dl class="facts rule-top">
+        {
+          meta.map((m) => (
+            <div class="fact">
+              <dt class="label-micro faint">{m.label}</dt>
+              <dd class="small" set:html={m.html} />
+            </div>
+          ))
+        }
+      </dl>
+    </header>
+
+    <section class="wrap results" aria-label="Results">
+      <ol class="results-list rule-top" role="list">
+        {
+          results.map((r, i) => (
+            <li>
+              <p class="label-micro mark">Result {String(i + 1).padStart(2, '0')}</p>
+              <p class="result-value">
+                {r.qual && <span class="qual">{r.qual}</span>}
+                {r.value}
+              </p>
+              <p class="result-label">{r.label}</p>
+              <p class="source">
+                <a href={r.source.href} rel="noopener">{[r.source.label, r.where].filter(Boolean).join(', ')}</a>
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <div class="wrap case-body">
+      <nav class="rail no-print" aria-label="On this page">
+        <p class="label-micro faint rail-title">On this page</p>
+        <ol role="list">
+          {
+            sections.map((s, i) => (
+              <li>
+                <a href={`#${s.id}`} data-rail={s.id}>
+                  <span class="rail-no num">{String(i + 1).padStart(2, '0')}</span>
+                  {s.title}
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+      <div class="prose">
+        <slot />
+      </div>
+    </div>
+
+    <footer class="wrap case-next">
+      <a class="next rule-top" href={`/work/${next.slug}/`}>
+        <span class="label-micro faint">Next case study · No. {next.no}</span>
+        <span class="next-title">{next.title}</span>
+        <span class="next-arrow" aria-hidden="true"><Arrow /></span>
+      </a>
+    </footer>
+  </article>
+</Base>
+
+<script>
+  // Mark the section in view on the contents rail.
+  const links = new Map<string, HTMLElement>();
+  document.querySelectorAll<HTMLElement>('[data-rail]').forEach((a) => links.set(a.dataset.rail!, a));
+  if (links.size && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            links.forEach((a) => a.removeAttribute('aria-current'));
+            links.get(e.target.id)?.setAttribute('aria-current', 'true');
+          }
+        }
+      },
+      { rootMargin: '-20% 0px -70% 0px' },
+    );
+    links.forEach((_, id) => {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+  }
+</script>
+
+<style>
+  .case-head {
+    padding-top: clamp(1.5rem, 0.4rem + 4.2vw, 4.5rem);
+  }
+
+  .crumb {
+    color: var(--ink-2);
+  }
+
+  .crumb a {
+    text-decoration: none;
+  }
+
+  .sep {
+    margin-inline: 0.55em;
+    color: var(--ink-3);
+  }
+
+  .case-title {
+    font-size: clamp(2.5rem, 1.25rem + 5.1vw, 5.5rem);
+    margin-top: clamp(1.25rem, 0.8rem + 1.4vw, 2rem);
+    max-width: 13em;
+  }
+
+  .case-deck {
+    margin-top: clamp(1.25rem, 0.9rem + 1.2vw, 2rem);
+    max-width: 34em;
+    color: var(--ink-2);
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: var(--col-gap);
+    margin-top: clamp(2.5rem, 1.6rem + 3vw, 4.5rem);
+    margin-bottom: 0;
+  }
+
+  .fact {
+    padding-block: 1rem 1.5rem;
+  }
+
+  .fact dd {
+    margin-top: 0.5rem;
+    max-width: 22em;
+  }
+
+  .results-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .results-list li {
+    padding: 1.25rem var(--col-gap) 1.75rem 0;
+    border-right: 1px solid var(--rule);
+  }
+
+  .results-list li + li {
+    padding-left: var(--col-gap);
+  }
+
+  .results-list li:last-child {
+    border-right: 0;
+    padding-right: 0;
+  }
+
+  .result-value {
+    font-family: var(--display);
+    font-size: clamp(2.125rem, 1.3rem + 2.5vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-variation-settings: 'opsz' 144;
+    margin-top: 0.85rem;
+  }
+
+  .qual {
+    font-style: italic;
+    font-size: 0.42em;
+    letter-spacing: -0.01em;
+    color: var(--ink-2);
+    margin-right: 0.4em;
+    font-variation-settings: 'opsz' 40;
+    font-weight: 380;
+  }
+
+  .result-label {
+    font-size: var(--fs-small);
+    line-height: 1.4;
+    color: var(--ink-2);
+    margin-top: 0.75rem;
+    max-width: 20em;
+  }
+
+  .results .source {
+    margin-top: 0.6rem;
+  }
+
+  .case-body {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--col-gap);
+    padding-block: var(--section);
+  }
+
+  .rail {
+    grid-column: 1 / span 3;
+    align-self: start;
+    position: sticky;
+    top: var(--s-6);
+  }
+
+  .rail ol {
+    margin: var(--s-4) 0 0;
+    display: grid;
+    gap: 0.1rem;
+  }
+
+  .rail a {
+    display: flex;
+    gap: 0.9rem;
+    align-items: baseline;
+    min-height: 1.75rem;
+    padding-block: 0.2rem;
+    font-size: var(--fs-small);
+    color: var(--ink-3);
+    text-decoration: none;
+    transition: color var(--fast) var(--ease);
+  }
+
+  .rail-no {
+    font-family: var(--mono);
+    font-size: var(--fs-micro);
+    letter-spacing: 0.05em;
+  }
+
+  .rail a:hover,
+  .rail a[aria-current='true'] {
+    color: var(--ink);
+  }
+
+  .rail a[aria-current='true'] .rail-no {
+    color: var(--mark);
+  }
+
+  .prose {
+    grid-column: 4 / -1;
+    min-width: 0;
+  }
+
+  .case-next {
+    padding-bottom: var(--section);
+  }
+
+  .next {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--col-gap);
+    align-items: baseline;
+    padding-top: var(--s-6);
+    text-decoration: none;
+  }
+
+  .next .label-micro {
+    grid-column: 1 / span 3;
+  }
+
+  .next-title {
+    grid-column: 4 / span 8;
+    font-family: var(--display);
+    font-size: var(--fs-h2);
+    font-weight: 320;
+    line-height: 1.06;
+    letter-spacing: -0.026em;
+    font-variation-settings: 'opsz' 120;
+    text-wrap: balance;
+  }
+
+  .next-arrow {
+    grid-column: 12;
+    justify-self: end;
+    width: 1.5rem;
+    color: var(--ink-3);
+    transition:
+      transform var(--fast) var(--ease),
+      color var(--fast) var(--ease);
+  }
+
+  .next-arrow :global(svg) {
+    width: 100%;
+    height: auto;
+  }
+
+  .next:hover .next-arrow {
+    transform: translateX(0.4rem);
+    color: var(--accent);
+  }
+
+  @media (max-width: 56rem) {
+    .facts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .results-list {
+      grid-template-columns: 1fr;
+    }
+
+    .results-list li,
+    .results-list li + li {
+      padding-inline: 0;
+      border-right: 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .results-list li:last-child {
+      border-bottom: 0;
+    }
+
+    .rail {
+      display: none;
+    }
+
+    .prose {
+      grid-column: 1 / -1;
+    }
+
+    .next .label-micro,
+    .next-title {
+      grid-column: 1 / span 11;
+    }
+
+    .next-title {
+      margin-top: var(--s-3);
+    }
+  }
+</style>

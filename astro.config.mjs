@@ -15,6 +15,7 @@ export default defineConfig({
   trailingSlash: 'always',
   build: { format: 'directory' },
   compressHTML: true,
+  devToolbar: { enabled: false },
   fonts: [
     {
       // Display and titles. Variable on weight and optical size.

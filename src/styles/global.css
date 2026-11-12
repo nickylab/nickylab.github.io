@@ -562,3 +562,98 @@ p {
     text-decoration: none;
   }
 }
+
+/* ==========================================================================
+   Long-form text (case studies, About)
+   ========================================================================== */
+
+.prose p,
+.prose ul,
+.prose ol {
+  font-size: 1.125rem;
+  line-height: 1.65;
+  max-width: var(--measure);
+}
+
+.prose p + p,
+.prose p + ul,
+.prose p + ol,
+.prose ul + p,
+.prose ol + p {
+  margin-top: 1.05em;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.25em;
+}
+
+.prose li + li {
+  margin-top: 0.45em;
+}
+
+.prose li::marker {
+  color: var(--ink-3);
+  font-family: var(--mono);
+  font-size: 0.8em;
+}
+
+.prose strong {
+  font-weight: 600;
+}
+
+.prose a {
+  text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.prose .aside {
+  font-size: var(--fs-small);
+  line-height: 1.55;
+  color: var(--ink-2);
+  border-left: 1px solid var(--ink);
+  padding-left: 1rem;
+  max-width: 34rem;
+}
+
+/* A plain list of links with a tag on each row. */
+.linklist {
+  list-style: none;
+  padding: 0 !important;
+  margin: 0;
+  max-width: 46rem !important;
+  border-top: 1px solid var(--ink);
+}
+
+.linklist li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 1.5rem;
+  align-items: baseline;
+  padding-block: 0.85rem;
+  border-bottom: 1px solid var(--rule);
+  margin: 0 !important;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.linklist .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  justify-content: flex-end;
+}
+
+@media (max-width: 40rem) {
+  .prose p,
+  .prose ul,
+  .prose ol {
+    font-size: 1.0625rem;
+  }
+  .linklist li {
+    grid-template-columns: 1fr;
+    row-gap: 0.5rem;
+  }
+  .linklist .tags {
+    justify-content: flex-start;
+  }
+}

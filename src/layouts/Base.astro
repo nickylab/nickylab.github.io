@@ -1,0 +1,108 @@
+---
+import { Font } from 'astro:assets';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+
+interface Props {
+  /** Page title without the site name. Omit on the home page. */
+  title?: string;
+  description?: string;
+  /** Path of the share image under /og/. */
+  image?: string;
+  noindex?: boolean;
+  /** Extra JSON-LD objects for this page. */
+  jsonld?: Record<string, unknown>[];
+  /** Hide the contact block (used on the 404 page). */
+  bare?: boolean;
+}
+
+const { title, description = site.description, image = '/og/default.png', noindex = false, jsonld = [], bare = false } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : site.title;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const imageUrl = new URL(image, site.url).href;
+const isHome = Astro.url.pathname === '/';
+
+const person = {
+  '@type': 'Person',
+  '@id': `${site.url}/#person`,
+  name: site.formalName,
+  alternateName: [site.name, 'Nuttapol "Nick" Lertmethaphat', site.thaiName],
+  jobTitle: 'Advisor',
+  description: site.shareDescription,
+  url: `${site.url}/`,
+  image: `${site.url}/og/portrait.jpg`,
+  address: { '@type': 'PostalAddress', addressLocality: 'Toronto', addressRegion: 'Ontario', addressCountry: 'CA' },
+  alumniOf: [
+    { '@type': 'CollegeOrUniversity', name: 'Columbia University' },
+    { '@type': 'CollegeOrUniversity', name: 'Thammasat University' },
+  ],
+  knowsAbout: ['Machine Learning', 'Natural Language Processing', 'Monetary Economics', 'Banking and Finance'],
+  sameAs: [site.links.linkedin, site.links.github, site.links.pier],
+};
+const graph = [
+  { '@type': 'WebSite', '@id': `${site.url}/#website`, name: site.name, url: `${site.url}/`, inLanguage: 'en', publisher: { '@id': `${site.url}/#person` } },
+  person,
+  ...jsonld,
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={site.name} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f4f1e9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111614" media="(prefers-color-scheme: dark)" />
+
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap.xml" />
+
+    <meta property="og:type" content={isHome ? 'profile' : 'article'} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={isHome ? site.shareDescription : description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={site.portraitAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <Font cssVariable="--font-display" preload />
+    <Font cssVariable="--font-text" preload />
+    <Font cssVariable="--font-mono" />
+    <Font cssVariable="--font-thai" />
+
+    <script is:inline>
+      // Apply a saved theme before the first paint.
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+        } catch (e) {}
+      })();
+    </script>
+
+    <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })} />
+
+    <script is:inline data-goatcounter="https://nickylab.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer bare={bare} />
+  </body>
+</html>

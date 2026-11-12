@@ -1,0 +1,381 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import photo from '../../assets/portrait/photo.jpg';
+import { site } from '../../data/site';
+import { career, education, training } from '../../data/career';
+import { proof } from '../../data/work';
+
+const program =
+  'Nuttapol “Nick” Lertmethaphat is an Advisor at the BIS Innovation Hub Toronto Centre. From June 2017 to January 2026, he worked at the Bank of Thailand and developed a policy rate projection model. He co-authored 2 PIER Discussion Papers on job postings and Thailand’s labor market. He holds an M.S. in Applied Analytics from Columbia University. He lives in Toronto.';
+---
+
+<Base title="About" description="Nuttapol “Nick” Lertmethaphat is an economist who builds machine learning for economic measurement. Roles, education and a short bio.">
+  <article>
+    <header class="wrap head">
+      <div class="head-grid">
+        <div class="head-text">
+          <p class="label">About</p>
+          <h1 class="display opening">I am Nuttapol “Nick” Lertmethaphat, an economist who builds machine learning for economic measurement.</h1>
+        </div>
+        <figure class="head-photo">
+          <Image src={photo} alt={site.portraitAlt} widths={[320, 480, 640, 800]} sizes="(max-width: 56rem) 60vw, 300px" width={640} height={640} quality={82} loading="eager" />
+          <figcaption class="label-micro faint">
+            <span lang="th" class="thai-name">{site.thaiName}</span>
+            <span>{site.seat.place}</span>
+          </figcaption>
+        </figure>
+      </div>
+    </header>
+
+    <section class="wrap band-grid section rule-top-wrap" aria-labelledby="bio-title">
+      <div class="band-label">
+        <h2 class="label" id="bio-title">Bio</h2>
+      </div>
+      <div class="band-body prose">
+        <p>Since January 2026, I have been an Advisor at the BIS Innovation Hub Toronto Centre.</p>
+        <p>
+          I worked at the Bank of Thailand from June 2017 to January 2026. As a Senior Economist from July 2020, I developed and maintained a semi-structural model for policy rate projections and
+          scenario analysis. I also built a Financial Cycle model, a Growth-at-Risk framework and a forecasting framework for GDP and loan growth.
+        </p>
+        <p>
+          From February 2025 to January 2026, I was a Visiting Senior Data Scientist at the Puey Ungphakorn Institute for Economic Research (PIER). I built an analytics framework that turned 68
+          billion payment transactions into analysis-ready tables.
+        </p>
+        <p>
+          I have co-authored 2 PIER Discussion Papers in English and 4 articles and posts in Thai, from 2023 to 2025. They cover job postings, the Beveridge curve, the Half-Half program and
+          generative AI. I am lead author of Discussion Paper No. 228.
+        </p>
+        <p>I hold an M.S. in Applied Analytics from Columbia University and a B.Econ. in Monetary Economics from Thammasat University.</p>
+      </div>
+    </section>
+
+    <section class="wrap band-grid section" aria-labelledby="career-title">
+      <div class="band-label">
+        <h2 class="label" id="career-title">Roles</h2>
+        <p class="small muted note">Dates follow LinkedIn.</p>
+      </div>
+      <div class="band-body">
+        <ol class="roles" role="list">
+          {
+            career.map((r) => (
+              <li class="role">
+                <p class="label-micro role-when">{r.period}</p>
+                <div>
+                  <h3 class="role-title">{r.role}</h3>
+                  <p class="role-org">
+                    {r.organization}
+                    <span class="faint">, {r.place}</span>
+                  </p>
+                  {r.did && <p class="small muted role-did">{r.did}</p>}
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+        <p class="small muted total">Bank of Thailand: June 2017 to January 2026.</p>
+      </div>
+    </section>
+
+    <section class="wrap band-grid section" aria-labelledby="edu-title">
+      <div class="band-label">
+        <h2 class="label" id="edu-title">Education</h2>
+      </div>
+      <div class="band-body">
+        <ol class="roles" role="list">
+          {
+            education.map((e) => (
+              <li class="role">
+                <p class="label-micro role-when">{e.period}</p>
+                <div>
+                  <h3 class="role-title">{e.degree}</h3>
+                  <p class="role-org">
+                    {e.school}
+                    <span class="faint">, {e.place}</span>
+                  </p>
+                </div>
+              </li>
+            ))
+          }
+          {
+            training.map((t) => (
+              <li class="role">
+                <p class="label-micro role-when">{t.period}</p>
+                <div>
+                  <h3 class="role-title small-title">{t.name}</h3>
+                  <p class="role-org">
+                    {t.provider}
+                    <span class="faint">, short course</span>
+                  </p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <section class="wrap band-grid section" aria-labelledby="numbers-title">
+      <div class="band-label">
+        <h2 class="label" id="numbers-title">Data behind the work</h2>
+        <p class="small muted note">Each number links to its public source.</p>
+      </div>
+      <div class="band-body">
+        <dl class="numbers rule-top">
+          {
+            proof.map((p) => (
+              <div class="number">
+                <dt class="number-value">
+                  {p.qual && <span class="qual">{p.qual}</span>}
+                  {p.value}
+                </dt>
+                <dd>
+                  <span class="small">{p.label}</span>
+                  <span class="source">
+                    <a href={p.source.href} rel="noopener">{[p.source.label, p.where].filter(Boolean).join(', ')}</a>
+                  </span>
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </section>
+
+    <section class="wrap band-grid section" aria-labelledby="program-title">
+      <div class="band-label">
+        <h2 class="label" id="program-title">For conference programs and introductions</h2>
+      </div>
+      <div class="band-body">
+        <blockquote class="program">
+          <p>{program}</p>
+        </blockquote>
+        <p class="program-actions small">
+          <button class="go quiet copy" type="button" data-copy={program}><span data-copy-label>Copy this bio</span></button>
+        </p>
+        <p class="small muted full">{site.disclaimerFull}</p>
+      </div>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .head {
+    padding-top: clamp(1.5rem, 0.4rem + 4.2vw, 4.5rem);
+    padding-bottom: clamp(2.5rem, 1.5rem + 3.4vw, 5rem);
+  }
+
+  .head-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--col-gap);
+    row-gap: var(--s-7);
+    align-items: end;
+  }
+
+  .head-text {
+    grid-column: 1 / span 8;
+  }
+
+  .opening {
+    font-size: clamp(2.125rem, 1.2rem + 3.9vw, 4.5rem);
+    line-height: 1.03;
+    margin-top: clamp(1.25rem, 0.8rem + 1.4vw, 2rem);
+  }
+
+  .head-photo {
+    grid-column: 10 / -1;
+  }
+
+  .head-photo :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 22%;
+    border-radius: 2px;
+    filter: saturate(0.9);
+  }
+
+  .head-photo figcaption {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.7rem;
+  }
+
+  .thai-name {
+    font-size: 0.8125rem;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--ink-2);
+    line-height: 1.3;
+  }
+
+  .rule-top-wrap,
+  .section {
+    position: relative;
+  }
+
+  .section::before {
+    content: '';
+    position: absolute;
+    left: var(--gutter);
+    right: var(--gutter);
+    top: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .rule-top-wrap::before {
+    border-top-color: var(--ink);
+  }
+
+  h2.label {
+    font-family: var(--mono);
+    max-width: 14rem;
+    text-wrap: balance;
+  }
+
+  .note {
+    margin-top: var(--s-4);
+    max-width: 17rem;
+  }
+
+  .roles {
+    margin: 0;
+    border-top: 1px solid var(--ink);
+  }
+
+  .role {
+    display: grid;
+    grid-template-columns: minmax(0, 13.5rem) minmax(0, 1fr);
+    column-gap: var(--col-gap);
+    padding-block: 1.35rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .role-when {
+    color: var(--ink-2);
+    padding-top: 0.35rem;
+  }
+
+  .role-title {
+    font-size: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
+    font-weight: 380;
+    letter-spacing: -0.015em;
+    font-variation-settings: 'opsz' 40;
+    line-height: 1.2;
+  }
+
+  .role-org {
+    margin-top: 0.3rem;
+    font-size: var(--fs-small);
+    font-weight: 520;
+  }
+
+  .role-org .faint {
+    font-weight: 400;
+  }
+
+  .role-did {
+    margin-top: 0.6rem;
+    max-width: 40em;
+    line-height: 1.55;
+  }
+
+  .total {
+    margin-top: var(--s-5);
+  }
+
+  .numbers {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 0.5rem + 3vw, 4rem);
+    margin: 0;
+  }
+
+  .number {
+    padding-block: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .number-value {
+    font-family: var(--display);
+    font-size: clamp(2rem, 1.4rem + 1.9vw, 3rem);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-variation-settings: 'opsz' 144;
+  }
+
+  .qual {
+    font-style: italic;
+    font-size: 0.42em;
+    letter-spacing: -0.01em;
+    color: var(--ink-2);
+    margin-right: 0.4em;
+    font-variation-settings: 'opsz' 40;
+    font-weight: 380;
+  }
+
+  .number dd {
+    display: grid;
+    gap: 0.45rem;
+    margin-top: 0.7rem;
+    color: var(--ink-2);
+    max-width: 24em;
+  }
+
+  .program {
+    border-left: 1px solid var(--ink);
+    padding-left: clamp(1rem, 0.6rem + 1.4vw, 1.75rem);
+    max-width: 40rem;
+  }
+
+  .program p {
+    font-family: var(--display);
+    font-size: clamp(1.1875rem, 1.08rem + 0.5vw, 1.4375rem);
+    font-weight: 340;
+    line-height: 1.42;
+    letter-spacing: -0.01em;
+    font-variation-settings: 'opsz' 30;
+  }
+
+  .program-actions {
+    margin-top: var(--s-5);
+  }
+
+  .copy {
+    background: none;
+    border: 0;
+    border-bottom: 1px solid var(--rule);
+    cursor: pointer;
+    padding-inline: 0;
+  }
+
+  .full {
+    margin-top: var(--s-7);
+    max-width: 38rem;
+  }
+
+  @media (max-width: 56rem) {
+    .head-text {
+      grid-column: 1 / -1;
+    }
+
+    .head-photo {
+      grid-column: 1 / span 7;
+      grid-row: 1;
+      max-width: 15rem;
+    }
+
+    .role {
+      grid-template-columns: 1fr;
+      row-gap: 0.5rem;
+    }
+
+    .numbers {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

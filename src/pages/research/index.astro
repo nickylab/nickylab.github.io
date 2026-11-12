@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Ledger from '../../components/Ledger.astro';
+import { research } from '../../data/research';
+import { site } from '../../data/site';
+
+const papers = research.filter((p) => p.kind === 'Discussion Paper');
+const jsonld = papers.map((p) => ({
+  '@type': 'ScholarlyArticle',
+  headline: p.title,
+  name: p.title,
+  datePublished: p.date,
+  inLanguage: 'en',
+  url: p.links[0].href,
+  author: p.authors.map((a) => (a === 'Nuttapol Lertmethaphat' ? { '@id': `${site.url}/#person` } : { '@type': 'Person', name: a })),
+  publisher: { '@type': 'Organization', name: 'Puey Ungphakorn Institute for Economic Research' },
+  isPartOf: { '@type': 'PublicationIssue', name: `PIER Discussion Paper No. ${p.number}` },
+}));
+---
+
+<Base title="Research" description="Six published pieces on job postings, the Beveridge curve, the Half-Half program and generative AI: 2 PIER Discussion Papers in English and 4 articles in Thai." jsonld={jsonld}>
+  <PageHead label="Research" title="Research" lede={`${research.length} pieces, with the newest at the top: 2 Discussion Papers in English, 3 aBRIDGEd articles in Thai and 1 Thai blog post.`} />
+
+  <section class="wrap section-b" aria-label="Published pieces">
+    <div class="band-grid">
+      <div class="band-label">
+        <p class="label">Published by PIER</p>
+        <p class="small muted note">
+          The Puey Ungphakorn Institute for Economic Research (PIER) publishes my work under the name <strong>Nuttapol Lertmethaphat</strong>.
+        </p>
+        <p class="small muted note">Discussion Papers are the institute's numbered research papers. aBRIDGEd articles explain research in plain language, in Thai.</p>
+        <p class="small note">
+          <a href={site.links.pier} rel="noopener">PIER member page</a>
+        </p>
+      </div>
+      <div class="band-body">
+        <Ledger pieces={research} full />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .section-b {
+    padding-bottom: var(--section);
+  }
+
+  .note {
+    margin-top: var(--s-4);
+    max-width: 17rem;
+  }
+
+  .note strong {
+    font-weight: 560;
+    color: var(--ink);
+  }
+</style>
