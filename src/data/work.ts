@@ -89,12 +89,12 @@ export const shortEntries: ShortEntry[] = [
   {
     title: 'Monetary policy modeling',
     text: 'I developed and maintained a semi-structural model for policy rate projections and scenario analysis. I also built a satellite exchange rate model, a financial cycle model and a growth-at-risk framework.',
-    meta: ['Bank of Thailand', 'July 2020 to January 2026', 'Source: LinkedIn'],
+    meta: ['Bank of Thailand', 'July 2020 to January 2026', 'Source: my LinkedIn profile'],
   },
   {
     title: 'Machine-learning forecasting',
     text: 'I developed an expanding-window framework that forecasts GDP and loan growth from macro data, surveys and real-time API data. It combines kernel PCA, deep learning and SHAP values.',
-    meta: ['Bank of Thailand', 'July 2020 to January 2026', 'Source: LinkedIn'],
+    meta: ['Bank of Thailand', 'July 2020 to January 2026', 'Source: my LinkedIn profile'],
   },
 ];
 

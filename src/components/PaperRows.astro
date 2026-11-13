@@ -1,0 +1,122 @@
+---
+// Published pieces as ruled rows: title and materials, co-authors, and where it was published.
+// A row opens to show a short summary.
+import Arrow from './Arrow.astro';
+import { ME, type Piece } from '../data/research';
+import { andList } from '../data/career';
+
+interface Props {
+  pieces: Piece[];
+  /** Heading level for the titles. */
+  level?: 2 | 3;
+}
+const { pieces, level = 3 } = Astro.props;
+const H = `h${level}` as 'h2' | 'h3';
+
+/** "Nuarpear Lekfuangfu" becomes "N. Lekfuangfu". */
+const short = (name: string) => {
+  const parts = name.split(' ');
+  return `${parts[0][0]}. ${parts.slice(1).join(' ')}`;
+};
+const coauthors = (p: Piece) => andList(p.authors.filter((a) => a !== ME).map(short));
+const year = (p: Piece) => p.date.slice(0, 4);
+const linkText = (label: string) => (label === 'Read the paper' ? 'Paper' : label === 'PDF' ? 'PDF' : 'Thai original');
+---
+
+<div class="cols" aria-hidden="true">
+  <span>Title and materials</span>
+  <span>Co-authors</span>
+  <span>Publication</span>
+</div>
+<ol class="rows" role="list">
+  {
+    pieces.map((p) => (
+      <li class="row" id={p.id} data-row>
+        <div class="row-main">
+          <div>
+            <H class="row-title">
+              {p.gloss ?? p.title}
+              {p.firstAuthor && <span class="tag">First author</span>}
+            </H>
+            {p.titleLang === 'th' && (
+              <p class="row-line" lang="th">
+                {p.title}
+              </p>
+            )}
+            <p class="row-links">
+              <button type="button" aria-expanded="false" aria-controls={`${p.id}-more`} data-more hidden>
+                [Summary<svg class="caret" viewBox="0 0 8 5" aria-hidden="true" focusable="false"><path d="M0 0h8L4 5z" fill="currentColor"></path></svg>]
+              </button>
+              {p.caseStudy && (
+                <a href={p.caseStudy} aria-label={`Case study: ${p.gloss ?? p.title}`}>
+                  Case study <Arrow />
+                </a>
+              )}
+              {p.translation && (
+                <a href={p.translation} aria-label={`English translation: ${p.gloss ?? p.title}`}>
+                  English translation <Arrow />
+                </a>
+              )}
+              {p.links
+                .filter((l) => l.href.startsWith('http'))
+                .map((l) => (
+                  <a href={l.href} rel="noopener" aria-label={`${linkText(l.label)}: ${p.gloss ?? p.title}`}>
+                    {linkText(l.label)} <Arrow dir="out" />
+                  </a>
+                ))}
+            </p>
+          </div>
+          <p class="row-sub">with {coauthors(p)}</p>
+          <p class="row-end">
+            <strong><em>{p.kind === 'Discussion Paper' ? 'PIER Discussion Paper' : `PIER ${p.kind}`}</em></strong><span class="nw">{`${p.number ? ` No. ${p.number}` : ''}, ${year(p)}`}</span>
+          </p>
+        </div>
+        <div class="row-more" id={`${p.id}-more`} data-more-text>
+          <p>{p.summary}</p>
+        </div>
+      </li>
+    ))
+  }
+</ol>
+
+<script>
+  // Summaries are in the page for readers without JavaScript. With it, a row opens on request.
+  document.querySelectorAll<HTMLElement>('[data-row]').forEach((row) => {
+    const btn = row.querySelector<HTMLButtonElement>('[data-more]');
+    const text = row.querySelector<HTMLElement>('[data-more-text]');
+    if (!btn || !text) return;
+    text.hidden = true;
+    btn.hidden = false;
+    row.classList.add('can-open');
+    const toggle = () => {
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      text.hidden = open;
+    };
+    // The whole row is the switch, except its links and the text that opened.
+    row.addEventListener('click', (e) => {
+      const t = e.target as HTMLElement;
+      if (t.closest('a') || t.closest('[data-more-text]')) return;
+      if (getSelection()?.toString()) return;
+      toggle();
+    });
+  });
+</script>
+
+<style>
+  .row.can-open {
+    cursor: pointer;
+  }
+
+  @media (hover: hover) {
+    .row.can-open:hover .row-title {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+  }
+
+  .row-more {
+    cursor: auto;
+  }
+</style>

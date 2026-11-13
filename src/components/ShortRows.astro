@@ -1,5 +1,5 @@
 ---
-// Short entries without a case study: what the work was, where and when.
+// Work that has no publication: what it was, where and when. A row opens to show a short description.
 import { shortEntries } from '../data/work';
 
 interface Props {
@@ -7,37 +7,35 @@ interface Props {
 }
 const { level = 3 } = Astro.props;
 const H = `h${level}` as 'h2' | 'h3';
+const id = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 ---
 
 <div class="cols" aria-hidden="true">
   <span>Work</span>
-  <span>Where</span>
+  <span>Organization</span>
   <span>Period</span>
 </div>
 <ol class="rows" role="list">
   {
     shortEntries.map((s) => (
-      <li class="row">
-        <div>
-          <H class="row-title">{s.title}</H>
-          <p class="row-desc">{s.text}</p>
+      <li class="row" data-row>
+        <div class="row-main">
+          <div>
+            <H class="row-title">{s.title}</H>
+            <p class="row-links">
+              <button type="button" aria-expanded="false" aria-controls={`${id(s.title)}-more`} data-more hidden>
+                [Summary<svg class="caret" viewBox="0 0 8 5" aria-hidden="true" focusable="false"><path d="M0 0h8L4 5z" fill="currentColor"></path></svg>]
+              </button>
+            </p>
+          </div>
+          <p class="row-sub">{s.meta[0]}</p>
+          <p class="row-end">{s.meta[1]}</p>
         </div>
-        <p class="row-sub">
-          <span class="visually-hidden">Where: </span>
-          {s.meta[0]}
-        </p>
-        <p class="row-end">
-          <span class="visually-hidden">Period: </span>
-          {s.meta[1]}
-          <span class="when">{s.meta[2]}</span>
-        </p>
+        <div class="row-more" id={`${id(s.title)}-more`} data-more-text>
+          <p>{s.text}</p>
+          <p>{s.meta[2]}.</p>
+        </div>
       </li>
     ))
   }
 </ol>
-
-<style>
-  .rows {
-    margin: 0;
-  }
-</style>

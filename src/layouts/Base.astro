@@ -18,12 +18,8 @@ interface Props {
   noindex?: boolean;
   /** Extra JSON-LD objects for this page. */
   jsonld?: Record<string, unknown>[];
-  /** Hide the contact block (used on the 404 page). */
-  bare?: boolean;
   /** The home page brings its own opening block with the name and the links, so the top bar is left out. */
   home?: boolean;
-  /** Section number in front of "Contact". */
-  contactNo?: string;
 }
 
 const {
@@ -34,9 +30,7 @@ const {
   ogType = 'website',
   noindex = false,
   jsonld = [],
-  bare = false,
   home = false,
-  contactNo,
 } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : site.title;
 const canonical = new URL(Astro.url.pathname, site.url).href;
@@ -57,7 +51,7 @@ const person = {
     { '@type': 'CollegeOrUniversity', name: 'Thammasat University' },
   ],
   knowsAbout: ['Machine learning', 'Natural language processing', 'Monetary economics', 'Labor economics'],
-  sameAs: [site.links.linkedin, site.links.github, site.links.pier],
+  sameAs: [site.links.linkedin, site.links.pier],
 };
 const graph = [
   { '@type': 'WebSite', '@id': `${site.url}/#website`, name: site.name, url: `${site.url}/`, inLanguage: 'en', publisher: { '@id': `${site.url}/#person` } },
@@ -75,9 +69,8 @@ const graph = [
     <meta name="description" content={description} />
     <meta name="author" content={site.name} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0b0b0d" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#ffffff" />
 
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
@@ -100,26 +93,18 @@ const graph = [
     <Font cssVariable="--font-mono" preload />
     <Font cssVariable="--font-thai" />
 
-    <script is:inline>
-      // Apply a saved theme before the first paint.
-      (function () {
-        try {
-          var t = localStorage.getItem('theme');
-          if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
-        } catch (e) {}
-      })();
-    </script>
-
     <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })} />
 
     <script is:inline data-goatcounter="https://nickylab.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    {!home && <Header contact={!bare} />}
-    <main id="main" tabindex="-1">
-      <slot />
-    </main>
-    <Footer bare={bare} no={contactNo} />
+    <div class="page-shell">
+      {!home && <Header />}
+      <main id="main" tabindex="-1">
+        <slot />
+      </main>
+      <Footer />
+    </div>
   </body>
 </html>

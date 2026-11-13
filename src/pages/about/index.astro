@@ -1,15 +1,16 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import Proof from '../../components/Proof.astro';
-import photo from '../../assets/portrait/photo.jpg';
-import { site } from '../../data/site';
+import Arrow from '../../components/Arrow.astro';
+import { site, longDate } from '../../data/site';
 import { career, education, training } from '../../data/career';
+import { proof } from '../../data/work';
 
 const programFull =
   'Nuttapol “Nick” Lertmethaphat is an Advisor at the BIS Innovation Hub Toronto Centre. From June 2017 to January 2026, he worked at the Bank of Thailand and developed a policy rate projection model. He co-authored 2 PIER Discussion Papers on job postings and Thailand’s labor market. He holds an M.S. in Applied Analytics from Columbia University. He lives in Toronto.';
 const program = site.showCurrentRole ? programFull : programFull.replace('is an Advisor at the BIS Innovation Hub Toronto Centre. From', 'is an economist. From');
 const roles = career.filter((r) => site.showCurrentRole || r.role !== 'Advisor');
+const current = roles.filter((r) => r.period.endsWith('present'));
+const past = roles.filter((r) => !r.period.endsWith('present'));
 ---
 
 <Base
@@ -17,251 +18,307 @@ const roles = career.filter((r) => site.showCurrentRole || r.role !== 'Advisor')
   description="Nuttapol “Nick” Lertmethaphat is an economist who builds machine learning for economic measurement. Roles, education and a short bio."
   ogType="profile"
 >
-  <article>
-    <header class="wrap head">
-      <div class="head-text">
-        <p class="label">About</p>
-        <h1>Nuttapol “Nick” Lertmethaphat</h1>
-        <p class="thai" lang="th">{site.thaiName}</p>
-        <p class="lede">I am an economist who builds machine learning for economic measurement. I live in {site.place}.</p>
-      </div>
-      <Image class="photo" src={photo} alt={site.portraitAlt} width={352} height={352} widths={[176, 352, 528]} sizes="11rem" quality={86} loading="eager" />
-    </header>
+  <section class="sec" aria-labelledby="about-title">
+    <div class="sec-head">
+      <h1 class="sec-label" id="about-title">About</h1>
+      <span class="sec-meta">{site.place}</span>
+    </div>
+    <div class="bio">
+      <p>
+        I am Nuttapol “Nick” Lertmethaphat (<span lang="th">{site.thaiName}</span>), an economist who builds machine learning for economic measurement.
+        {site.showCurrentRole && ' Since January 2026, I have been an Advisor at the BIS Innovation Hub Toronto Centre.'}
+      </p>
+      <p>
+        I worked at the Bank of Thailand from June 2017 to January 2026. As a Senior Economist from July 2020, I developed and maintained a semi-structural model for policy rate projections and
+        scenario analysis. I also built a financial cycle model, a growth-at-risk framework and a forecasting framework for GDP and loan growth.
+      </p>
+      <p>
+        From February 2025 to January 2026, I was a Visiting Senior Data Scientist at the Puey Ungphakorn Institute for Economic Research (PIER). I built an analytics framework that turned 68
+        billion payment transactions into analysis-ready tables (source: my LinkedIn profile).
+      </p>
+      <p>
+        From 2023 to 2025, I co-authored 2 PIER Discussion Papers in English, and 3 aBRIDGEd articles and 1 blog post in Thai. They cover job postings, the Beveridge curve, the Half-Half program
+        and generative AI. I am the first author of Discussion Paper No. 228.
+      </p>
+      <p>I hold an M.S. in Applied Analytics from Columbia University and a B.Econ. in Monetary Economics from Thammasat University.</p>
+    </div>
+  </section>
 
-    <section class="wrap sec" aria-labelledby="bio-title">
-      <div class="sec-head">
-        <h2 class="sec-label" id="bio-title">Bio</h2>
-      </div>
-      <div class="prose bio">
-        {site.showCurrentRole && <p>Since January 2026, I have been an Advisor at the BIS Innovation Hub Toronto Centre.</p>}
-        <p>
-          I worked at the Bank of Thailand from June 2017 to January 2026. As a Senior Economist from July 2020, I developed and maintained a semi-structural model for policy rate projections and
-          scenario analysis. I also built a financial cycle model, a growth-at-risk framework and a forecasting framework for GDP and loan growth.
-        </p>
-        <p>
-          From February 2025 to January 2026, I was a Visiting Senior Data Scientist at the Puey Ungphakorn Institute for Economic Research (PIER). I built an analytics framework that turned 68
-          billion payment transactions into analysis-ready tables (source: my LinkedIn profile).
-        </p>
-        <p>
-          From 2023 to 2025, I co-authored 2 PIER Discussion Papers in English, and 3 aBRIDGEd articles and 1 blog post in Thai. They cover job postings, the Beveridge curve, the Half-Half
-          program and generative AI. I am the first author of Discussion Paper No. 228.
-        </p>
-        <p>I hold an M.S. in Applied Analytics from Columbia University and a B.Econ. in Monetary Economics from Thammasat University.</p>
-      </div>
-    </section>
-
-    <section class="wrap sec" aria-labelledby="career-title">
-      <div class="sec-head">
-        <h2 class="sec-label" id="career-title">Roles</h2>
-        <p class="sec-meta">{roles.length} roles</p>
-      </div>
-      <p class="sec-note">Roles, dates and the 68 billion figure follow my LinkedIn profile. Bank of Thailand: June 2017 to January 2026.</p>
-      <div class="cols" aria-hidden="true">
-        <span>Role</span>
-        <span>Organization</span>
-        <span>Period</span>
-      </div>
-      <ol class="rows" role="list">
-        {
-          roles.map((r) => (
-            <li class="row">
+  <section class="sec" aria-labelledby="roles-title">
+    <div class="sec-head">
+      <h2 class="sec-label" id="roles-title">Roles</h2>
+      <span class="sec-meta">{roles.length} Roles</span>
+    </div>
+    <div class="cols" aria-hidden="true">
+      <span>Role</span>
+      <span>Organization</span>
+      <span>Period</span>
+    </div>
+    {current.length > 0 && <p class="group">Current</p>}
+    <ol class="rows" role="list">
+      {
+        current.map((r) => (
+          <li class="row">
+            <div class="row-main">
               <div>
                 <h3 class="row-title">{r.role}</h3>
-                {r.did && <p class="row-desc">{r.did}</p>}
+                {r.did && <p class="row-line">{r.did}</p>}
               </div>
               <p class="row-sub">
-                <span class="visually-hidden">Organization: </span>
-                <span class="org">{r.organization}</span>, {r.place}
+                {r.organization}, {r.place}
               </p>
-              <p class="row-end">
-                <span class="visually-hidden">Period: </span>
-                {r.period}
+              <p class="row-end">{r.period}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+    {current.length > 0 && <p class="group">Past</p>}
+    <ol class="rows" role="list">
+      {
+        past.map((r) => (
+          <li class="row">
+            <div class="row-main">
+              <div>
+                <h3 class="row-title">{r.role}</h3>
+                {r.did && <p class="row-line">{r.did}</p>}
+              </div>
+              <p class="row-sub">
+                {r.organization}, {r.place}
               </p>
-            </li>
-          ))
-        }
-      </ol>
-    </section>
+              <p class="row-end">{r.period}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="after-note">Roles, dates and the 68 billion figure follow my LinkedIn profile. Bank of Thailand: June 2017 to January 2026.</p>
+  </section>
 
-    <section class="wrap sec" aria-labelledby="edu-title">
-      <div class="sec-head">
-        <h2 class="sec-label" id="edu-title">Education</h2>
-      </div>
-      <div class="cols" aria-hidden="true">
-        <span>Degree or course</span>
-        <span>School</span>
-        <span>Period</span>
-      </div>
-      <ol class="rows" role="list">
-        {
-          education.map((e) => (
-            <li class="row">
+  <section class="sec" aria-labelledby="edu-title">
+    <div class="sec-head">
+      <h2 class="sec-label" id="edu-title">Education</h2>
+      <span class="sec-meta">{education.length + training.length} Items</span>
+    </div>
+    <div class="cols" aria-hidden="true">
+      <span>Degree or course</span>
+      <span>School</span>
+      <span>Period</span>
+    </div>
+    <ol class="rows" role="list">
+      {
+        education.map((e) => (
+          <li class="row">
+            <div class="row-main">
               <h3 class="row-title">{e.degree}</h3>
               <p class="row-sub">
-                <span class="visually-hidden">School: </span>
-                <span class="org">{e.school}</span>, {e.place}
+                {e.school}, {e.place}
               </p>
-              <p class="row-end">
-                <span class="visually-hidden">Period: </span>
-                {e.period}
-              </p>
-            </li>
-          ))
-        }
-        {
-          training.map((t) => (
-            <li class="row">
+              <p class="row-end">{e.period}</p>
+            </div>
+          </li>
+        ))
+      }
+      {
+        training.map((t) => (
+          <li class="row">
+            <div class="row-main">
               <h3 class="row-title">{t.name}</h3>
-              <p class="row-sub">
-                <span class="visually-hidden">Provider: </span>
-                <span class="org">{t.provider}</span>
-              </p>
+              <p class="row-sub">{t.provider}</p>
+              <p class="row-end">{t.period}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="sec" aria-labelledby="numbers-title">
+    <div class="sec-head">
+      <h2 class="sec-label" id="numbers-title">Data behind the work</h2>
+      <span class="sec-meta">{proof.length} Numbers</span>
+    </div>
+    <div class="cols two" aria-hidden="true">
+      <span>Number</span>
+      <span>Source</span>
+    </div>
+    <ol class="rows" role="list">
+      {
+        proof.map((p) => (
+          <li class="row">
+            <div class="row-main two">
+              <div>
+                <h3 class="row-title num">
+                  {p.qual ? `${p.qual[0].toUpperCase()}${p.qual.slice(1)} ` : ''}
+                  {p.value}
+                </h3>
+                <p class="row-line">{p.label}</p>
+              </div>
               <p class="row-end">
-                <span class="visually-hidden">Period: </span>
-                {t.period}
+                <a href={p.source.href} rel="noopener">{[p.source.label, p.where].filter(Boolean).join(', ')}</a>
               </p>
-            </li>
-          ))
-        }
-      </ol>
-    </section>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
 
-    <section class="wrap sec" aria-labelledby="numbers-title">
-      <div class="sec-head">
-        <h2 class="sec-label" id="numbers-title">Data behind the work</h2>
-        <p class="sec-meta">4 numbers</p>
-      </div>
-      <p class="sec-note">Each number links to its public source.</p>
-      <div class="numbers">
-        <Proof labelledby="numbers-title" />
-      </div>
-    </section>
+  <section class="sec" aria-labelledby="program-title">
+    <div class="sec-head">
+      <h2 class="sec-label" id="program-title">Short bio for programs and introductions</h2>
+    </div>
+    <blockquote class="row-more program">
+      <p id="program-text">{program}</p>
+    </blockquote>
+    <p class="row-links program-actions">
+      <button type="button" data-copy={program} data-copy-target="#program-text" hidden>
+        <span data-copy-label role="status">Copy this bio</span>
+      </button>
+    </p>
+  </section>
 
-    <section class="wrap sec" aria-labelledby="program-title">
-      <div class="sec-head">
-        <h2 class="sec-label" id="program-title">For conference programs and introductions</h2>
+  <section class="sec last" aria-labelledby="contact-title">
+    <div class="sec-head">
+      <h2 class="sec-label" id="contact-title">Contact</h2>
+    </div>
+    <dl class="ledger plain">
+      <div class="ledger-row">
+        <dt>Email</dt>
+        <dd>
+          <a class="strong" href={`mailto:${site.email}`}>{site.email}</a>
+        </dd>
       </div>
-      <blockquote class="program">
-        <p id="program-text">{program}</p>
-      </blockquote>
-      <p class="program-actions">
-        <button class="copy" type="button" data-copy={program} data-copy-target="#program-text" hidden>
-          <span data-copy-label role="status">Copy this bio</span>
-        </button>
-      </p>
-    </section>
-  </article>
+      <div class="ledger-row">
+        <dt>Elsewhere</dt>
+        <dd>
+          <a class="strong" href={site.links.linkedin} rel="me noopener">LinkedIn <Arrow dir="out" /></a>
+          <span class="dot" aria-hidden="true">·</span>
+          <a class="strong" href={site.links.pier} rel="me noopener">Publications at PIER <Arrow dir="out" /></a>
+        </dd>
+      </div>
+      <div class="ledger-row">
+        <dt>Views</dt>
+        <dd>{site.disclaimerFull}</dd>
+      </div>
+      <div class="ledger-row">
+        <dt>This site</dt>
+        <dd>
+          Updated <time datetime={site.updated}>{longDate(site.updated)}</time>. Visits are counted with GoatCounter. It sets no cookies.
+        </dd>
+      </div>
+    </dl>
+  </section>
 </Base>
 
+<script>
+  // The copy button appears only when it can work.
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
+    const label = btn.querySelector<HTMLElement>('[data-copy-label]');
+    if (!label) return;
+    btn.hidden = false;
+    const idle = label.textContent;
+    const say = (text: string) => {
+      label.textContent = text;
+      setTimeout(() => (label.textContent = idle), 2400);
+    };
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy || '');
+        say('Copied');
+      } catch {
+        // No clipboard access: select the text so that the reader can copy it by hand.
+        const target = document.querySelector(btn.dataset.copyTarget || '');
+        if (target) {
+          const range = document.createRange();
+          range.selectNodeContents(target);
+          const sel = getSelection();
+          sel?.removeAllRanges();
+          sel?.addRange(range);
+        }
+        say(/Mac|iPhone|iPad/.test(navigator.platform) ? 'Selected. Press ⌘C' : 'Selected. Press Ctrl+C');
+      }
+    });
+  });
+</script>
+
 <style>
-  .head {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 11rem;
-    column-gap: 2.5rem;
-    align-items: start;
-    padding-top: clamp(1.75rem, 1.2rem + 2.4vw, 3rem);
-    margin-bottom: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
-  }
-
-  h1 {
-    margin-top: 0.6rem;
-  }
-
-  .thai {
-    margin-top: 0.25rem;
-    font-size: 0.9375rem;
+  .bio {
+    max-width: var(--measure);
+    font-size: 0.91rem;
+    line-height: 1.65;
     color: var(--ink-2);
   }
 
-  .lede {
-    margin-top: 0.9rem;
-    max-width: 34rem;
+  .bio p + p {
+    margin-top: 0.65rem;
   }
 
-  .photo {
-    width: 11rem;
-    height: 11rem;
-    object-fit: cover;
-    border-radius: 6px;
-    border: 1px solid var(--rule);
-    background: var(--paper-2);
-  }
-
-  .bio {
-    margin-top: 1.1rem;
-  }
-
-  .rows {
-    margin: 0;
-  }
-
-  .org {
-    color: var(--ink);
-    font-weight: 500;
-  }
-
-  .numbers {
+  .after-note {
     margin-top: 1rem;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--ink-3);
+  }
+
+  .cols.two,
+  .row-main.two {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 2fr);
+  }
+
+  .row-end a {
+    display: inline-block;
+    padding-block: 0.1rem;
   }
 
   .program {
-    margin-top: 1.25rem;
-    padding-left: 1rem;
-    border-left: 1px solid var(--rule-strong);
-    max-width: 42rem;
-  }
-
-  .program p {
-    font-size: 1rem;
-    line-height: 1.7;
-    color: var(--ink-body);
+    margin: 0;
   }
 
   .program-actions {
     margin-top: 0.9rem;
-    min-height: 1.75rem;
+    min-height: 1.2rem;
   }
 
-  .copy {
-    display: inline-flex;
-    align-items: center;
-    min-height: 1.75rem;
-    padding: 0;
-    border: 0;
-    background: none;
-    cursor: pointer;
-    font-family: var(--mono);
-    font-size: 0.71875rem;
-    color: var(--ink-2);
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
-    text-decoration-color: color-mix(in srgb, currentColor 38%, transparent);
+  .ledger.plain {
+    border-top: 0;
+    margin-top: -1.15rem;
   }
 
-  .copy:hover {
-    color: var(--accent);
+  .ledger .strong {
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration-color: var(--ink);
   }
 
-  .copy[hidden] {
-    display: none;
+  .ledger :global(svg) {
+    display: inline-block;
+    width: 0.58em;
+    height: 0.58em;
+    margin-left: 0.15em;
+  }
+
+  .dot {
+    margin-inline: 0.5em;
+  }
+
+  .sec.last {
+    margin-bottom: 0;
   }
 
   @media (max-width: 40rem) {
-    .head {
-      grid-template-columns: minmax(0, 1fr);
-      row-gap: 1.25rem;
+    .bio {
+      font-size: 1rem;
     }
 
-    .photo {
-      grid-row: 1;
-      width: 9.5rem;
-      height: 9.5rem;
+    .after-note {
+      font-size: 0.875rem;
     }
 
-    .copy {
-      min-height: 2.75rem;
-      font-size: 0.8125rem;
+    .ledger .strong {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.5rem;
     }
   }
 </style>

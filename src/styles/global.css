@@ -1,44 +1,40 @@
 /* ==========================================================================
    Tokens
-   White ground, near-black ink, zinc grays and 1 blue. One sans, one mono.
-   Every size and space on the site comes from here.
+   White, near-black and zinc grays. One sans (Inter) and one mono (JetBrains Mono).
+   Light only. Every size and space on the site comes from here.
    ========================================================================== */
 
 :root {
   color-scheme: light;
 
   /* Color */
-  --paper: #ffffff;
-  --paper-2: #fafafa;
+  --bg: #ffffff;
+  --bg-hover: #f7f7f8;
   --ink: #09090b;
   --ink-body: #3f3f46;
   --ink-2: #52525b;
-  --ink-3: #6b6b75;
+  --ink-3: #71717a;
   --rule: #e4e4e7;
-  --rule-2: #efeff1;
   --rule-strong: #18181b;
-  --accent: #1d4ed8;
-  --accent-soft: #e8eefc;
-  --focus: #1d4ed8;
-  --selection: #dbe6ff;
+  --focus: #09090b;
+  --selection: #e4e4e7;
 
   /* Type */
-  --text: var(--font-text), 'Helvetica Neue', Arial, sans-serif;
+  --text: var(--font-text), -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
   --mono: var(--font-mono), ui-monospace, 'SF Mono', Menlo, monospace;
   --thai: var(--font-thai), 'Thonburi', 'Leelawadee UI', 'Noto Sans Thai', sans-serif;
 
-  --fs-name: clamp(1.75rem, 1.45rem + 1.4vw, 2.25rem);
-  --fs-h1: clamp(1.625rem, 1.4rem + 1.1vw, 2.125rem);
-  --fs-h2: 1.3125rem;
-  --fs-h3: 1.0625rem;
-  --fs-lede: 1.0625rem;
-  --fs-body: 0.9375rem;
-  --fs-prose: 1rem;
-  --fs-small: 0.8125rem;
-  --fs-label: 0.75rem;
-  --fs-micro: 0.6875rem;
+  --fs-name: 2.15rem;
+  --fs-h1: 1.75rem;
+  --fs-h2: 1.25rem;
+  --fs-h3: 1rem;
+  --fs-body: 0.94rem;
+  --fs-prose: 0.97rem;
+  --fs-small: 0.83rem;
+  --fs-label: 0.76rem;
+  --fs-micro: 0.66rem;
 
-  /* Space: a 4 px scale */
+  /* Space */
   --s-1: 0.25rem;
   --s-2: 0.5rem;
   --s-3: 0.75rem;
@@ -47,55 +43,18 @@
   --s-6: 2rem;
   --s-7: 3rem;
   --s-8: 4rem;
-  --section: clamp(3rem, 2.5rem + 2.2vw, 4.25rem);
+  --section: 4.25rem;
 
   /* Frame: one centered column */
   --frame: 56rem;
-  --gutter: clamp(1.25rem, 0.6rem + 2.8vw, 2rem);
+  --gutter: 2rem;
   --col-gap: 1.25rem;
-  --measure: 40rem;
+  --measure: 72ch;
 
   /* Motion */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --fast: 140ms;
-  --slow: 420ms;
-}
-
-:root[data-theme='dark'] {
-  color-scheme: dark;
-  --paper: #0b0b0d;
-  --paper-2: #131316;
-  --ink: #f4f4f5;
-  --ink-body: #c9c9cf;
-  --ink-2: #a1a1aa;
-  --ink-3: #8b8b95;
-  --rule: #27272a;
-  --rule-2: #1d1d20;
-  --rule-strong: #d4d4d8;
-  --accent: #8ab4ff;
-  --accent-soft: #16233f;
-  --focus: #8ab4ff;
-  --selection: #1e3a8a;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    color-scheme: dark;
-    --paper: #0b0b0d;
-    --paper-2: #131316;
-    --ink: #f4f4f5;
-    --ink-body: #c9c9cf;
-    --ink-2: #a1a1aa;
-    --ink-3: #8b8b95;
-    --rule: #27272a;
-    --rule-2: #1d1d20;
-    --rule-strong: #d4d4d8;
-    --accent: #8ab4ff;
-    --accent-soft: #16233f;
-    --focus: #8ab4ff;
-    --selection: #1e3a8a;
-  }
 }
 
 /* ==========================================================================
@@ -111,7 +70,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  background: var(--paper);
+  background: var(--bg);
   color: var(--ink);
   font-family: var(--text);
   font-size: 100%;
@@ -126,9 +85,6 @@ html {
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
-  }
-  @view-transition {
-    navigation: auto;
   }
 }
 
@@ -149,6 +105,17 @@ body {
   flex-direction: column;
   font-size: var(--fs-body);
   overflow-wrap: break-word;
+}
+
+/* The page shell: 1 column of 896 px with 32 px at each side and 72 px above. */
+.page-shell {
+  width: 100%;
+  max-width: calc(var(--frame) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: 4.5rem var(--gutter) 2rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 main {
@@ -185,8 +152,7 @@ ol[role='list'] {
 }
 
 img,
-svg,
-canvas {
+svg {
   display: block;
   max-width: 100%;
 }
@@ -195,16 +161,12 @@ a {
   color: inherit;
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-  text-decoration-color: color-mix(in srgb, currentColor 38%, transparent);
-  transition:
-    color var(--fast) var(--ease),
-    text-decoration-color var(--fast) var(--ease);
+  text-underline-offset: 3px;
+  text-decoration-color: var(--ink-3);
 }
 
 a:hover {
-  color: var(--accent);
-  text-decoration-color: currentColor;
+  text-decoration-color: var(--ink);
 }
 
 :focus-visible {
@@ -216,12 +178,6 @@ a:hover {
 button {
   font: inherit;
   color: inherit;
-}
-
-hr {
-  border: 0;
-  border-top: 1px solid var(--rule);
-  margin: 0;
 }
 
 [lang='th'] {
@@ -247,28 +203,22 @@ h4 {
 h1 {
   font-size: var(--fs-h1);
   font-weight: 600;
-  line-height: 1.14;
+  line-height: 1.18;
   letter-spacing: -0.03em;
 }
 
 h2 {
   font-size: var(--fs-h2);
   font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.018em;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
 }
 
 h3 {
   font-size: var(--fs-h3);
   font-weight: 600;
-  line-height: 1.35;
-  letter-spacing: -0.01em;
-}
-
-h4 {
-  font-size: var(--fs-body);
-  font-weight: 600;
   line-height: 1.4;
+  letter-spacing: -0.01em;
 }
 
 em,
@@ -286,8 +236,8 @@ p {
 }
 
 .lede {
-  font-size: var(--fs-lede);
-  line-height: 1.55;
+  font-size: 1rem;
+  line-height: 1.6;
   color: var(--ink-2);
 }
 
@@ -304,24 +254,22 @@ p {
   color: var(--ink-3);
 }
 
-/* The data layer: labels, column heads, dates, sources, counts. */
+/* Mono labels: column heads, dates, sources. */
 .label,
 .label-micro {
   font-family: var(--mono);
   font-size: var(--fs-micro);
-  font-weight: 450;
-  line-height: 1.5;
-  letter-spacing: 0.07em;
+  font-weight: 500;
+  line-height: 1.65;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-3);
 }
 
 .label {
-  font-size: var(--fs-label);
-}
-
-.mark {
-  color: var(--ink-3);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
 }
 
 .num {
@@ -334,21 +282,9 @@ p {
 }
 
 /* ==========================================================================
-   Layout
+   Sections of ruled rows
    ========================================================================== */
 
-.wrap {
-  width: 100%;
-  max-width: calc(var(--frame) + 2 * var(--gutter));
-  margin-inline: auto;
-  padding-inline: var(--gutter);
-}
-
-.rule-top {
-  border-top: 1px solid var(--rule-strong);
-}
-
-/* A numbered section: a head with a strong rule, then ruled rows. */
 .sec {
   margin-bottom: var(--section);
   scroll-margin-top: 1.5rem;
@@ -360,78 +296,86 @@ p {
   justify-content: space-between;
   gap: 1rem;
   padding-bottom: 0.6rem;
+  margin-bottom: 1.15rem;
   border-bottom: 1px solid var(--rule-strong);
 }
 
 .sec-label {
-  font-size: 0.78125rem;
+  font-size: var(--fs-label);
   font-weight: 600;
-  line-height: 1.6;
+  line-height: 1.65;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  text-wrap: balance;
-}
-
-.sec-label .no {
-  font-family: var(--mono);
-  font-weight: 500;
-  color: var(--ink-3);
-  margin-right: 0.7em;
 }
 
 .sec-meta {
   font-family: var(--mono);
-  font-size: var(--fs-micro);
-  line-height: 1.6;
+  font-size: 0.7rem;
+  line-height: 1.65;
   color: var(--ink-3);
-  text-align: right;
   white-space: nowrap;
 }
 
 .sec-note {
-  margin-top: 0.9rem;
+  margin: -0.35rem 0 1.15rem;
   max-width: var(--measure);
-  font-size: var(--fs-small);
-  line-height: 1.6;
+  font-size: 0.89rem;
+  line-height: 1.66;
   color: var(--ink-2);
 }
 
-/* Ruled rows on a shared 3-column grid: what, with whom, where. */
+/* 3 columns: what, with whom, where. */
 .cols,
-.row {
+.row-main {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 13.25rem) minmax(0, 13.25rem);
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
   column-gap: var(--col-gap);
 }
 
 .cols {
-  padding: 1.05rem 0 0.45rem;
+  margin: 0 -0.5rem;
+  padding: 0 0.5rem 0.45rem;
   border-bottom: 1px solid var(--rule);
   font-family: var(--mono);
-  font-size: 0.65625rem;
+  font-size: var(--fs-micro);
   font-weight: 500;
-  line-height: 1.6;
+  line-height: 1.65;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-3);
 }
 
-.cols > :last-child,
-.row > .row-end {
+.cols > :last-child {
   text-align: right;
 }
 
+.rows {
+  margin: 0;
+}
+
 .row {
-  padding: 0.95rem 0;
+  margin: 0 -0.5rem;
+  padding: 0.9rem 0.5rem;
   border-bottom: 1px solid var(--rule);
+  border-radius: 3px;
+  scroll-margin-top: 1.5rem;
+}
+
+@media (hover: hover) {
+  .row:hover {
+    background-color: var(--bg-hover);
+  }
+}
+
+.row-main {
   align-items: start;
 }
 
 .row-title {
-  font-size: 0.96875rem;
+  font-size: 0.95rem;
   font-weight: 500;
   line-height: 1.42;
-  letter-spacing: -0.006em;
+  letter-spacing: 0;
   color: var(--ink);
 }
 
@@ -442,38 +386,33 @@ p {
 .row-title a:hover {
   text-decoration: underline;
   text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 
-.row-title[lang='th'],
-.row-title [lang='th'] {
+/* A line under a title: the original Thai title, or a source. */
+.row-line {
+  margin-top: 0.25rem;
+  font-size: 0.76rem;
   font-weight: 500;
-  line-height: 1.55;
-}
-
-.row-gloss {
-  margin-top: 0.15rem;
-  font-size: var(--fs-small);
   line-height: 1.5;
   color: var(--ink-2);
 }
 
-.row-desc {
-  margin-top: 0.35rem;
-  max-width: 34rem;
-  font-size: 0.84375rem;
-  line-height: 1.55;
-  color: var(--ink-2);
+.row-line[lang='th'] {
+  font-size: 0.8rem;
+  font-weight: 400;
 }
 
-/* Small mono action links under a title: [Case study] Paper PDF */
+/* Small mono links under a title: [Abstract +]  Paper  PDF */
 .row-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.3rem 0.9rem;
-  margin-top: 0.45rem;
+  align-items: center;
+  gap: 0.35rem 0.85rem;
+  margin-top: 0.38rem;
   font-family: var(--mono);
-  font-size: 0.71875rem;
-  line-height: 1.6;
+  font-size: 0.71rem;
+  line-height: 1.65;
   color: var(--ink);
 }
 
@@ -482,82 +421,132 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 0.3em;
-  min-height: 1.5rem;
-  white-space: nowrap;
-}
-
-.row-links button {
   padding: 0;
   border: 0;
   background: none;
-  cursor: pointer;
   font: inherit;
+  color: var(--ink);
   text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-  text-decoration-color: color-mix(in srgb, currentColor 38%, transparent);
+  text-underline-offset: 3px;
+  text-decoration-color: currentColor;
+  white-space: nowrap;
+  cursor: pointer;
 }
 
+.row-links a:hover,
 .row-links button:hover {
-  color: var(--accent);
-  text-decoration-color: currentColor;
+  opacity: 0.7;
+}
+
+.row-links button[hidden] {
+  display: none;
 }
 
 .row-links svg {
-  width: 0.6em;
-  height: 0.6em;
+  width: 0.62em;
+  height: 0.62em;
   flex: none;
 }
 
-.row-sub,
-.row-end {
-  font-size: var(--fs-small);
-  line-height: 1.5;
+/* The small triangle of a row switch. It turns when the row is open. */
+.row-links .caret {
+  width: 0.55em;
+  height: 0.4em;
+  margin-left: 0.4em;
+}
+
+.row-links button[aria-expanded='true'] .caret {
+  transform: rotate(180deg);
+}
+
+.row-links button {
+  gap: 0;
+}
+
+.row-sub {
+  font-size: 0.83rem;
+  line-height: 1.45;
   color: var(--ink-2);
-  padding-top: 0.12rem;
 }
 
-.row-end strong,
-.row-end em {
+.row-end {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+  text-align: right;
+}
+
+.row-end strong {
+  font-weight: 700;
   color: var(--ink);
-}
-
-.row-end .when {
-  display: block;
-  font-family: var(--mono);
-  font-size: var(--fs-micro);
-  color: var(--ink-3);
-  margin-top: 0.15rem;
-}
-
-/* A quiet highlight under the pointer, for rows that lead somewhere. */
-@media (hover: hover) {
-  .rows > .row:has(a) {
-    margin-inline: -0.5rem;
-    padding-inline: 0.5rem;
-    border-radius: 4px;
-    transition: background-color var(--fast) var(--ease);
-  }
-
-  .rows > .row:has(a):hover {
-    background: var(--paper-2);
-  }
 }
 
 /* The text that opens under a row. */
 .row-more {
-  grid-column: 1 / -1;
-  margin-top: 0.8rem;
-  padding: 0.1rem 0 0.1rem 1rem;
-  border-left: 1px solid var(--rule-strong);
-  max-width: 44rem;
-  font-size: 0.875rem;
-  line-height: 1.65;
+  margin: 0.8rem 0 0.2rem 0.15rem;
+  padding: 0.15rem 0 0.15rem 1rem;
+  border-left: 1.5px solid var(--rule-strong);
+  max-width: var(--measure);
+  font-size: 0.89rem;
+  line-height: 1.66;
   color: var(--ink-2);
 }
 
 .row-more[hidden] {
   display: none;
+}
+
+.row-more p + p {
+  margin-top: 0.65rem;
+}
+
+/* A label between groups of rows. */
+.group {
+  margin: 0 -0.5rem;
+  padding: 1.1rem 0.5rem 0.45rem;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--mono);
+  font-size: var(--fs-micro);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+/* Ruled pairs: a name at left and its value at right. */
+.ledger {
+  margin: 0;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.ledger-row {
+  display: grid;
+  grid-template-columns: 10.5rem minmax(0, 1fr);
+  column-gap: 1rem;
+  align-items: baseline;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.ledger-row dt {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  line-height: 1.65;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.ledger-row dd {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.ledger-row dd strong {
+  color: var(--ink);
 }
 
 /* ==========================================================================
@@ -570,7 +559,7 @@ p {
   top: 0;
   transform: translateY(-120%);
   background: var(--ink);
-  color: var(--paper);
+  color: var(--bg);
   padding: 0.55rem 0.85rem;
   font-size: var(--fs-small);
   text-decoration: none;
@@ -580,77 +569,47 @@ p {
 
 .skip-link:focus {
   transform: none;
-  color: var(--paper);
 }
 
-/* Text link with an arrow that moves on hover. */
+/* Text link with an arrow. */
 .go {
   display: inline-flex;
   align-items: center;
-  gap: 0.45em;
-  min-height: 1.75rem;
-  font-size: var(--fs-small);
+  gap: 0.4em;
+  font-size: 0.91rem;
   font-weight: 600;
   text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.25em;
+  text-underline-offset: 3px;
   text-decoration-color: var(--ink);
 }
 
 .go:hover {
-  text-decoration-color: currentColor;
+  opacity: 0.72;
 }
 
 .go svg {
-  width: 0.62em;
-  height: 0.62em;
+  width: 0.6em;
+  height: 0.6em;
   flex: none;
-  transition: transform var(--fast) var(--ease);
 }
 
-.go:hover svg {
-  transform: translateX(0.18em);
-}
-
-.go.go-down:hover svg {
-  transform: translateY(0.18em);
-}
-
-.go.go-out:hover svg {
-  transform: translate(0.12em, -0.12em);
-}
-
-.go.quiet {
-  font-weight: 500;
-  color: var(--ink-2);
-  text-decoration-color: var(--rule);
-}
-
-.go.quiet:hover {
-  color: var(--accent);
-  text-decoration-color: currentColor;
-}
-
-/* Tags: type of work, language, status. */
+/* Badges beside a title. */
 .tag {
   display: inline-block;
   font-family: var(--mono);
-  font-size: 0.640625rem;
+  font-size: 0.64rem;
   font-weight: 500;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   line-height: 1.42;
   padding: 0.04rem 0.38rem;
-  border: 1px solid var(--rule);
+  border: 1px solid var(--rule-strong);
   border-radius: 3px;
-  color: var(--ink-2);
-  white-space: nowrap;
-  vertical-align: 0.12em;
-}
-
-.tag.solid {
-  border-color: var(--rule-strong);
   color: var(--ink);
+  white-space: nowrap;
+  margin-left: 0.4rem;
+  vertical-align: middle;
 }
 
 .tags {
@@ -659,11 +618,15 @@ p {
   gap: 0.3rem;
 }
 
+.tags .tag {
+  margin-left: 0;
+}
+
 /* Source note under a number or a figure. */
 .source {
   font-family: var(--mono);
-  font-size: var(--fs-micro);
-  letter-spacing: 0.01em;
+  font-size: 0.68rem;
+  letter-spacing: 0;
   line-height: 1.6;
   color: var(--ink-3);
 }
@@ -681,33 +644,10 @@ p {
 }
 
 /* ==========================================================================
-   Motion
-   Content is always visible without JavaScript. Motion is a layer on top.
+   Long-form text (case studies, About, the English editions)
+   The rules apply to the text blocks only, so that charts and figures keep their own type.
    ========================================================================== */
 
-@media (prefers-reduced-motion: no-preference) {
-  .rise {
-    animation: rise var(--slow) var(--ease-out) both;
-    animation-delay: calc(var(--i, 0) * 50ms + 40ms);
-  }
-
-  @keyframes rise {
-    from {
-      opacity: 0;
-      transform: translateY(0.5rem);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
-}
-
-/* ==========================================================================
-   Long-form text (case studies, About, the English edition)
-   ========================================================================== */
-
-/* The rules apply to the text blocks only (direct children), so that charts and figures inside the text keep their own type. */
 :is(.prose, .prose .sec-body) > :is(p, ul, ol) {
   font-size: var(--fs-prose);
   line-height: 1.7;
@@ -716,7 +656,7 @@ p {
 }
 
 :is(.prose, .prose .sec-body) > :is(p, ul, ol) + :is(p, ul, ol) {
-  margin-top: 0.95em;
+  margin-top: 0.9em;
 }
 
 :is(.prose, .prose .sec-body) > :is(ul, ol) {
@@ -742,17 +682,13 @@ p {
   color: var(--ink);
 }
 
-:is(.prose, .prose .sec-body) > :is(p, ul, ol) a:hover {
-  color: var(--accent);
-}
-
 :is(.prose, .prose .sec-body) > p.aside {
-  font-size: 0.875rem;
-  line-height: 1.6;
+  font-size: 0.89rem;
+  line-height: 1.66;
   color: var(--ink-2);
-  border-left: 1px solid var(--rule-strong);
+  border-left: 1.5px solid var(--rule-strong);
   padding-left: 1rem;
-  max-width: 36rem;
+  max-width: 64ch;
 }
 
 /* A plain list of links with a tag on each row. */
@@ -772,8 +708,8 @@ p {
   padding-block: 0.7rem;
   border-bottom: 1px solid var(--rule);
   margin: 0 !important;
-  font-size: 0.9375rem;
-  line-height: 1.45;
+  font-size: 0.95rem;
+  line-height: 1.42;
   color: var(--ink);
 }
 
@@ -788,54 +724,34 @@ p {
 }
 
 /* ==========================================================================
-   Small screens
+   Small screens (1 breakpoint for the layout: 820 px)
    ========================================================================== */
 
-@media (max-width: 44rem) {
-  /* Rows stack: title, then co-authors, then the place of publication. */
+@media (max-width: 51.25rem) {
+  :root {
+    --gutter: 1.25rem;
+  }
+
+  .page-shell {
+    padding-top: 2.25rem;
+  }
+
   .cols {
     display: none;
   }
 
-  .row {
+  .row-main {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: 0.4rem;
-    padding: 1rem 0;
+    row-gap: 0.25rem;
   }
 
-  .row > .row-end {
+  .row-end {
     text-align: left;
   }
 
-  .row-end .when {
-    display: inline;
-    margin: 0 0 0 0.6em;
-  }
-}
-
-@media (max-width: 40rem) {
-  :root {
-    --fs-body: 1rem;
-    --fs-small: 0.875rem;
-    --fs-micro: 0.71875rem;
-  }
-
-  .row-title {
-    font-size: 1rem;
-  }
-
-  .row-desc {
-    font-size: 0.9375rem;
-  }
-
-  .row-links {
-    font-size: 0.78125rem;
-    gap: 0.25rem 1.1rem;
-  }
-
-  .row-links a,
-  .row-links button {
-    min-height: 2rem;
+  .ledger-row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.15rem;
   }
 
   .linklist li {
@@ -848,15 +764,37 @@ p {
   }
 }
 
-@media print {
+@media (max-width: 40rem) {
+  /* Reading sizes on a phone: nothing below 16 px for running text. */
   :root {
-    --paper: #fff;
-    --paper-2: #fff;
-    --ink: #000;
-    --ink-body: #111;
-    --ink-2: #222;
-    --ink-3: #444;
+    --fs-body: 1rem;
+    --fs-prose: 1rem;
   }
+
+  .row-title {
+    font-size: 1rem;
+  }
+
+  .row-sub,
+  .row-end,
+  .row-more,
+  .sec-note,
+  .ledger-row dd {
+    font-size: 0.9375rem;
+  }
+
+  .row-links {
+    font-size: 0.78rem;
+    gap: 0.2rem 1.1rem;
+  }
+
+  .row-links a,
+  .row-links button {
+    min-height: 2rem;
+  }
+}
+
+@media print {
   .no-print {
     display: none !important;
   }

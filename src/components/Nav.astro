@@ -1,152 +1,71 @@
 ---
-// The main links and the light or dark switch. It sits beside the name on every page.
+// The links beside the name. They sit on the same row as the name on every page.
+import Arrow from './Arrow.astro';
 import { site } from '../data/site';
 
-interface Props {
-  /** False on a page with no contact block: "Contact" then leads to the home page. */
-  contact?: boolean;
-}
-const { contact = true } = Astro.props;
 const path = Astro.url.pathname;
-const current = (href: string) => !href.includes('#') && path.startsWith(href);
+const current = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
 
-<nav class="nav" aria-label="Main">
-  <ul role="list">
-    {
-      site.nav.map((item) => (
-        <li>
-          <a href={item.href === '/#contact' && contact ? '#contact' : item.href} aria-current={current(item.href) ? 'page' : undefined}>
-            {item.label}
-          </a>
-        </li>
-      ))
-    }
-  </ul>
-  <button class="theme" type="button" aria-label="Switch to dark theme" data-theme-toggle>
-    <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-      <circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.2"></circle>
-      <path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"></path>
-    </svg>
-  </button>
+<nav class="site-nav" aria-label="Main">
+  {
+    site.nav.map((item) =>
+      'out' in item && item.out ? (
+        <a href={item.href} rel="me noopener">
+          {item.label} <Arrow dir="out" />
+        </a>
+      ) : (
+        <a href={item.href} aria-current={current(item.href) ? 'page' : undefined}>
+          {item.label}
+        </a>
+      ),
+    )
+  }
 </nav>
 
-<script>
-  const isDark = () => {
-    const t = document.documentElement.dataset.theme;
-    return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-  };
-  const sync = () => {
-    const dark = isDark();
-    document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((b) => b.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme'));
-    // The browser bar follows the theme the reader picked.
-    document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((m) => {
-      m.removeAttribute('media');
-      m.content = dark ? '#0b0b0d' : '#ffffff';
-    });
-  };
-  document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((btn) =>
-    btn.addEventListener('click', () => {
-      const next = isDark() ? 'light' : 'dark';
-      document.documentElement.dataset.theme = next;
-      try {
-        localStorage.setItem('theme', next);
-      } catch {}
-      sync();
-      document.dispatchEvent(new CustomEvent('themechange'));
-    }),
-  );
-  if (document.documentElement.dataset.theme) sync();
-  else document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((b) => b.setAttribute('aria-label', isDark() ? 'Switch to light theme' : 'Switch to dark theme'));
-</script>
-
 <style>
-  .nav {
-    display: flex;
-    align-items: center;
-    gap: 0.35rem;
-  }
-
-  ul {
+  .site-nav {
     display: flex;
     flex-wrap: wrap;
-    gap: 0 1.5rem;
-    margin: 0;
+    align-items: center;
+    gap: 0.25rem 1.5rem;
   }
 
   a {
     display: inline-flex;
     align-items: center;
-    min-height: 2rem;
-    font-size: 0.859375rem;
+    gap: 0.3em;
+    font-size: 0.86rem;
     font-weight: 500;
-    text-decoration: none;
+    line-height: 1.65;
     color: var(--ink);
+    text-decoration: none;
   }
 
   a:hover {
-    color: var(--ink);
     text-decoration: underline;
     text-decoration-thickness: 1px;
-    text-underline-offset: 0.3em;
+    text-underline-offset: 4px;
   }
 
   a[aria-current='page'] {
     color: var(--ink-3);
   }
 
-  .theme {
-    display: inline-grid;
-    place-items: center;
-    width: 2rem;
-    height: 2rem;
-    margin: 0 -0.5rem 0 0.75rem;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--ink-2);
-    cursor: pointer;
-    border-radius: 50%;
-  }
-
-  .theme:hover {
-    color: var(--ink);
-  }
-
-  .theme svg {
-    width: 0.9375rem;
-    height: 0.9375rem;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .theme svg {
-      transition: transform var(--slow) var(--ease-out);
-    }
-  }
-
-  :global([data-theme='dark']) .theme svg {
-    transform: rotate(180deg);
+  a :global(svg) {
+    width: 0.56em;
+    height: 0.56em;
+    flex: none;
   }
 
   @media (max-width: 40rem) {
-    ul {
-      gap: 0 1.35rem;
+    .site-nav {
+      gap: 0 1.4rem;
     }
 
     a {
       min-height: 2.75rem;
       font-size: 0.9375rem;
-    }
-
-    .theme {
-      width: 2.75rem;
-      height: 2.75rem;
-      margin-right: -0.9rem;
-      margin-left: auto;
-    }
-
-    .nav {
-      width: 100%;
     }
   }
 </style>

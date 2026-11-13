@@ -42,9 +42,9 @@ const { n, title, source, where, note } = Astro.props;
 
   .fig-body {
     padding: clamp(1rem, 0.7rem + 1.4vw, 1.5rem);
-    background: var(--paper-2);
+    background: var(--bg-hover);
     border: 1px solid var(--rule);
-    border-radius: 8px;
+    border-radius: 5px;
   }
 
   figcaption {
@@ -59,7 +59,8 @@ const { n, title, source, where, note } = Astro.props;
   .fig-n {
     font-family: var(--mono);
     font-size: var(--fs-micro);
-    letter-spacing: 0.07em;
+    font-weight: 500;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--ink-3);
     white-space: nowrap;

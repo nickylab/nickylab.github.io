@@ -1,62 +1,50 @@
 ---
-// The bar at the top of every inner page: the name at left, the links at right, one strong rule below.
+// The top of every inner page: the name at left, the links at right and a rule below.
 // The home page does not use it, because its opening block carries the name and the links.
 import Nav from './Nav.astro';
 import { site } from '../data/site';
-
-interface Props {
-  contact?: boolean;
-}
-const { contact = true } = Astro.props;
 ---
 
-<header class="wrap site-header">
-  <div class="bar">
-    <a class="home" href="/">{site.name}</a>
-    <Nav contact={contact} />
-  </div>
+<header class="topbar">
+  <p class="author-title"><a href="/">{site.name}</a></p>
+  <Nav />
 </header>
 
 <style>
-  .site-header {
-    padding-top: clamp(1.25rem, 0.6rem + 2.6vw, 2.5rem);
-  }
-
-  .bar {
+  .topbar {
     display: flex;
-    align-items: center;
+    align-items: baseline;
     justify-content: space-between;
-    gap: 0.25rem 1.5rem;
     flex-wrap: wrap;
-    padding-bottom: 0.55rem;
-    border-bottom: 1px solid var(--rule-strong);
+    gap: 0.25rem 1.5rem;
+    padding-bottom: 1.25rem;
+    margin-bottom: 3.25rem;
+    border-bottom: 1px solid var(--rule);
   }
 
-  .home {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2rem;
-    font-size: 1.0625rem;
-    font-weight: 600;
-    letter-spacing: -0.02em;
+  .author-title {
+    font-size: var(--fs-name);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+  }
+
+  .author-title a {
     text-decoration: none;
   }
 
-  .home:hover {
-    color: var(--ink);
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.3em;
+  .author-title a:hover {
+    opacity: 0.75;
   }
 
-  @media (max-width: 40rem) {
-    .home {
-      min-height: 2.5rem;
-      font-size: 1.125rem;
+  @media (max-width: 51.25rem) {
+    .topbar {
+      padding-bottom: 0.6rem;
+      margin-bottom: 2.25rem;
     }
 
-    .bar {
-      padding-bottom: 0.15rem;
+    .author-title {
+      font-size: 1.9rem;
     }
   }
 </style>

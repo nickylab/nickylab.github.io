@@ -28,14 +28,14 @@ const exe = [
 
 const css = `
   @font-face { font-family: Inter; font-weight: 100 900; font-style: normal; src: url(${file('src/assets/fonts/inter-latin-wght-normal.woff2')}); }
-  @font-face { font-family: Mono; font-weight: 100 900; src: url(${file('src/assets/fonts/geist-mono-latin-wght-normal.woff2')}); }
+  @font-face { font-family: Mono; font-weight: 100 800; src: url(${file('src/assets/fonts/jetbrains-mono-latin-wght-normal.woff2')}); }
   * { box-sizing: border-box; margin: 0; }
   html, body { width: 1200px; height: 630px; }
   body { background: #ffffff; color: #09090b; font-family: Inter; -webkit-font-smoothing: antialiased; padding: 68px 76px 60px; display: grid; }
-  .label { font: 500 19px/1 Mono; letter-spacing: .08em; text-transform: uppercase; color: #6b6b75; }
+  .label { font: 500 18px/1 Mono; letter-spacing: .08em; text-transform: uppercase; color: #71717a; }
   .muted { color: #52525b; }
   .foot { padding-top: 22px; border-top: 2px solid #18181b; display: flex; justify-content: space-between; align-items: baseline; font-size: 25px; font-weight: 600; letter-spacing: -.015em; }
-  .foot span { font: 400 18px/1 Mono; letter-spacing: .04em; color: #6b6b75; }
+  .foot span { font: 400 17px/1 Mono; letter-spacing: .02em; color: #71717a; }
 `;
 
 const home = `

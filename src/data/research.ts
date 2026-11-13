@@ -23,6 +23,8 @@ export interface Piece {
   links: { label: string; href: string; note?: string }[];
   /** Case study on this site that covers the piece. */
   caseStudy?: string;
+  /** English edition on this site, for a piece published in Thai. */
+  translation?: string;
   citation?: string;
 }
 
@@ -43,6 +45,7 @@ export const research: Piece[] = [
       'Payment records show who the Half-Half merchants were. Of about 1.3 million over 5 phases, about 70% were women. Merchants with a bachelor’s degree or higher made up 30%. In the Labour Force Survey comparison group, the share is 9%.',
     links: [{ label: 'Read the article', href: 'https://www.pier.or.th/en/abridged/2025/15/', note: 'in Thai' }],
     caseStudy: '/work/half-half-payments/',
+    translation: '/research/half-half-english-edition/',
   },
   {
     id: 'genai-llms-research',
@@ -56,12 +59,13 @@ export const research: Piece[] = [
     summary:
       'The article explains what GenAI and LLMs are and how economists use them in research: literature review, classifying text and scanned documents, help with code and math, writing and simulated survey respondents. It cautions that outputs can contain errors.',
     links: [{ label: 'Read the article', href: 'https://www.pier.or.th/en/abridged/2025/12/', note: 'in Thai' }],
+    translation: '/research/genai-llms-english-edition/',
   },
   {
     id: 'beveridge-abridged',
     title: 'Beveridge curve: ตัวชี้วัดสำคัญของตลาดแรงงานและสภาวะเศรษฐกิจ',
     titleLang: 'th',
-    gloss: 'Beveridge curve: a key indicator of labor markets and macroeconomic conditions',
+    gloss: 'Beveridge curve: a key indicator of the labor market and economic conditions',
     kind: 'aBRIDGEd',
     date: '2025-07-15',
     authors: ['Nuarpear Lekfuangfu', 'Nuttapol Lertmethaphat', 'Pucktada Treeratpituk'],
@@ -70,9 +74,9 @@ export const research: Piece[] = [
       'The article explains the Beveridge curve and builds examples for Thailand from 2 sources: Department of Employment data and online job platforms. In the Department’s data, vacancies per job seeker stayed just under 1 before January 2020 and reached about 3.6 in late 2023.',
     links: [
       { label: 'Read the article', href: 'https://www.pier.or.th/en/abridged/2025/04/', note: 'in Thai' },
-      { label: 'English edition', href: '/research/beveridge-curve-english-edition/', note: 'machine-translated' },
     ],
     caseStudy: '/work/beveridge-curve/',
+    translation: '/research/beveridge-curve-english-edition/',
   },
   {
     id: 'dp-232',
@@ -126,6 +130,7 @@ export const research: Piece[] = [
     summary:
       'From more than 300,000 postings by more than 5,500 employers (October 2020 to July 2023), about 60% of those asking for a bachelor’s degree or less set an age ceiling of 36 or younger. Nearly 40% of postings below bachelor’s level specify a gender.',
     links: [{ label: 'Read the post', href: 'https://www.pier.or.th/en/blog/2023/1102/', note: 'in Thai' }],
+    translation: '/research/job-postings-english-edition/',
   },
 ];
 

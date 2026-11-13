@@ -16,6 +16,11 @@ export default defineConfig({
   build: { format: 'directory' },
   compressHTML: true,
   devToolbar: { enabled: false },
+  // The home page is the index of all work. The 2 older list addresses lead to it.
+  redirects: {
+    '/work': '/#papers',
+    '/research': '/#papers',
+  },
   fonts: [
     {
       // Reading text, titles and interface.
@@ -31,13 +36,13 @@ export default defineConfig({
       },
     },
     {
-      // Labels, dates, numbers in tables.
+      // Labels, column heads and small links.
       provider: fontProviders.local(),
-      name: 'Geist Mono',
+      name: 'JetBrains Mono',
       cssVariable: '--font-mono',
       fallbacks: ['ui-monospace', 'Menlo', 'monospace'],
       options: {
-        variants: [{ weight: '100 900', style: 'normal', src: ['./src/assets/fonts/geist-mono-latin-wght-normal.woff2'], unicodeRange: LATIN }],
+        variants: [{ weight: '100 800', style: 'normal', src: ['./src/assets/fonts/jetbrains-mono-latin-wght-normal.woff2'], unicodeRange: LATIN }],
       },
     },
     {

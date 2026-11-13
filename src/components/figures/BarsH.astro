@@ -99,14 +99,12 @@ const room = `${Math.max(...rows.map((r) => text(r).length)) * 0.56 + 1}rem`;
     flex: none;
     width: calc((100% - var(--room)) * var(--w) / 100);
     height: 0.8125rem;
-    background: var(--ink);
-    opacity: 0.78;
+    background: #a1a1aa;
     border-radius: 1px;
   }
 
   .hi .bar {
-    background: var(--accent);
-    opacity: 1;
+    background: var(--ink);
   }
 
   .about .bar {

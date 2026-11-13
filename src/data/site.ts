@@ -9,7 +9,7 @@ export const site = {
 
   // The date of the last change to the content, as YYYY-MM-DD. Change it by hand when the text or the data change.
   // The home page, the footer and the sitemap all read it.
-  updated: '2026-11-12',
+  updated: '2026-11-13',
 
   // Search and share metadata. No employer name in titles or share cards.
   title: 'Nick Lertmethaphat | Economist, Machine Learning',
@@ -27,28 +27,15 @@ export const site = {
     role: 'Advisor',
     focus: 'AI and machine learning for financial supervision and economic research',
   },
-  // The rows under it: a name, then a few words about it.
+  // The rows under it.
   ledger: [
-    {
-      label: 'Previously',
-      items: [
-        { name: 'Bank of Thailand', detail: 'Senior Economist' },
-        { name: 'Puey Ungphakorn Institute for Economic Research (PIER)', detail: 'Visiting Senior Data Scientist' },
-      ],
-    },
-    {
-      label: 'Education',
-      items: [
-        { name: 'Columbia University', detail: 'M.S. in Applied Analytics' },
-        { name: 'Thammasat University', detail: 'B.Econ. in Monetary Economics' },
-      ],
-    },
+    { label: 'Previously', items: ['Bank of Thailand (Senior Economist)', 'Puey Ungphakorn Institute for Economic Research (Visiting Senior Data Scientist)'] },
+    { label: 'Education', items: ['Columbia University (M.S., Applied Analytics)', 'Thammasat University (B.Econ., Monetary Economics)'] },
   ],
   place: 'Toronto, Ontario',
-  intro: [
-    'I turn new data into economic indicators. I am an economist who builds machine learning for economic measurement.',
-    'My published work with co-authors includes a classifier that sorts Thai job titles into occupation codes, a Beveridge curve for Thailand built from 2 data sources and a profile of about 1.3 million merchants in the Half-Half program.',
-  ],
+  intro:
+    'I turn new data into economic indicators. I am an economist who builds machine learning for economic measurement. My published work with co-authors includes a classifier that sorts Thai job titles into occupation codes, a Beveridge curve for Thailand built from 2 data sources and a profile of about 1.3 million merchants in the Half-Half program.',
+
   disclaimerShort: 'Personal website. Views are my own.',
   disclaimerFull:
     'Views on this site are my own. They do not represent any institution I work for or have worked for.',
@@ -58,16 +45,17 @@ export const site = {
   contactInvitation: 'I would like to hear about a paper, a dataset, a talk or an idea for joint work.',
   links: {
     linkedin: 'https://www.linkedin.com/in/nick-lert/',
-    github: 'https://github.com/nickylab',
     pier: 'https://www.pier.or.th/en/members/nuttapol-lertmethaphat/',
   },
 
+  // The links beside the name. An arrow marks a link that leaves the site.
   nav: [
-    { label: 'Work', href: '/work/' },
-    { label: 'Research', href: '/research/' },
+    { label: 'Home', href: '/' },
     { label: 'About', href: '/about/' },
-    { label: 'Contact', href: '/#contact' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/nick-lert/', out: true },
+    { label: 'PIER', href: 'https://www.pier.or.th/en/members/nuttapol-lertmethaphat/', out: true },
   ],
+
 
   portraitAlt: 'Portrait of Nick Lertmethaphat in a navy suit and burgundy tie against a gray backdrop.',
 } as const;

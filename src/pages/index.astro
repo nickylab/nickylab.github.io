@@ -3,57 +3,57 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
 import Arrow from '../components/Arrow.astro';
-import BeveridgeCurve from '../components/figures/BeveridgeCurve.astro';
-import CaseRows from '../components/CaseRows.astro';
-import PieceRows from '../components/PieceRows.astro';
+import PaperRows from '../components/PaperRows.astro';
 import ShortRows from '../components/ShortRows.astro';
-import Proof from '../components/Proof.astro';
 import photo from '../assets/portrait/photo.jpg';
 import { site } from '../data/site';
-import { caseStudies, shortEntries } from '../data/work';
+import { shortEntries } from '../data/work';
 import { research } from '../data/research';
-import { beveridge } from '../data/figures';
 
-const jump = [
-  { id: 'case-studies', label: 'Case studies' },
-  { id: 'publications', label: 'Publications' },
-  { id: 'other-work', label: 'Other work' },
-  { id: 'contact', label: 'Contact' },
+const papers = research.filter((p) => p.kind === 'Discussion Paper');
+const articles = research.filter((p) => p.kind !== 'Discussion Paper');
+const sections = [
+  { id: 'papers', label: 'Discussion papers', short: 'Papers' },
+  { id: 'articles', label: 'Articles', short: 'Articles' },
+  { id: 'policy-work', label: 'Policy and forecasting work', short: 'Policy work' },
 ];
 const no = (i: number) => String(i + 1).padStart(2, '0');
 ---
 
-<Base home contactNo="04" ogType="profile">
-  <!-- Opening: photo, name, links, roles -->
-  <header class="wrap intro">
-    <div class="profile">
-      <Image class="portrait" src={photo} alt={site.portraitAlt} width={352} height={352} widths={[176, 352, 528]} sizes="11rem" quality={86} loading="eager" fetchpriority="high" />
-      <div class="meta">
+<Base home ogType="profile">
+  <header class="site-intro">
+    <div class="profile-grid">
+      <Image class="profile-portrait" src={photo} alt={site.portraitAlt} width={350} height={350} widths={[175, 350, 525]} sizes="175px" quality={86} loading="eager" fetchpriority="high" />
+      <div class="profile-meta">
         <div class="name-row">
-          <h1 class="name">{site.name}</h1>
+          <h1 class="author-title">{site.name}</h1>
           <Nav />
         </div>
-        <dl class="ledger">
+        <dl class="swiss-ledger">
           {
             site.showCurrentRole && (
-              <div class="lrow primary">
+              <div class="ledger-row primary">
                 <dt>{site.now.organization}</dt>
                 <dd>
-                  <strong>{site.now.role}</strong>
-                  <span class="focus">{site.now.focus}</span>
+                  {site.now.role} <span class="note">({site.now.focus})</span>
                 </dd>
               </div>
             )
           }
           {
             site.ledger.map((r) => (
-              <div class="lrow">
-                <dt class="k">{!site.showCurrentRole && r.label === 'Previously' ? 'Experience' : r.label}</dt>
-                <dd class="items">
-                  {r.items.map((it) => (
-                    <span class="item">
-                      <span class="item-name">{it.name}</span>, {it.detail}
-                    </span>
+              <div class="ledger-row secondary">
+                <dt>{!site.showCurrentRole && r.label === 'Previously' ? 'Experience' : r.label}</dt>
+                <dd>
+                  {r.items.map((it, i) => (
+                    <Fragment>
+                      {i > 0 && (
+                        <span class="dot" aria-hidden="true">
+                          ·
+                        </span>
+                      )}
+                      <span class="item">{it}</span>
+                    </Fragment>
                   ))}
                 </dd>
               </div>
@@ -63,133 +63,76 @@ const no = (i: number) => String(i + 1).padStart(2, '0');
       </div>
     </div>
 
-    <div class="bio">
-      {site.intro.map((p) => <p>{p}</p>)}
-      <p class="featured">
-        The Puey Ungphakorn Institute for Economic Research (PIER) has published {research.length} pieces of this work. See{' '}
-        <a href={site.links.pier} rel="noopener">Publications at PIER <Arrow dir="out" /></a>.
-      </p>
+    <div class="bio-block">
+      <p class="bio-prose">{site.intro}</p>
+      <div class="featured-lines">
+        <p>
+          My research is published by the <a href={site.links.pier} rel="noopener">Puey Ungphakorn Institute for Economic Research (PIER) <Arrow dir="out" /></a>.
+        </p>
+        <p>
+          Write to me at <a href={`mailto:${site.email}`}>{site.email}</a>.
+        </p>
+      </div>
     </div>
 
-    <!-- 4 numbers, each with its public source -->
-    <section class="proof" aria-labelledby="proof-title">
-      <h2 class="visually-hidden" id="proof-title">Data behind the work</h2>
-      <Proof />
-    </section>
-
-    <nav class="jump" aria-label="On this page">
-      <ul role="list">
-        {
-          jump.map((j, i) => (
-            <li>
-              <a href={`#${j.id}`}>
-                <span class="jump-no">{no(i)}</span>
-                {j.label}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-      <p class="own">{site.disclaimerShort}</p>
+    <nav class="minimal-nav" aria-label="On this page">
+      {
+        sections.map((s, i) => (
+          <a href={`#${s.id}`}>
+            <span class="nav-num">{no(i)}</span>
+            {s.short}
+          </a>
+        ))
+      }
     </nav>
   </header>
 
-  <!-- 01 Case studies -->
-  <section class="wrap sec" id="case-studies" aria-labelledby="cases-title">
+  <section class="sec" id="papers" aria-labelledby="papers-title">
     <div class="sec-head">
-      <h2 class="sec-label" id="cases-title">
-        <span class="no">01</span>Case studies
-      </h2>
-      <p class="sec-meta">{caseStudies.length} studies</p>
+      <h2 class="sec-label" id="papers-title">01 · {sections[0].label}</h2>
+      <span class="sec-meta">{papers.length} Papers</span>
     </div>
-    <p class="sec-note">Each case study states the question, my role, the data, the method, the evaluation and the limits. Every result links to its public source.</p>
-    <CaseRows level={3} />
-
-    <figure class="plate" aria-labelledby="fig1-title">
-      <div class="plate-head">
-        <p class="label-micro">Fig. 1 · From case study 02</p>
-        <h3 class="plate-title" id="fig1-title">Thailand’s Beveridge curve, drawn from 1 online job platform</h3>
-      </div>
-      <div class="plate-plot">
-        <BeveridgeCurve id="fig1" />
-      </div>
-      <figcaption class="plate-body">
-        <p>
-          Each point is 1 month, from November 2020 to November 2021. The job seeker rate (job seekers per 100 workers) runs left to right. The vacancy rate (open jobs per 100 jobs, filled or
-          open) runs bottom to top.
-        </p>
-        <p>
-          From April to July 2021, the vacancy rate fell while the job seeker rate rose. The paper describes the movement as somewhat moderate. The dotted lines mark equal tightness: the
-          number of vacancies for each job seeker.
-        </p>
-        <p class="source">
-          Source: Lekfuangfu and Lertmethaphat (2025), <a href={beveridge.source.href} rel="noopener">{beveridge.source.label}</a>, {beveridge.where}. The data come from 1 online job
-          platform. It does not represent the national labor market. Rates use the employed workforce aged 20 to 30 in the Bangkok area as the base. Neither axis starts at 0. Redrawn.
-        </p>
-        <p class="plate-go">
-          <a class="go" href="/work/beveridge-curve/">
-            Read the case study <Arrow />
-          </a>
-        </p>
-      </figcaption>
-    </figure>
+    <PaperRows pieces={papers} level={3} />
   </section>
 
-  <!-- 02 Publications -->
-  <section class="wrap sec" id="publications" aria-labelledby="pubs-title">
+  <section class="sec" id="articles" aria-labelledby="articles-title">
     <div class="sec-head">
-      <h2 class="sec-label" id="pubs-title">
-        <span class="no">02</span>Publications
-      </h2>
-      <p class="sec-meta">{research.length} pieces</p>
+      <h2 class="sec-label" id="articles-title">02 · {sections[1].label}</h2>
+      <span class="sec-meta">{articles.length} Items</span>
     </div>
-    <PieceRows pieces={research} level={3} />
-    <p class="more">
-      <a class="go quiet" href="/research/">
-        All {research.length} pieces with summaries and citations <Arrow />
-      </a>
-    </p>
+    <PaperRows pieces={articles} level={3} />
   </section>
 
-  <!-- 03 Other work -->
-  <section class="wrap sec" id="other-work" aria-labelledby="other-title">
+  <section class="sec last" id="policy-work" aria-labelledby="policy-title">
     <div class="sec-head">
-      <h2 class="sec-label" id="other-title">
-        <span class="no">03</span>Other work
-      </h2>
-      <p class="sec-meta">{shortEntries.length} entries</p>
+      <h2 class="sec-label" id="policy-title">03 · {sections[2].label}</h2>
+      <span class="sec-meta">{shortEntries.length} Items</span>
     </div>
     <ShortRows level={3} />
-    <p class="more">
-      <a class="go quiet" href="/about/">
-        Roles, education and a short bio <Arrow />
-      </a>
-    </p>
   </section>
 </Base>
 
 <style>
-  /* Opening ---------------------------------------------------------------- */
-  .intro {
-    padding-top: clamp(1.5rem, 0.3rem + 5vw, 4.5rem);
-    margin-bottom: clamp(2.25rem, 1.9rem + 1.6vw, 3.25rem);
+  .site-intro {
+    margin-bottom: 3.25rem;
   }
 
-  .profile {
+  .profile-grid {
     display: grid;
-    grid-template-columns: 11rem minmax(0, 1fr);
-    column-gap: 2.125rem;
+    grid-template-columns: 175px minmax(0, 1fr);
+    column-gap: 2.1rem;
     align-items: start;
+    margin-bottom: 1.55rem;
   }
 
-  .portrait {
-    width: 11rem;
-    height: 11rem;
-    margin-top: 0.9rem;
+  .profile-portrait {
+    width: 175px;
+    height: 175px;
+    margin-top: 0.95rem;
     object-fit: cover;
-    border-radius: 6px;
     border: 1px solid var(--rule);
-    background: var(--paper-2);
+    border-radius: 5px;
+    background: var(--bg-hover);
   }
 
   .name-row {
@@ -197,306 +140,174 @@ const no = (i: number) => String(i + 1).padStart(2, '0');
     align-items: baseline;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 0.25rem 1.5rem;
+    gap: 0.25rem 0.75rem;
     margin-bottom: 0.65rem;
   }
 
-  .name {
+  .author-title {
     font-size: var(--fs-name);
     font-weight: 500;
     line-height: 1.1;
     letter-spacing: -0.035em;
   }
 
-  .ledger {
+  /* The ruled rows beside the photo */
+  .swiss-ledger {
     margin: 0;
     border-top: 1px solid var(--rule-strong);
   }
 
-  .lrow {
+  .ledger-row {
     display: grid;
-    grid-template-columns: 16rem minmax(0, 1fr);
+    grid-template-columns: 15.75rem minmax(0, 1fr);
     column-gap: 1rem;
     align-items: baseline;
-    padding-block: 0.55rem;
+    padding: 0.5rem 0;
     border-bottom: 1px solid var(--rule);
   }
 
-  .lrow dt {
-    font-size: 0.921875rem;
+  .primary dt {
+    font-family: var(--text);
+    font-size: 0.92rem;
     font-weight: 700;
-    line-height: 1.4;
+    line-height: 1.65;
     letter-spacing: -0.008em;
-  }
-
-  .lrow dd {
-    margin: 0;
-    font-size: 0.921875rem;
-    line-height: 1.4;
-  }
-
-  .lrow dd strong {
-    font-weight: 600;
-  }
-
-  .focus {
-    display: block;
-    margin-top: 0.1rem;
-    font-size: var(--fs-small);
-    line-height: 1.45;
-    color: var(--ink-2);
-  }
-
-  .lrow dt.k {
-    font-family: var(--mono);
-    font-size: var(--fs-micro);
-    font-weight: 400;
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
-    color: var(--ink-3);
-  }
-
-  .lrow dd.items {
-    font-size: var(--fs-small);
-    line-height: 1.5;
-    color: var(--ink-2);
-  }
-
-  .item:not(:last-child)::after {
-    content: '·';
-    margin-inline: 0.55em;
-    color: var(--ink-3);
-  }
-
-  .item-name {
+    text-transform: none;
     color: var(--ink);
-    font-weight: 500;
+  }
+
+  .primary dd {
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+
+  .note {
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--ink-3);
+  }
+
+  .dot {
+    margin-inline: 0.5em;
   }
 
   /* Bio */
-  .bio {
-    margin-top: 1.6rem;
-    color: var(--ink-2);
-    font-size: 0.921875rem;
+  .bio-prose {
+    font-size: 0.91rem;
     line-height: 1.65;
+    color: var(--ink-2);
   }
 
-  .bio p + p {
-    margin-top: 0.6rem;
+  .featured-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-top: 0.7rem;
+    font-size: 0.91rem;
+    line-height: 1.55;
+    color: var(--ink-2);
   }
 
-  .featured a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3em;
+  .featured-lines a {
     font-weight: 600;
     color: var(--ink);
     text-decoration-color: var(--ink);
   }
 
-  .featured a:hover {
-    color: var(--accent);
-    text-decoration-color: currentColor;
+  .featured-lines a:hover {
+    opacity: 0.72;
   }
 
-  .featured :global(svg) {
+  .featured-lines :global(svg) {
+    display: inline-block;
     width: 0.58em;
     height: 0.58em;
-    flex: none;
-  }
-
-  /* Proof strip */
-  .proof {
-    margin-top: 1.75rem;
+    margin-left: 0.15em;
   }
 
   /* Jump links */
-  .jump {
+  .minimal-nav {
     display: flex;
-    align-items: baseline;
-    justify-content: space-between;
     flex-wrap: wrap;
-    gap: 0.25rem 1.5rem;
+    gap: 0.4rem 1.75rem;
     margin-top: 1.75rem;
-    padding-top: 0.9rem;
+    padding-top: 1rem;
     border-top: 1px solid var(--rule-strong);
-    font-size: 0.78125rem;
-    line-height: 1.6;
+    font-size: 0.74rem;
+    line-height: 1.65;
+  }
+
+  .minimal-nav a {
     color: var(--ink-2);
-  }
-
-  .jump ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 1.35rem;
-    margin: 0;
-  }
-
-  .jump a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 1.75rem;
     text-decoration: none;
   }
 
-  .jump a:hover {
+  .minimal-nav a:hover {
     color: var(--ink);
     text-decoration: underline;
+    text-underline-offset: 4px;
   }
 
-  .jump-no {
+  .nav-num {
     font-family: var(--mono);
-    font-size: 0.6875rem;
+    font-size: 0.68rem;
     color: var(--ink-3);
-    margin-right: 0.45em;
+    margin-right: 0.3rem;
   }
 
-  .own {
-    font-family: var(--mono);
-    font-size: var(--fs-micro);
-    color: var(--ink-3);
+  .sec.last {
+    margin-bottom: 0;
   }
 
-  /* Sections ---------------------------------------------------------------- */
-  .rows {
-    margin: 0;
-  }
-
-  .more {
-    margin-top: 1.1rem;
-  }
-
-  /* The figure plate under the case studies */
-  .plate {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    grid-template-areas:
-      'head plot'
-      'body plot';
-    grid-template-rows: auto 1fr;
-    column-gap: clamp(1.5rem, 0.5rem + 3vw, 2.5rem);
-    margin-top: 1.75rem;
-    padding: clamp(1.1rem, 0.7rem + 1.6vw, 1.75rem);
-    background: var(--paper-2);
-    border: 1px solid var(--rule);
-    border-radius: 8px;
-  }
-
-  .plate-head {
-    grid-area: head;
-  }
-
-  .plate-plot {
-    grid-area: plot;
-    min-width: 0;
-  }
-
-  .plate-body {
-    grid-area: body;
-    margin-top: 0.9rem;
-  }
-
-  .plate-title {
-    margin-top: 0.5rem;
-    font-size: 1.1875rem;
-    font-weight: 600;
-    line-height: 1.25;
-    letter-spacing: -0.02em;
-  }
-
-  .plate-body p {
-    font-size: 0.84375rem;
-    line-height: 1.6;
-    color: var(--ink-2);
-  }
-
-  .plate-body p + p {
-    margin-top: 0.55rem;
-  }
-
-  .plate-body p.source {
-    margin-top: 0.9rem;
-    padding-top: 0.75rem;
-    border-top: 1px solid var(--rule);
-    font-size: var(--fs-micro);
-    color: var(--ink-3);
-  }
-
-  .plate-body p.plate-go {
-    margin-top: 0.9rem;
-  }
-
-  /* Small screens ----------------------------------------------------------- */
-  @media (max-width: 52rem) {
-    .plate {
+  @media (max-width: 51.25rem) {
+    .profile-grid {
       grid-template-columns: minmax(0, 1fr);
-      grid-template-areas:
-        'head'
-        'plot'
-        'body';
+      row-gap: 1.25rem;
     }
 
-    .plate-plot {
-      margin-top: 1rem;
+    .profile-portrait {
+      margin-top: 0;
+    }
+
+    .ledger-row {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 0.15rem;
+    }
+
+    .secondary .item {
+      display: block;
+    }
+
+    .secondary .dot {
+      display: none;
     }
   }
 
   @media (max-width: 40rem) {
-    .profile {
-      grid-template-columns: minmax(0, 1fr);
-      row-gap: 1.1rem;
-    }
-
-    .portrait {
-      width: 9.5rem;
-      height: 9.5rem;
-      margin-top: 0;
-    }
-
-    .name-row {
-      margin-bottom: 0.2rem;
-    }
-
-    .lrow {
-      grid-template-columns: minmax(0, 1fr);
-      row-gap: 0.1rem;
-      padding-block: 0.7rem;
-    }
-
-    .lrow dt,
-    .lrow dd {
+    .primary dt,
+    .primary dd {
       font-size: 1rem;
     }
 
-    .lrow dd.items {
-      font-size: 0.9375rem;
-    }
-
-    .item {
-      display: block;
-    }
-
-    .item + .item {
-      margin-top: 0.2rem;
-    }
-
-    .item:not(:last-child)::after {
-      content: none;
-    }
-
-    .bio {
-      font-size: 1rem;
-    }
-
-    .plate-body p {
-      font-size: 0.9375rem;
-    }
-
-    .jump {
+    .note {
       font-size: 0.875rem;
     }
 
-    .jump a {
+    .bio-prose,
+    .featured-lines {
+      font-size: 1rem;
+    }
+
+    .minimal-nav {
+      font-size: 0.875rem;
+      gap: 0 1.5rem;
+    }
+
+    .minimal-nav a {
+      display: inline-flex;
+      align-items: center;
       min-height: 2.5rem;
     }
   }

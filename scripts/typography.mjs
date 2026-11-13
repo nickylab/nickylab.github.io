@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // A last pass over the built pages: short hyphenated terms stay on 1 line.
 // "Half-Half", "5-fold", "4-digit", "ISCO-08", "Phi-3" and "top-1" would otherwise break at the hyphen on a narrow screen.
+// It also puts each table of an English edition into a scroll box.
 // It runs after `astro build` (see package.json) and touches only visible text in the body of each page.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -30,6 +31,12 @@ function walk(dir) {
   return out;
 }
 
+// In the English editions, every table gets a scroll box that the keyboard can reach.
+const wrapTables = (html) => {
+  let n = 0;
+  return html.replace(/<table[\s\S]*?<\/table>/g, (table) => `<div class="table-scroll" tabindex="0" role="region" aria-label="Table ${++n}">${table}</div>`);
+};
+
 let pages = 0;
 let terms = 0;
 for (const file of walk(dist)) {
@@ -45,6 +52,7 @@ for (const file of walk(dist)) {
     last = m.index + m[0].length;
   }
   next += wrapChunk(body.slice(last));
+  if (file.includes('-english-edition')) next = wrapTables(next);
   if (next !== body) {
     terms += (next.match(/<span class="nw">/g) || []).length;
     fs.writeFileSync(file, head + next);
