@@ -5,27 +5,49 @@ import Base from '../../layouts/Base.astro';
 import Arrow from '../../components/Arrow.astro';
 ---
 
-<Base title="Beveridge curve: a key indicator of labor markets (English edition)" description="Machine-translated English edition of the PIER aBRIDGEd article on constructing Thailand’s Beveridge curve from 2 alternative data sources.">
+<Base
+  title="Beveridge curve, English edition"
+  description="Machine-translated English edition of the PIER aBRIDGEd article on constructing Thailand’s Beveridge curve from 2 alternative data sources."
+  ogType="article"
+  jsonld={[
+    {
+      '@type': 'Article',
+      headline: 'Beveridge curve: a key indicator of labor markets and macroeconomic conditions (English edition)',
+      inLanguage: 'en',
+      url: 'https://nickylab.github.io/research/beveridge-curve-english-edition/',
+      translationOfWork: {
+        '@type': 'Article',
+        name: 'Beveridge curve: ตัวชี้วัดสำคัญของตลาดแรงงานและสภาวะเศรษฐกิจ',
+        inLanguage: 'th',
+        url: 'https://www.pier.or.th/en/abridged/2025/04/',
+        datePublished: '2025-07-15',
+        publisher: { '@type': 'Organization', name: 'Puey Ungphakorn Institute for Economic Research' },
+      },
+    },
+  ]}
+>
   <article>
     <header class="wrap head">
       <p class="label crumb"><a href="/research/">Research</a><span class="sep" aria-hidden="true">/</span>English edition</p>
-      <h1 class="display title">Beveridge curve: a key indicator of labor markets and macroeconomic conditions</h1>
-      <p class="lede deck">Constructing Thailand’s Beveridge curve from 2 alternative data sources.</p>
-      <p class="notice">
-        <span class="tag solid">Machine-translated</span>
-        <span>
+      <h1>Beveridge curve: a key indicator of labor markets and macroeconomic conditions</h1>
+      <p class="lede">Constructing Thailand’s Beveridge curve from 2 alternative data sources.</p>
+      <div class="notice">
+        <p>
+          <span class="tag solid">Machine-translated</span>
+        </p>
+        <p>
           This page is a machine translation of the Thai article published by PIER on <time datetime="2025-07-15">July 15, 2025</time>. Some wording may differ from the original. The Thai
           original is authoritative.
-        </span>
-      </p>
-      <p class="small muted orig-note">The original carries this note: the views expressed do not necessarily reflect the views of the Puey Ungphakorn Institute for Economic Research or the Bank of Thailand.</p>
-      <dl class="facts rule-top">
-        <div><dt class="label-micro faint">Authors</dt><dd class="small">Nuarpear Lekfuangfu, <strong>Nuttapol Lertmethaphat</strong>, Pucktada Treeratpituk</dd></div>
-        <div><dt class="label-micro faint">Series</dt><dd class="small">PIER aBRIDGEd</dd></div>
-        <div>
-          <dt class="label-micro faint">Original</dt>
-          <dd class="small">
-            <a href="https://www.pier.or.th/en/abridged/2025/04/" rel="noopener" lang="th">Beveridge curve: ตัวชี้วัดสำคัญของตลาดแรงงานและสภาวะเศรษฐกิจ</a>
+        </p>
+        <p>The original carries this note: the views expressed do not necessarily reflect the views of the Puey Ungphakorn Institute for Economic Research or the Bank of Thailand.</p>
+      </div>
+      <dl class="facts">
+        <div class="frow"><dt>Authors</dt><dd>Nuarpear Lekfuangfu, <strong>Nuttapol Lertmethaphat</strong>, Pucktada Treeratpituk</dd></div>
+        <div class="frow"><dt>Series</dt><dd>PIER aBRIDGEd</dd></div>
+        <div class="frow">
+          <dt>Original</dt>
+          <dd>
+            <a href="https://www.pier.or.th/en/abridged/2025/04/" rel="noopener" lang="th"><span lang="en">Beveridge curve</span>: ตัวชี้วัดสำคัญของตลาดแรงงานและสภาวะเศรษฐกิจ</a>
           </dd>
         </div>
       </dl>
@@ -124,109 +146,110 @@ import Arrow from '../../components/Arrow.astro';
 
 <style>
   .head {
-    padding-top: clamp(1.5rem, 0.4rem + 4.2vw, 4.5rem);
-  }
-
-  .crumb {
-    color: var(--ink-2);
+    padding-top: clamp(1.75rem, 1.2rem + 2.4vw, 3rem);
   }
 
   .crumb a {
-    text-decoration: none;
+    display: inline-block;
+    padding-block: 0.35rem;
+    color: var(--ink-2);
   }
 
   .sep {
-    margin-inline: 0.55em;
-    color: var(--ink-3);
+    margin-inline: 0.6em;
   }
 
-  .title {
-    font-size: clamp(2.25rem, 1.2rem + 4.3vw, 4.75rem);
-    margin-top: clamp(1.25rem, 0.8rem + 1.4vw, 2rem);
-    max-width: 15em;
+  h1 {
+    margin-top: 0.5rem;
+    max-width: 24em;
   }
 
-  .deck {
-    margin-top: clamp(1.25rem, 0.9rem + 1.2vw, 2rem);
-    color: var(--ink-2);
-    max-width: 34em;
+  .lede {
+    margin-top: 0.8rem;
+    max-width: var(--measure);
   }
 
   .notice {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    column-gap: 1rem;
-    align-items: baseline;
-    margin-top: var(--s-6);
-    padding: 0.9rem 1rem;
+    margin-top: 1.5rem;
+    padding: 0.9rem 1rem 1rem;
     background: var(--paper-2);
-    border-radius: 3px;
-    font-size: var(--fs-small);
-    line-height: 1.5;
-    max-width: 46rem;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    max-width: 44rem;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--ink-2);
   }
 
-  .orig-note {
-    margin-top: var(--s-4);
-    max-width: 46rem;
+  .notice p + p {
+    margin-top: 0.5rem;
   }
 
   .facts {
+    margin: 1.75rem 0 0;
+    border-top: 1px solid var(--rule-strong);
+  }
+
+  .frow {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: var(--col-gap);
-    margin: clamp(2rem, 1.4rem + 2.4vw, 3.5rem) 0 0;
+    grid-template-columns: 10.5rem minmax(0, 1fr);
+    column-gap: 1rem;
+    align-items: baseline;
+    padding-block: 0.55rem;
     border-bottom: 1px solid var(--rule);
   }
 
-  .facts > div {
-    padding-block: 1rem 1.5rem;
+  .frow dt {
+    font-family: var(--mono);
+    font-size: var(--fs-micro);
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--ink-3);
   }
 
-  .facts dd {
-    margin: 0.5rem 0 0;
+  .frow dd {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+
+  .frow dd strong,
+  .frow dd a {
+    color: var(--ink);
+  }
+
+  .frow dd a {
+    display: inline-block;
+    padding-block: 0.15rem;
   }
 
   .body {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--col-gap);
-    padding-block: var(--section);
-  }
-
-  .prose {
-    grid-column: 4 / -1;
+    padding-block: clamp(2.25rem, 1.8rem + 1.8vw, 3.25rem);
   }
 
   .prose h2 {
-    font-size: clamp(1.625rem, 1.3rem + 1.3vw, 2.375rem);
     margin-top: 2.2em;
     margin-bottom: 0.7em;
-    font-variation-settings: 'opsz' 96;
   }
 
   .refs {
-    font-size: 1rem !important;
+    font-size: 0.9375rem !important;
   }
 
   .more {
     margin-top: var(--s-7);
-    font-size: var(--fs-small) !important;
   }
 
-  @media (max-width: 56rem) {
-    .prose {
-      grid-column: 1 / -1;
+  @media (max-width: 40rem) {
+    .frow {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 0.1rem;
+      padding-block: 0.65rem;
     }
-    .facts {
-      grid-template-columns: 1fr;
-    }
-    .facts > div {
-      padding-block: 0.75rem;
-    }
-    .notice {
-      grid-template-columns: 1fr;
-      row-gap: 0.5rem;
+
+    .frow dd {
+      font-size: 0.9375rem;
     }
   }
 </style>

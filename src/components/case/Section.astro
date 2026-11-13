@@ -9,8 +9,10 @@ const { n, id, title } = Astro.props;
 ---
 
 <section class="case-section" id={id} aria-labelledby={`${id}-h`}>
-  <p class="label-micro mark sec-no">{String(n).padStart(2, '0')}</p>
-  <h2 id={`${id}-h`}>{title}</h2>
+  <h2 id={`${id}-h`}>
+    <span class="no num">{String(n).padStart(2, '0')}</span>
+    {title}
+  </h2>
   <div class="sec-body">
     <slot />
   </div>
@@ -18,9 +20,9 @@ const { n, id, title } = Astro.props;
 
 <style>
   .case-section {
-    padding-block: clamp(2rem, 1.4rem + 2vw, 3.25rem);
+    padding-block: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
     border-top: 1px solid var(--rule);
-    scroll-margin-top: var(--s-5);
+    scroll-margin-top: 1rem;
   }
 
   .case-section:first-child {
@@ -29,12 +31,20 @@ const { n, id, title } = Astro.props;
   }
 
   h2 {
-    font-size: clamp(1.625rem, 1.3rem + 1.3vw, 2.375rem);
-    margin-top: 0.6rem;
-    font-variation-settings: 'opsz' 96;
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+
+  .no {
+    font-family: var(--mono);
+    font-size: var(--fs-label);
+    font-weight: 450;
+    letter-spacing: 0.04em;
+    color: var(--ink-3);
   }
 
   .sec-body {
-    margin-top: var(--s-5);
+    margin-top: 1rem;
   }
 </style>

@@ -1,90 +1,240 @@
 ---
-// Vacancies per jobseeker by occupation group, 13 months, on a ratio (log) scale.
+// Vacancies per job seeker by occupation group, 13 months, on a ratio (log) scale.
 // Data: PIER Discussion Paper No. 232, Table 6.
+//
+// Solid lines are the 4 groups that the paper treats as having large counts. Dashed lines are the groups
+// with far fewer postings and job seekers, whose statistics the paper calls less reliable.
+// The lines are an SVG that stretches with the box. All text is HTML, so it keeps its size on a phone.
 import { tightnessByGroup, monthLabel } from '../../data/figures';
 
-const W = 720;
-const H = 430;
-const M = { l: 44, r: 214, t: 18, b: 40 };
 const months = tightnessByGroup.months;
 const Y = [0.22, 2.7];
-const sx = (i: number) => M.l + (i / (months.length - 1)) * (W - M.l - M.r);
-const sy = (v: number) => M.t + ((Math.log(Y[1]) - Math.log(v)) / (Math.log(Y[1]) - Math.log(Y[0]))) * (H - M.t - M.b);
-const r1 = (n: number) => Math.round(n * 10) / 10;
+const fy = (v: number) => ((Math.log(Y[1]) - Math.log(v)) / (Math.log(Y[1]) - Math.log(Y[0]))) * 100;
+const fx = (i: number) => (i / (months.length - 1)) * 100;
+const r2 = (n: number) => Math.round(n * 100) / 100;
 const ticks = [0.25, 0.5, 1, 2];
-const xTicks = [0, 3, 7, 12];
+const xTicks = [0, 6, 12];
+const large = new Set<number>(tightnessByGroup.largeCounts);
 
-const series = tightnessByGroup.groups.map((g) => ({
-  ...g,
-  d: g.values.map((v, i) => `${i ? 'L' : 'M'}${r1(sx(i))} ${r1(sy(v))}`).join(' '),
-  end: g.values[g.values.length - 1],
-  yEnd: sy(g.values[g.values.length - 1]),
-}));
+const series = tightnessByGroup.groups.map((g) => {
+  const end = g.values[g.values.length - 1];
+  return {
+    ...g,
+    large: large.has(g.code),
+    hi: g.code === 5,
+    d: g.values.map((v, i) => `${i ? 'L' : 'M'}${r2(fx(i))} ${r2(fy(v))}`).join(' '),
+    end,
+    yEnd: fy(end),
+    yLabel: fy(end),
+  };
+});
 
-// Keep end labels at least 15 px apart.
-const sorted = [...series].sort((a, b) => a.yEnd - b.yEnd);
-let prev = -Infinity;
-for (const s of sorted) {
-  (s as any).yLabel = Math.max(s.yEnd, prev + 15);
-  prev = (s as any).yLabel;
+// Keep the end labels apart: neighbors that touch push each other away, half each, until none touch.
+const GAP = 6.4; // percent of the plot height
+const byEnd = [...series].sort((a, b) => a.yEnd - b.yEnd || a.code - b.code);
+for (let pass = 0; pass < 80; pass++) {
+  for (let i = 1; i < byEnd.length; i++) {
+    const lack = GAP - (byEnd[i].yLabel - byEnd[i - 1].yLabel);
+    if (lack > 0) {
+      byEnd[i - 1].yLabel -= lack / 2;
+      byEnd[i].yLabel += lack / 2;
+    }
+  }
 }
-const hi = new Set([5, 9]);
+const uid = 'tl';
 ---
 
-<div class="tl">
-  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="tl-title tl-desc">
-    <title id="tl-title">Vacancies per jobseeker by occupation group, November 2020 to November 2021</title>
-    <desc id="tl-desc">
-      Eight lines on a ratio scale. Craft and related trades stay near 2 vacancies per jobseeker. Professionals stay near 0.3. Service and sales fall from 0.84 to 0.45 by June 2021.
-      Elementary occupations rise from 1.02 to 1.91.
-    </desc>
-    <g class="grid" aria-hidden="true">
-      {ticks.map((t) => <line class:list={{ one: t === 1 }} x1={M.l} x2={W - M.r} y1={sy(t)} y2={sy(t)} />)}
-    </g>
-    <g class="axis" aria-hidden="true">
+<div class="tl" role="group" aria-labelledby={`${uid}-name`} aria-describedby={`${uid}-desc`}>
+  <p class="visually-hidden" id={`${uid}-name`}>Chart: vacancies per job seeker by occupation group, November 2020 to November 2021</p>
+  <p class="visually-hidden" id={`${uid}-desc`}>
+    8 lines on a ratio scale. 4 groups have large counts of postings and job seekers. Among them, service and sales falls from 0.84 to 0.45 by June 2021 and ends at 0.61. Technicians fall from
+    0.68 to 0.42 and end at 0.54. Clerical support stays between 0.37 and 0.46. Professionals stay between 0.26 and 0.35. The other 4 groups have far fewer postings and job seekers: managers,
+    craft and trades, machine operators and elementary occupations. The table below the chart lists every value.
+  </p>
+
+  <ul class="legend" role="list" aria-hidden="true">
+    <li><span class="sw solid"></span>Groups with large counts of postings and job seekers</li>
+    <li><span class="sw dashed"></span>Groups with far fewer counts (less reliable in the paper)</li>
+  </ul>
+
+  <p class="axis-title" aria-hidden="true">Vacancies per job seeker, ratio scale</p>
+
+  <div class="frame" aria-hidden="true">
+    <div class="plot">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+        <g class="grid">
+          {ticks.map((t) => <line class:list={{ one: t === 1 }} x1="0" x2="100" y1={r2(fy(t))} y2={r2(fy(t))} />)}
+        </g>
+        <g class="lines">
+          {series.filter((s) => !s.hi).map((s) => <path class:list={{ thin: !s.large }} d={s.d} fill="none" />)}
+          {series.filter((s) => s.hi).map((s) => <path class="hi" d={s.d} fill="none" />)}
+        </g>
+      </svg>
       {
         ticks.map((t) => (
-          <text x={M.l - 10} y={sy(t) + 4} text-anchor="end">
+          <span class="tick ty num" style={`top:${r2(fy(t))}%`}>
             {t}
-          </text>
+          </span>
         ))
       }
       {
         xTicks.map((i) => (
-          <text x={sx(i)} y={H - M.b + 22} text-anchor={i === 0 ? 'start' : i === 12 ? 'end' : 'middle'}>
+          <span class:list={['tick', 'tx', { first: i === 0, last: i === months.length - 1 }]} style={`left:${r2(fx(i))}%`}>
             {monthLabel(months[i])}
-          </text>
+          </span>
         ))
       }
-    </g>
-    <g class="lines" aria-hidden="true">
-      {series.map((s) => <path class:list={{ hi: hi.has(s.code) }} d={s.d} fill="none" />)}
-    </g>
-    <g class="ends" aria-hidden="true">
+    </div>
+
+    <svg class="leaders" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+      {series.map((s) => <line x1="0" y1={r2(s.yEnd)} x2="100" y2={r2(s.yLabel)} />)}
+    </svg>
+
+    <div class="ends">
       {
-        series.map((s: any) => (
-          <>
-            <line class="leader" x1={sx(12) + 4} y1={s.yEnd} x2={sx(12) + 14} y2={s.yLabel} />
-            <text class:list={{ hi: hi.has(s.code) }} x={sx(12) + 19} y={s.yLabel + 4}>
-              <tspan class="v">{s.end.toFixed(2)}</tspan> {s.name}
-            </text>
-          </>
+        series.map((s) => (
+          <span class:list={['end', { hi: s.hi, thin: !s.large }]} style={`top:${r2(s.yLabel)}%`}>
+            <span class="v num">{s.end.toFixed(2)}</span>
+            {s.short}
+          </span>
         ))
       }
-    </g>
-  </svg>
+    </div>
+  </div>
+
+  <ol class="key" role="list" aria-hidden="true">
+    {
+      [...series]
+        .sort((a, b) => b.end - a.end)
+        .map((s) => (
+          <li class:list={{ hi: s.hi }}>
+            <span class:list={['sw', s.large ? 'solid' : 'dashed', { hi: s.hi }]} />
+            <span class="v num">{s.end.toFixed(2)}</span>
+            <span class="key-name">{s.name}</span>
+          </li>
+        ))
+    }
+  </ol>
+  <p class="key-note" aria-hidden="true">Values for November 2021.</p>
+
+  <details class="data">
+    <summary><span class="label-micro">The 8 groups as a table</span></summary>
+    <div class="scroll" tabindex="0" role="region" aria-label="Table of vacancies per job seeker by occupation group. It scrolls sideways.">
+      <table>
+        <caption class="visually-hidden">Vacancies per job seeker by occupation group and month</caption>
+        <thead>
+          <tr>
+            <th scope="col">Group</th>
+            {months.map((m) => <th scope="col">{monthLabel(m)}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {
+            series.map((s) => (
+              <tr>
+                <th scope="row">
+                  {s.code} {s.short}
+                </th>
+                {s.values.map((v) => <td class="num">{v.toFixed(2)}</td>)}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </details>
 </div>
 
 <style>
-  svg {
+  .tl {
+    --h: 20rem;
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1.5rem;
+    margin: 0 0 1rem;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: var(--ink-2);
+  }
+
+  .legend li,
+  .key li {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  /* Line swatches */
+  .sw {
+    flex: none;
+    width: 1.375rem;
+    height: 0;
+    border-top: 2px solid var(--ink);
+    opacity: 0.6;
+  }
+
+  .sw.dashed {
+    border-top: 1.5px dashed var(--ink);
+    opacity: 0.55;
+  }
+
+  .sw.hi {
+    border-top: 2.5px solid var(--accent);
+    opacity: 1;
+  }
+
+  .axis-title,
+  .tick {
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    line-height: 1.2;
+    letter-spacing: 0.03em;
+    color: var(--ink-3);
+  }
+
+  .axis-title {
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  /* Plot, leaders and end labels side by side */
+  .frame {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 1.25rem 10.75rem;
+    padding-left: 2.125rem;
+    margin-bottom: 2rem;
+  }
+
+  .plot {
+    position: relative;
+    height: var(--h);
+  }
+
+  .plot svg,
+  .leaders {
     width: 100%;
-    height: auto;
+    height: var(--h);
     overflow: visible;
+    max-width: none;
+  }
+
+  .plot svg {
+    position: absolute;
+    inset: 0;
+  }
+
+  svg line,
+  svg path {
+    vector-effect: non-scaling-stroke;
   }
 
   .grid line {
     stroke: var(--rule);
-    vector-effect: non-scaling-stroke;
+    stroke-width: 1;
   }
 
   .grid line.one {
@@ -92,55 +242,213 @@ const hi = new Set([5, 9]);
     stroke-dasharray: 2 4;
   }
 
-  text {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.02em;
-    fill: var(--ink-3);
-  }
-
   .lines path {
     stroke: var(--ink);
-    stroke-width: 1.25;
-    opacity: 0.45;
+    stroke-width: 1.5;
     stroke-linejoin: round;
-    vector-effect: non-scaling-stroke;
+    stroke-linecap: round;
+    opacity: 0.6;
+  }
+
+  .lines path.thin {
+    stroke-width: 1.25;
+    stroke-dasharray: 4 3;
+    opacity: 0.55;
   }
 
   .lines path.hi {
     stroke: var(--accent);
-    stroke-width: 2;
+    stroke-width: 2.5;
     opacity: 1;
   }
 
-  .leader {
-    stroke: var(--rule);
-    vector-effect: non-scaling-stroke;
+  .leaders line {
+    stroke: var(--ink-3);
+    stroke-width: 1;
+    opacity: 0.55;
   }
 
-  .ends text {
-    font-family: var(--text);
-    font-size: 12px;
-    letter-spacing: 0;
-    fill: var(--ink-2);
+  .tick {
+    position: absolute;
+    white-space: nowrap;
   }
 
-  .ends text.hi {
-    fill: var(--accent);
+  .ty {
+    right: calc(100% + 0.6rem);
+    transform: translateY(-50%);
+  }
+
+  .tx {
+    top: calc(100% + 0.55rem);
+    transform: translateX(-50%);
+  }
+
+  .tx.first {
+    transform: none;
+  }
+
+  .tx.last {
+    transform: translateX(-100%);
+  }
+
+  .ends {
+    position: relative;
+    height: var(--h);
+  }
+
+  .end {
+    position: absolute;
+    left: 0.4rem;
+    transform: translateY(-50%);
+    white-space: nowrap;
+    font-size: 0.8125rem;
+    line-height: 1.2;
+    color: var(--ink-2);
+  }
+
+  .end.thin {
+    color: var(--ink-3);
+  }
+
+  .end.hi {
+    color: var(--accent);
     font-weight: 600;
   }
 
-  .ends .v {
+  .v {
     font-family: var(--mono);
-    font-size: 11px;
+    font-size: 0.75rem;
+    margin-right: 0.45em;
   }
 
-  @media (max-width: 40rem) {
+  /* The key replaces the end labels on a narrow box. */
+  .key,
+  .key-note {
+    display: none;
+  }
+
+  .key {
+    margin: 0 0 0.4rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .key li {
+    padding-block: 0.5rem;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.9375rem;
+    line-height: 1.3;
+    color: var(--ink-2);
+  }
+
+  .key li.hi {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .key .v {
+    font-size: 0.8125rem;
+    min-width: 2.4em;
+    margin-right: 0;
+  }
+
+  .key-note {
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    color: var(--ink-3);
+  }
+
+  /* Data table */
+  .data {
+    color: var(--ink-2);
+  }
+
+  .data summary {
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    list-style: none;
+  }
+
+  .data summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .data summary::before {
+    content: '+';
+    font-family: var(--mono);
+    color: var(--ink-3);
+    margin-right: 0.6em;
+  }
+
+  .data[open] summary::before {
+    content: '\2212';
+  }
+
+  .data summary:hover .label-micro {
+    color: var(--ink);
+  }
+
+  .scroll {
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
+  }
+
+  table {
+    border-collapse: collapse;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    width: 100%;
+    min-width: 46rem;
+  }
+
+  th,
+  td {
+    text-align: right;
+    padding: 0.4rem 0 0.4rem 0.6rem;
+    border-top: 1px solid var(--rule);
+    font-weight: 400;
+    white-space: nowrap;
+  }
+
+  th:first-child {
+    text-align: left;
+    padding-left: 0;
+    position: sticky;
+    left: 0;
+    background: var(--paper-2);
+  }
+
+  thead th {
+    font-size: 0.65625rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    border-top: 0;
+  }
+
+  @media (max-width: 44rem) {
     .tl {
-      overflow-x: auto;
+      --h: 15rem;
     }
-    svg {
-      min-width: 34rem;
+
+    .frame {
+      grid-template-columns: minmax(0, 1fr);
+      padding-right: 0.25rem;
+    }
+
+    .leaders,
+    .ends {
+      display: none;
+    }
+
+    .key {
+      display: block;
+    }
+
+    .key-note {
+      display: block;
+      margin-bottom: 0.5rem;
     }
   }
 </style>

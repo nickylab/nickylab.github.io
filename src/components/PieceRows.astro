@@ -1,0 +1,147 @@
+---
+// Published pieces as ruled rows: title and materials, authors in the published order, and the series.
+import Arrow from './Arrow.astro';
+import { kindLabel, ME, type Piece } from '../data/research';
+import { longDate } from '../data/site';
+
+interface Props {
+  pieces: Piece[];
+  /** Heading level for the titles. */
+  level?: 2 | 3;
+  /** Print every summary and citation in full (Research page). Otherwise each summary opens on request. */
+  full?: boolean;
+}
+const { pieces, level = 3, full = false } = Astro.props;
+const H = `h${level}` as 'h2' | 'h3';
+
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+/** A Thai title can hold English words. They are marked as English for screen readers. */
+const thai = (s: string) => esc(s).replace(/[A-Za-z][A-Za-z0-9 ]*[A-Za-z0-9]|[A-Za-z]/g, (m) => `<span lang="en">${m}</span>`);
+const series = (p: Piece) => (p.kind === 'Discussion Paper' ? `PIER ${kindLabel(p)}` : `PIER ${p.kind}`);
+---
+
+<div class="cols" aria-hidden="true">
+  <span>Title and materials</span>
+  <span>Authors</span>
+  <span>Series</span>
+</div>
+<ol class="rows" role="list">
+  {
+    pieces.map((p) => (
+      <li class="row" id={p.id}>
+        <div>
+          <H class="row-title">
+            {p.titleLang === 'th' ? (
+              <a href={p.links[0].href} rel="noopener" lang="th" set:html={thai(p.title)} />
+            ) : (
+              <a href={p.links[0].href} rel="noopener">
+                {p.title}
+              </a>
+            )}
+            {p.firstAuthor && <span class="tag solid">First author</span>}
+            {p.language === 'Thai' && <span class="tag">In Thai</span>}
+          </H>
+          {p.gloss && <p class="row-gloss">{p.gloss}</p>}
+          {full && <p class="row-desc">{p.summary}</p>}
+          <p class="row-links">
+            {!full && (
+              <button type="button" aria-expanded="false" aria-controls={`${p.id}-more`} data-more hidden>
+                [Summary <span aria-hidden="true">+</span>]
+              </button>
+            )}
+            {p.links.map((l) => (
+              <a href={l.href} rel={l.href.startsWith('http') ? 'noopener' : undefined} aria-label={`${l.label}${l.note ? ` (${l.note})` : ''}: ${p.gloss ?? p.title}`}>
+                {l.label}
+                {l.note && ` (${l.note})`} <Arrow dir={l.href.startsWith('http') ? 'out' : 'right'} />
+              </a>
+            ))}
+            {p.caseStudy && (
+              <a href={p.caseStudy} aria-label={`Case study: ${p.gloss ?? p.title}`}>
+                Case study <Arrow />
+              </a>
+            )}
+          </p>
+        </div>
+        <p class="row-sub">
+          <span class="visually-hidden">Authors: </span>
+          <Fragment set:html={p.authors.map((a) => (a === ME ? `<strong>${a}</strong>` : a)).join(', ')} />
+        </p>
+        <p class="row-end">
+          <span class="visually-hidden">Series: </span>
+          {series(p)}
+          <time class="when" datetime={p.date}>
+            {longDate(p.date)}
+          </time>
+        </p>
+        {!full && (
+          <p class="row-more" id={`${p.id}-more`} data-more-text>
+            {p.summary}
+          </p>
+        )}
+        {full && p.citation && (
+          <p class="row-more cite">
+            <span class="label-micro">Cite as:</span> <span class="cite-text">{p.citation}</span>
+          </p>
+        )}
+      </li>
+    ))
+  }
+</ol>
+
+<script>
+  // Summaries are in the page for readers without JavaScript. With it, each one opens on request.
+  document.querySelectorAll<HTMLButtonElement>('[data-more]').forEach((btn) => {
+    const text = document.getElementById(btn.getAttribute('aria-controls')!);
+    if (!text) return;
+    text.hidden = true;
+    btn.hidden = false;
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      text.hidden = open;
+      const mark = btn.querySelector('span');
+      if (mark) mark.textContent = open ? '+' : '\u2212';
+    });
+  });
+</script>
+
+<style>
+  .rows {
+    margin: 0;
+  }
+
+  .row {
+    scroll-margin-top: 1.5rem;
+  }
+
+  .row-title .tag {
+    margin-left: 0.5rem;
+  }
+
+  .row-title .tag + .tag {
+    margin-left: 0.3rem;
+  }
+
+  .row-sub :global(strong) {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .row-links button[hidden] {
+    display: none;
+  }
+
+  .cite {
+    margin-top: 0.7rem;
+    font-size: var(--fs-small);
+    line-height: 1.6;
+  }
+
+  .cite .label-micro {
+    margin-right: 0.5em;
+  }
+
+  .cite-text {
+    user-select: all;
+  }
+</style>

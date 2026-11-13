@@ -1,599 +1,503 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
 import Arrow from '../components/Arrow.astro';
-import Portrait from '../components/Portrait.astro';
 import BeveridgeCurve from '../components/figures/BeveridgeCurve.astro';
-import Plates from '../components/Plates.astro';
-import Ledger from '../components/Ledger.astro';
+import CaseRows from '../components/CaseRows.astro';
+import PieceRows from '../components/PieceRows.astro';
+import ShortRows from '../components/ShortRows.astro';
+import Proof from '../components/Proof.astro';
+import photo from '../assets/portrait/photo.jpg';
 import { site } from '../data/site';
-import { shortEntries, proof } from '../data/work';
+import { caseStudies, shortEntries } from '../data/work';
 import { research } from '../data/research';
-import { career, education } from '../data/career';
 import { beveridge } from '../data/figures';
 
-const papers = research.filter((p) => p.kind === 'Discussion Paper');
-const credentials = site.credentials.filter((c) => site.showCurrentRole || c.label !== 'Now');
-const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', timeZone: 'UTC' });
-const shortCareer = career.filter((r) => r.short);
+const jump = [
+  { id: 'case-studies', label: 'Case studies' },
+  { id: 'publications', label: 'Publications' },
+  { id: 'other-work', label: 'Other work' },
+  { id: 'contact', label: 'Contact' },
+];
+const no = (i: number) => String(i + 1).padStart(2, '0');
 ---
 
-<Base>
-  <!-- Hero -->
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap">
-      <div class="hero-grid">
-        <figure class="hero-portrait rise" style="--i:2">
-          <Portrait alt={site.portraitAlt} mix={0.55} />
-          <figcaption lang="th">{site.thaiName}</figcaption>
-        </figure>
-        <div class="hero-text">
-          <p class="label seat rise" style="--i:0">
-            <span class="tick" aria-hidden="true"></span>
-            <span>{site.seat.place} · Updated {updated}</span>
-          </p>
-          <h1 class="display rise" id="hero-title" style="--i:1">
-            <span class="hero-name">{site.name}</span>
-            <em set:html={site.statement.replace('economic indicators', '<span class="nowrap">economic indicators</span>')} />
-          </h1>
-          <p class="descriptor rise" style="--i:2">{site.descriptor}</p>
-          <dl class="creds rise" style="--i:3">
-            {
-              credentials.map((c) => (
-                <div class="cred">
-                  <dt class="label-micro">{c.label}</dt>
-                  <dd>
-                    <strong>{c.lead}.</strong> {c.text}
-                  </dd>
-                </div>
-              ))
-            }
-          </dl>
-          <p class="hero-links rise" style="--i:4">
-            <a class="go go-down" href="#work">See the work <Arrow dir="down" /></a>
-            <a class="go quiet" href="#contact">Write to me</a>
-            <span class="label-micro faint own">{site.disclaimerShort}</span>
-          </p>
+<Base home contactNo="04" ogType="profile">
+  <!-- Opening: photo, name, links, roles -->
+  <header class="wrap intro">
+    <div class="profile">
+      <Image class="portrait" src={photo} alt={site.portraitAlt} width={352} height={352} widths={[176, 352, 528]} sizes="11rem" quality={86} loading="eager" fetchpriority="high" />
+      <div class="meta">
+        <div class="name-row">
+          <h1 class="name">{site.name}</h1>
+          <Nav />
         </div>
+        <dl class="ledger">
+          {
+            site.showCurrentRole && (
+              <div class="lrow primary">
+                <dt>{site.now.organization}</dt>
+                <dd>
+                  <strong>{site.now.role}</strong>
+                  <span class="focus">{site.now.focus}</span>
+                </dd>
+              </div>
+            )
+          }
+          {
+            site.ledger.map((r) => (
+              <div class="lrow">
+                <dt class="k">{!site.showCurrentRole && r.label === 'Previously' ? 'Experience' : r.label}</dt>
+                <dd class="items">
+                  {r.items.map((it) => (
+                    <span class="item">
+                      <span class="item-name">{it.name}</span>, {it.detail}
+                    </span>
+                  ))}
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
       </div>
     </div>
-  </section>
 
-  <!-- Proof strip -->
-  <section class="proof" aria-labelledby="proof-title">
-    <div class="wrap">
+    <div class="bio">
+      {site.intro.map((p) => <p>{p}</p>)}
+      <p class="featured">
+        The Puey Ungphakorn Institute for Economic Research (PIER) has published {research.length} pieces of this work. See{' '}
+        <a href={site.links.pier} rel="noopener">Publications at PIER <Arrow dir="out" /></a>.
+      </p>
+    </div>
+
+    <!-- 4 numbers, each with its public source -->
+    <section class="proof" aria-labelledby="proof-title">
       <h2 class="visually-hidden" id="proof-title">Data behind the work</h2>
-      <ol class="proof-list rule-top" role="list">
+      <Proof />
+    </section>
+
+    <nav class="jump" aria-label="On this page">
+      <ul role="list">
         {
-          proof.map((p, i) => (
+          jump.map((j, i) => (
             <li>
-              <p class="label-micro mark">No. {String(i + 1).padStart(2, '0')}</p>
-              <p class="proof-value">
-                {p.qual && <span class="qual">{p.qual}</span>}
-                {p.value}
-              </p>
-              <p class="proof-label">{p.label}</p>
-              <p class="source">
-                Source: <a href={p.source.href} rel="noopener">{[p.source.label, p.where].filter(Boolean).join(', ')}</a>
-              </p>
+              <a href={`#${j.id}`}>
+                <span class="jump-no">{no(i)}</span>
+                {j.label}
+              </a>
             </li>
           ))
         }
-      </ol>
-      <p class="label-micro faint disclaimer">Data behind the work. Each number links to its public source.</p>
+      </ul>
+      <p class="own">{site.disclaimerShort}</p>
+    </nav>
+  </header>
+
+  <!-- 01 Case studies -->
+  <section class="wrap sec" id="case-studies" aria-labelledby="cases-title">
+    <div class="sec-head">
+      <h2 class="sec-label" id="cases-title">
+        <span class="no">01</span>Case studies
+      </h2>
+      <p class="sec-meta">{caseStudies.length} studies</p>
     </div>
+    <p class="sec-note">Each case study states the question, my role, the data, the method, the evaluation and the limits. Every result links to its public source.</p>
+    <CaseRows level={3} />
+
+    <figure class="plate" aria-labelledby="fig1-title">
+      <div class="plate-head">
+        <p class="label-micro">Fig. 1 · From case study 02</p>
+        <h3 class="plate-title" id="fig1-title">Thailand’s Beveridge curve, drawn from 1 online job platform</h3>
+      </div>
+      <div class="plate-plot">
+        <BeveridgeCurve id="fig1" />
+      </div>
+      <figcaption class="plate-body">
+        <p>
+          Each point is 1 month, from November 2020 to November 2021. The job seeker rate (job seekers per 100 workers) runs left to right. The vacancy rate (open jobs per 100 jobs, filled or
+          open) runs bottom to top.
+        </p>
+        <p>
+          From April to July 2021, the vacancy rate fell while the job seeker rate rose. The paper describes the movement as somewhat moderate. The dotted lines mark equal tightness: the
+          number of vacancies for each job seeker.
+        </p>
+        <p class="source">
+          Source: Lekfuangfu and Lertmethaphat (2025), <a href={beveridge.source.href} rel="noopener">{beveridge.source.label}</a>, {beveridge.where}. The data come from 1 online job
+          platform. It does not represent the national labor market. Rates use the employed workforce aged 20 to 30 in the Bangkok area as the base. Neither axis starts at 0. Redrawn.
+        </p>
+        <p class="plate-go">
+          <a class="go" href="/work/beveridge-curve/">
+            Read the case study <Arrow />
+          </a>
+        </p>
+      </figcaption>
+    </figure>
   </section>
 
-  <!-- Figure band -->
-  <section class="figband" aria-labelledby="fig1-title">
-    <div class="wrap">
-      <div class="fig-grid">
-        <div class="fig-text">
-          <p class="label fig-no">Fig. 1</p>
-          <h2 id="fig1-title">A Beveridge curve for Thailand, read from online job postings</h2>
-          <p class="fig-lede">
-            Each point is 1 month, from November 2020 to November 2021. Jobseekers per 100 workers run left to right, and vacancies run bottom to top. In the middle of 2021 the points move
-            down and to the right, then turn back.
-          </p>
-          <p class="fig-lede">The dotted lines mark equal tightness: the number of vacancies for each jobseeker.</p>
-          <p class="source fig-source">
-            Source: Lekfuangfu and Lertmethaphat (2025), <a href={beveridge.source.href} rel="noopener">{beveridge.source.label}</a>, {beveridge.where}. Online job platform. Rates use the
-            employed workforce aged 20 to 30 in the Bangkok area as the base. Redrawn.
-          </p>
-          <p class="fig-go">
-            <a class="go" href="/work/beveridge-curve/">Read the case study <Arrow /></a>
-          </p>
-        </div>
-        <div class="fig-plot">
-          <BeveridgeCurve tone="band" id="fig1" />
-        </div>
-      </div>
+  <!-- 02 Publications -->
+  <section class="wrap sec" id="publications" aria-labelledby="pubs-title">
+    <div class="sec-head">
+      <h2 class="sec-label" id="pubs-title">
+        <span class="no">02</span>Publications
+      </h2>
+      <p class="sec-meta">{research.length} pieces</p>
     </div>
+    <PieceRows pieces={research} level={3} />
+    <p class="more">
+      <a class="go quiet" href="/research/">
+        All {research.length} pieces with summaries and citations <Arrow />
+      </a>
+    </p>
   </section>
 
-  <!-- Work -->
-  <section class="work" id="work" aria-labelledby="work-title">
-    <div class="wrap band-grid section">
-      <div class="band-label">
-        <h2 class="label" id="work-title">Work</h2>
-        <p class="small muted band-note">Each case study states the question, my role, the data, the method and the limits.</p>
-      </div>
-      <div class="band-body">
-        <Plates />
-
-        <div class="shorts">
-          {
-            shortEntries.map((s) => (
-              <article class="short">
-                <h3 class="short-title">{s.title}</h3>
-                <p class="muted">{s.text}</p>
-                <p class="label-micro faint">{s.meta.join(" · ")}</p>
-              </article>
-            ))
-          }
-        </div>
-        <p class="more">
-          <a class="go" href="/work/">All work <Arrow /></a>
-        </p>
-      </div>
+  <!-- 03 Other work -->
+  <section class="wrap sec" id="other-work" aria-labelledby="other-title">
+    <div class="sec-head">
+      <h2 class="sec-label" id="other-title">
+        <span class="no">03</span>Other work
+      </h2>
+      <p class="sec-meta">{shortEntries.length} entries</p>
     </div>
-  </section>
-
-  <!-- Research -->
-  <section class="research rule-top" id="research" aria-labelledby="research-title">
-    <div class="wrap band-grid section">
-      <div class="band-label">
-        <h2 class="label" id="research-title">Research</h2>
-        <p class="small muted band-note">
-          The Puey Ungphakorn Institute for Economic Research (PIER) published these {research.length} pieces: {papers.length} Discussion Papers in English, 3 aBRIDGEd articles in Thai and 1 Thai
-          blog post.
-        </p>
-      </div>
-      <div class="band-body">
-        <Ledger pieces={papers} />
-        <p class="more">
-          <a class="go" href="/research/">All {research.length} pieces <Arrow /></a>
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- About -->
-  <section class="about rule-top" id="about" aria-labelledby="about-title">
-    <div class="wrap band-grid section">
-      <div class="band-label">
-        <h2 class="label" id="about-title">About</h2>
-      </div>
-      <div class="band-body">
-        <p class="bio">
-          I worked at the Bank of Thailand from June 2017 to January 2026. As a Senior Economist, I developed and maintained a policy rate projection model. In 2025, I also served as a
-          Visiting Senior Data Scientist at PIER. {site.showCurrentRole && 'In January 2026, I became an Advisor at the BIS Innovation Hub Toronto Centre. '}I hold an M.S. from Columbia University.
-        </p>
-        <table class="seats">
-          <caption class="visually-hidden">Roles and education</caption>
-          <tbody>
-            {
-              shortCareer.filter((r) => site.showCurrentRole || r.role !== 'Advisor').map((r) => (
-                <tr>
-                  <th scope="row">{r.organization.split(',')[0]}</th>
-                  <td>{r.role.split(',')[0]}</td>
-                  <td class="label-micro faint when">{r.period}</td>
-                </tr>
-              ))
-            }
-            <tr>
-              <th scope="row">{education[0].school}</th>
-              <td>{education[0].degree}</td>
-              <td class="label-micro faint when">{education[0].period}</td>
-            </tr>
-          </tbody>
-        </table>
-        <p class="more">
-          <a class="go" href="/about/">More about me <Arrow /></a>
-        </p>
-      </div>
-    </div>
+    <ShortRows level={3} />
+    <p class="more">
+      <a class="go quiet" href="/about/">
+        Roles, education and a short bio <Arrow />
+      </a>
+    </p>
   </section>
 </Base>
 
 <style>
-  /* Hero ----------------------------------------------------------------- */
-  .hero {
-    padding-top: clamp(1.25rem, 0.2rem + 3.6vw, 3.75rem);
+  /* Opening ---------------------------------------------------------------- */
+  .intro {
+    padding-top: clamp(1.5rem, 0.3rem + 5vw, 4.5rem);
+    margin-bottom: clamp(2.25rem, 1.9rem + 1.6vw, 3.25rem);
   }
 
-  .hero-grid {
+  .profile {
     display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--col-gap);
-    align-items: end;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    column-gap: 2.125rem;
+    align-items: start;
   }
 
-  .hero-text {
-    grid-column: 1 / span 8;
-    grid-row: 1;
-    padding-bottom: clamp(1.75rem, 1rem + 2vw, 2.75rem);
+  .portrait {
+    width: 11rem;
+    height: 11rem;
+    margin-top: 0.9rem;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid var(--rule);
+    background: var(--paper-2);
   }
 
-  .hero-portrait {
-    position: relative;
-    grid-column: 9 / -1;
-    grid-row: 1;
-    align-self: end;
-    margin-bottom: clamp(1.75rem, 1rem + 2vw, 2.75rem);
-  }
-
-  .hero-portrait figcaption {
-    position: absolute;
-    right: 0;
-    bottom: -1.5rem;
-    white-space: nowrap;
-    font-size: 0.8125rem;
-    line-height: 1.3;
-    color: var(--ink-3);
-  }
-
-  .seat {
+  .name-row {
     display: flex;
-    align-items: center;
-    gap: 0.9rem;
-    color: var(--ink-2);
-    margin-bottom: clamp(1rem, 0.7rem + 1.2vw, 1.75rem);
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin-bottom: 0.65rem;
   }
 
-  .tick {
-    flex: none;
-    width: 2.125rem;
-    height: 1px;
-    background: currentColor;
+  .name {
+    font-size: var(--fs-name);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.035em;
   }
 
-  .hero-name {
-    display: block;
+  .ledger {
+    margin: 0;
+    border-top: 1px solid var(--rule-strong);
   }
 
-  .display em {
-    display: block;
-    color: var(--accent);
-    font-weight: 300;
-    letter-spacing: -0.036em;
-    padding-bottom: 0.08em;
-  }
-
-  .descriptor {
-    font-size: var(--fs-lede);
-    line-height: 1.4;
-    font-weight: 540;
-    letter-spacing: -0.012em;
-    margin-top: clamp(1.25rem, 0.9rem + 1.3vw, 2rem);
-    max-width: 30em;
-    text-wrap: balance;
-  }
-
-  .creds {
-    margin: clamp(1rem, 0.8rem + 0.8vw, 1.5rem) 0 0;
-    max-width: 41rem;
-    border-top: 1px solid var(--rule);
-  }
-
-  .cred {
+  .lrow {
     display: grid;
-    grid-template-columns: 4.75rem minmax(0, 1fr);
+    grid-template-columns: 16rem minmax(0, 1fr);
     column-gap: 1rem;
     align-items: baseline;
     padding-block: 0.55rem;
     border-bottom: 1px solid var(--rule);
   }
 
-  .cred dt {
-    color: var(--ink-3);
+  .lrow dt {
+    font-size: 0.921875rem;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: -0.008em;
   }
 
-  .cred dd {
+  .lrow dd {
     margin: 0;
+    font-size: 0.921875rem;
+    line-height: 1.4;
+  }
+
+  .lrow dd strong {
+    font-weight: 600;
+  }
+
+  .focus {
+    display: block;
+    margin-top: 0.1rem;
     font-size: var(--fs-small);
     line-height: 1.45;
     color: var(--ink-2);
   }
 
-  .cred dd strong {
-    font-weight: 560;
+  .lrow dt.k {
+    font-family: var(--mono);
+    font-size: var(--fs-micro);
+    font-weight: 400;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .lrow dd.items {
+    font-size: var(--fs-small);
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+
+  .item:not(:last-child)::after {
+    content: '·';
+    margin-inline: 0.55em;
+    color: var(--ink-3);
+  }
+
+  .item-name {
     color: var(--ink);
+    font-weight: 500;
   }
 
-  .hero-links {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem 2.25rem;
-    margin-top: clamp(1.25rem, 1rem + 1vw, 1.875rem);
-    font-size: var(--fs-small);
-  }
-
-  .own {
-    margin-left: auto;
-  }
-
-  /* Proof strip ---------------------------------------------------------- */
-  .proof-list {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    margin: 0;
-  }
-
-  .proof-list li {
-    padding: 1.25rem var(--col-gap) 1.75rem 0;
-    border-right: 1px solid var(--rule);
-  }
-
-  .proof-list li + li {
-    padding-left: var(--col-gap);
-  }
-
-  .proof-list li:last-child {
-    border-right: 0;
-    padding-right: 0;
-  }
-
-  .proof-value {
-    font-family: var(--display);
-    font-size: clamp(2.125rem, 1.3rem + 2.5vw, 3.5rem);
-    font-weight: 300;
-    line-height: 1;
-    letter-spacing: -0.03em;
-    font-variation-settings: 'opsz' 144;
-    margin-top: 0.85rem;
-    white-space: nowrap;
-  }
-
-  .qual {
-    font-style: italic;
-    font-size: 0.42em;
-    letter-spacing: -0.01em;
+  /* Bio */
+  .bio {
+    margin-top: 1.6rem;
     color: var(--ink-2);
-    margin-right: 0.4em;
-    font-variation-settings: 'opsz' 40;
-    font-weight: 380;
+    font-size: 0.921875rem;
+    line-height: 1.65;
   }
 
-  .proof-label {
-    font-size: var(--fs-small);
-    line-height: 1.4;
-    color: var(--ink-2);
-    margin-top: 0.75rem;
-    max-width: 17.5em;
-  }
-
-  .proof .source {
+  .bio p + p {
     margin-top: 0.6rem;
   }
 
-  .disclaimer {
-    padding-block: 0.9rem;
-    border-top: 1px solid var(--rule);
+  .featured a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration-color: var(--ink);
   }
 
-  /* Figure band ---------------------------------------------------------- */
-  .figband {
-    background: var(--band);
-    color: var(--band-ink);
-    margin-top: var(--s-7);
-    padding-block: clamp(3.5rem, 2rem + 6vw, 7rem);
+  .featured a:hover {
+    color: var(--accent);
+    text-decoration-color: currentColor;
   }
 
-  .fig-grid {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--col-gap);
-    row-gap: var(--s-7);
-    align-items: start;
+  .featured :global(svg) {
+    width: 0.58em;
+    height: 0.58em;
+    flex: none;
   }
 
-  .fig-text {
-    grid-column: 1 / span 5;
-    position: sticky;
-    top: var(--s-7);
+  /* Proof strip */
+  .proof {
+    margin-top: 1.75rem;
   }
 
-  .fig-plot {
-    grid-column: 7 / -1;
+  /* Jump links */
+  .jump {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin-top: 1.75rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--rule-strong);
+    font-size: 0.78125rem;
+    line-height: 1.6;
+    color: var(--ink-2);
   }
 
-  .fig-no {
-    color: var(--band-accent);
+  .jump ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.35rem;
+    margin: 0;
   }
 
-  .figband h2 {
-    margin-top: var(--s-4);
-    max-width: 12em;
+  .jump a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.75rem;
+    text-decoration: none;
   }
 
-  .fig-lede {
-    color: var(--band-ink-2);
-    margin-top: var(--s-5);
-    max-width: 30em;
+  .jump a:hover {
+    color: var(--ink);
+    text-decoration: underline;
   }
 
-  .fig-lede + .fig-lede {
-    margin-top: var(--s-3);
-  }
-
-  .fig-source {
-    color: var(--band-ink-2);
-    margin-top: var(--s-6);
-    max-width: 40em;
-    padding-top: var(--s-4);
-    border-top: 1px solid var(--band-rule);
-  }
-
-  .fig-go {
-    margin-top: var(--s-6);
-    font-size: var(--fs-small);
-  }
-
-  .figband a:hover {
-    color: var(--band-accent);
-  }
-
-  .figband :global(:focus-visible) {
-    outline-color: var(--band-accent);
-  }
-
-  /* Work ----------------------------------------------------------------- */
-  .band-label h2.label {
+  .jump-no {
     font-family: var(--mono);
-    letter-spacing: 0.06em;
+    font-size: 0.6875rem;
+    color: var(--ink-3);
+    margin-right: 0.45em;
   }
 
-  .band-note {
-    margin-top: var(--s-4);
-    max-width: 17rem;
+  .own {
+    font-family: var(--mono);
+    font-size: var(--fs-micro);
+    color: var(--ink-3);
   }
 
-  .shorts {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: clamp(1.5rem, 0.5rem + 3vw, 4rem);
-    row-gap: var(--s-6);
-    padding-block: clamp(1.75rem, 1.2rem + 1.8vw, 2.75rem);
-    border-bottom: 1px solid var(--rule);
-  }
-
-  .short-title {
-    font-size: var(--fs-h4);
-    font-family: var(--display);
-    font-weight: 400;
-    letter-spacing: -0.015em;
-    font-variation-settings: 'opsz' 40;
-    font-size: clamp(1.3125rem, 1.2rem + 0.4vw, 1.5rem);
-  }
-
-  .short p {
-    margin-top: 0.7rem;
-    font-size: var(--fs-small);
+  /* Sections ---------------------------------------------------------------- */
+  .rows {
+    margin: 0;
   }
 
   .more {
-    margin-top: var(--s-6);
-    font-size: var(--fs-small);
+    margin-top: 1.1rem;
   }
 
-  /* About ---------------------------------------------------------------- */
-  .bio {
-    font-family: var(--display);
-    font-size: clamp(1.375rem, 1.1rem + 1.15vw, 2rem);
-    font-weight: 320;
-    line-height: 1.3;
-    letter-spacing: -0.018em;
-    font-variation-settings: 'opsz' 60;
-    max-width: 27em;
-    text-wrap: pretty;
+  /* The figure plate under the case studies */
+  .plate {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-areas:
+      'head plot'
+      'body plot';
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(1.5rem, 0.5rem + 3vw, 2.5rem);
+    margin-top: 1.75rem;
+    padding: clamp(1.1rem, 0.7rem + 1.6vw, 1.75rem);
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
   }
 
-  .seats {
-    width: 100%;
-    max-width: 52rem;
-    border-collapse: collapse;
-    margin-top: var(--s-7);
-    border-top: 1px solid var(--ink);
+  .plate-head {
+    grid-area: head;
   }
 
-  .seats th,
-  .seats td {
-    text-align: left;
-    vertical-align: baseline;
-    padding: 0.85rem 1.25rem 0.85rem 0;
-    border-bottom: 1px solid var(--rule);
-    font-weight: 400;
-    font-size: var(--fs-small);
+  .plate-plot {
+    grid-area: plot;
+    min-width: 0;
   }
 
-  .seats th {
-    font-weight: 560;
-    width: 44%;
+  .plate-body {
+    grid-area: body;
+    margin-top: 0.9rem;
   }
 
-  .seats .when {
-    text-align: right;
-    padding-right: 0;
-    white-space: nowrap;
+  .plate-title {
+    margin-top: 0.5rem;
+    font-size: 1.1875rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
   }
 
-  /* Small screens -------------------------------------------------------- */
-  @media (max-width: 56rem) {
-    .hero-grid {
+  .plate-body p {
+    font-size: 0.84375rem;
+    line-height: 1.6;
+    color: var(--ink-2);
+  }
+
+  .plate-body p + p {
+    margin-top: 0.55rem;
+  }
+
+  .plate-body p.source {
+    margin-top: 0.9rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--rule);
+    font-size: var(--fs-micro);
+    color: var(--ink-3);
+  }
+
+  .plate-body p.plate-go {
+    margin-top: 0.9rem;
+  }
+
+  /* Small screens ----------------------------------------------------------- */
+  @media (max-width: 52rem) {
+    .plate {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        'head'
+        'plot'
+        'body';
+    }
+
+    .plate-plot {
+      margin-top: 1rem;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .profile {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 1.1rem;
+    }
+
+    .portrait {
+      width: 9.5rem;
+      height: 9.5rem;
+      margin-top: 0;
+    }
+
+    .name-row {
+      margin-bottom: 0.2rem;
+    }
+
+    .lrow {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 0.1rem;
+      padding-block: 0.7rem;
+    }
+
+    .lrow dt,
+    .lrow dd {
+      font-size: 1rem;
+    }
+
+    .lrow dd.items {
+      font-size: 0.9375rem;
+    }
+
+    .item {
       display: block;
     }
 
-    .hero-text {
-      padding-bottom: var(--s-6);
+    .item + .item {
+      margin-top: 0.2rem;
     }
 
-    /* On small screens the portrait sits at the top right and the name wraps beside it. */
-    .hero-portrait {
-      float: right;
-      width: clamp(6.5rem, 4rem + 13vw, 11rem);
-      margin: -0.35rem -0.4rem 0.25rem 0.75rem;
-      shape-outside: ellipse(50% 50%);
+    .item:not(:last-child)::after {
+      content: none;
     }
 
-    .hero-portrait figcaption {
-      display: none;
+    .bio {
+      font-size: 1rem;
     }
 
-    .own {
-      margin-left: 0;
-      flex-basis: 100%;
+    .plate-body p {
+      font-size: 0.9375rem;
     }
 
-    .proof-list {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .jump {
+      font-size: 0.875rem;
     }
 
-    .proof-list li {
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .proof-list li:nth-child(2n) {
-      border-right: 0;
-      padding-right: 0;
-    }
-
-    .proof-list li:nth-child(2n + 1) {
-      padding-left: 0;
-    }
-
-    .proof-list li:nth-last-child(-n + 2) {
-      border-bottom: 0;
-    }
-
-    .fig-text,
-    .fig-plot {
-      grid-column: 1 / -1;
-      position: static;
-    }
-
-    .shorts {
-      grid-template-columns: 1fr;
-    }
-
-    .seats th,
-    .seats td {
-      display: block;
-      width: auto;
-      border-bottom: 0;
-      padding: 0;
-    }
-
-    .seats tr {
-      display: block;
-      padding-block: 0.85rem;
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .seats .when {
-      text-align: left;
-      margin-top: 0.3rem;
-      white-space: normal;
+    .jump a {
+      min-height: 2.5rem;
     }
   }
 </style>

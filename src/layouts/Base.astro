@@ -11,18 +11,36 @@ interface Props {
   description?: string;
   /** Path of the share image under /og/. */
   image?: string;
+  /** Words that describe the share image. */
+  imageAlt?: string;
+  /** Open Graph type: "website" for lists, "article" for long pages, "profile" for pages about the person. */
+  ogType?: 'website' | 'article' | 'profile';
   noindex?: boolean;
   /** Extra JSON-LD objects for this page. */
   jsonld?: Record<string, unknown>[];
   /** Hide the contact block (used on the 404 page). */
   bare?: boolean;
+  /** The home page brings its own opening block with the name and the links, so the top bar is left out. */
+  home?: boolean;
+  /** Section number in front of "Contact". */
+  contactNo?: string;
 }
 
-const { title, description = site.description, image = '/og/default.png', noindex = false, jsonld = [], bare = false } = Astro.props;
+const {
+  title,
+  description = site.description,
+  image = '/og/default.png',
+  imageAlt = site.portraitAlt,
+  ogType = 'website',
+  noindex = false,
+  jsonld = [],
+  bare = false,
+  home = false,
+  contactNo,
+} = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : site.title;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const imageUrl = new URL(image, site.url).href;
-const isHome = Astro.url.pathname === '/';
 
 const person = {
   '@type': 'Person',
@@ -38,7 +56,7 @@ const person = {
     { '@type': 'CollegeOrUniversity', name: 'Columbia University' },
     { '@type': 'CollegeOrUniversity', name: 'Thammasat University' },
   ],
-  knowsAbout: ['Machine Learning', 'Natural Language Processing', 'Monetary Economics', 'Banking and Finance'],
+  knowsAbout: ['Machine learning', 'Natural language processing', 'Monetary economics', 'Labor economics'],
   sameAs: [site.links.linkedin, site.links.github, site.links.pier],
 };
 const graph = [
@@ -56,31 +74,30 @@ const graph = [
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="author" content={site.name} />
-    <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex" />}
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f4f1e9" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#111614" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0b0d" media="(prefers-color-scheme: dark)" />
 
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap.xml" />
 
-    <meta property="og:type" content={isHome ? 'profile' : 'article'} />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={isHome ? site.shareDescription : description} />
-    <meta property="og:url" content={canonical} />
+    <meta property="og:description" content={title ? description : site.shareDescription} />
+    {!noindex && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={imageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={site.portraitAlt} />
+    <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <Font cssVariable="--font-display" preload />
-    <Font cssVariable="--font-text" preload />
-    <Font cssVariable="--font-mono" />
+    <Font cssVariable="--font-text" preload={[{ style: 'normal' }]} />
+    <Font cssVariable="--font-mono" preload />
     <Font cssVariable="--font-thai" />
 
     <script is:inline>
@@ -99,10 +116,10 @@ const graph = [
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <Header />
-    <main id="main">
+    {!home && <Header contact={!bare} />}
+    <main id="main" tabindex="-1">
       <slot />
     </main>
-    <Footer bare={bare} />
+    <Footer bare={bare} no={contactNo} />
   </body>
 </html>

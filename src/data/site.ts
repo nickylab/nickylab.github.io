@@ -17,24 +17,37 @@ export const site = {
     'Economist who builds machine learning for economic measurement. Case studies and research on job postings, Thailand’s labor market and the Half-Half program.',
   shareDescription: 'Economist who builds machine learning for economic measurement.',
 
-  // Hero
-  statement: 'turns new data into economic indicators.',
-  descriptor: 'Economist who builds machine learning for economic measurement.',
-  seat: {
-    role: 'Advisor',
-    organization: 'BIS Innovation Hub Toronto Centre',
-    focus: 'AI and machine learning for financial supervision and economic research.',
-    place: 'Toronto, Ontario',
-  },
-  // One switch for every mention of the current role (hero, About, roles, program bio, search metadata).
+  // The opening block of the home page.
+  // One switch for every mention of the current role (home page, About, roles, program bio, search metadata).
   // Set it to false to publish the site without naming the current employer.
   showCurrentRole: true,
-
-  // The 3 rows under the hero statement. The first row repeats the wording of the LinkedIn headline and says nothing more about current work.
-  credentials: [
-    { label: 'Now', lead: 'Advisor, BIS Innovation Hub Toronto Centre', text: 'AI and machine learning for financial supervision and economic research.' },
-    { label: 'Before', lead: 'Bank of Thailand, 2017 to 2026', text: 'Policy rate projection model, forecasting and machine learning. Visiting Senior Data Scientist at the Puey Ungphakorn Institute for Economic Research (PIER), 2025 to 2026.' },
-    { label: 'Studied', lead: 'Columbia University', text: 'M.S. in Applied Analytics.' },
+  // The first row repeats the wording of the LinkedIn headline and says nothing more about current work.
+  now: {
+    organization: 'BIS Innovation Hub Toronto Centre',
+    role: 'Advisor',
+    focus: 'AI and machine learning for financial supervision and economic research',
+  },
+  // The rows under it: a name, then a few words about it.
+  ledger: [
+    {
+      label: 'Previously',
+      items: [
+        { name: 'Bank of Thailand', detail: 'Senior Economist' },
+        { name: 'Puey Ungphakorn Institute for Economic Research (PIER)', detail: 'Visiting Senior Data Scientist' },
+      ],
+    },
+    {
+      label: 'Education',
+      items: [
+        { name: 'Columbia University', detail: 'M.S. in Applied Analytics' },
+        { name: 'Thammasat University', detail: 'B.Econ. in Monetary Economics' },
+      ],
+    },
+  ],
+  place: 'Toronto, Ontario',
+  intro: [
+    'I turn new data into economic indicators. I am an economist who builds machine learning for economic measurement.',
+    'My published work with co-authors includes a classifier that sorts Thai job titles into occupation codes, a Beveridge curve for Thailand built from 2 data sources and a profile of about 1.3 million merchants in the Half-Half program.',
   ],
   disclaimerShort: 'Personal website. Views are my own.',
   disclaimerFull:

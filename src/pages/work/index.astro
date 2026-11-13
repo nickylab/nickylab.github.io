@@ -1,82 +1,37 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
-import Plates from '../../components/Plates.astro';
-import { shortEntries } from '../../data/work';
+import CaseRows from '../../components/CaseRows.astro';
+import ShortRows from '../../components/ShortRows.astro';
+import { caseStudies, shortEntries } from '../../data/work';
 ---
 
 <Base title="Work" description="3 case studies on job postings, Thailand’s Beveridge curve and the Half-Half program, each with its question, role, data, method and limits.">
-  <PageHead label="3 case studies, 2 short entries" title="Work" lede="Each case study states the question, my role, the data, the method, the evaluation and the limits. Every result links to its public source." />
+  <PageHead
+    label={`${caseStudies.length} case studies, ${shortEntries.length} short entries`}
+    title="Work"
+    lede="Each case study states the question, my role, the data, the method, the evaluation and the limits. Every result links to its public source."
+  />
 
-  <section class="wrap" aria-labelledby="cases-title">
-    <div class="band-grid">
-      <div class="band-label">
-        <h2 class="label" id="cases-title">Case studies</h2>
-        <p class="small muted note">Built on 2 Discussion Papers and 1 aBRIDGEd article from the Puey Ungphakorn Institute for Economic Research (PIER).</p>
-      </div>
-      <div class="band-body">
-        <Plates level={3} />
-      </div>
+  <section class="wrap sec" aria-labelledby="cases-title">
+    <div class="sec-head">
+      <h2 class="sec-label" id="cases-title">
+        <span class="no">01</span>Case studies
+      </h2>
+      <p class="sec-meta">{caseStudies.length} studies</p>
     </div>
+    <p class="sec-note">Built on 2 Discussion Papers and 1 aBRIDGEd article from the Puey Ungphakorn Institute for Economic Research (PIER).</p>
+    <CaseRows level={3} results />
   </section>
 
-  <section class="wrap section" aria-labelledby="also-title">
-    <div class="band-grid">
-      <div class="band-label">
-        <h2 class="label" id="also-title">Also at the Bank of Thailand</h2>
-        <p class="small muted note">These 2 entries follow the wording of my LinkedIn profile. These 2 entries stay at the level of detail on my LinkedIn profile.</p>
-      </div>
-      <div class="band-body">
-        <div class="shorts rule-top">
-          {
-            shortEntries.map((s) => (
-              <article class="short">
-                <h3 class="short-title">{s.title}</h3>
-                <p class="muted">{s.text}</p>
-                <p class="label-micro faint">{s.meta.join(" · ")}</p>
-              </article>
-            ))
-          }
-        </div>
-      </div>
+  <section class="wrap sec" aria-labelledby="also-title">
+    <div class="sec-head">
+      <h2 class="sec-label" id="also-title">
+        <span class="no">02</span>Also at the Bank of Thailand
+      </h2>
+      <p class="sec-meta">{shortEntries.length} entries</p>
     </div>
+    <p class="sec-note">These 2 entries stay at the level of detail on my LinkedIn profile.</p>
+    <ShortRows level={3} />
   </section>
 </Base>
-
-<style>
-  .note {
-    margin-top: var(--s-4);
-    max-width: 17rem;
-  }
-
-  h2.label {
-    font-family: var(--mono);
-  }
-
-  .shorts {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: clamp(1.5rem, 0.5rem + 3vw, 4rem);
-    row-gap: var(--s-6);
-    padding-top: clamp(1.75rem, 1.2rem + 1.8vw, 2.75rem);
-  }
-
-  .short-title {
-    font-family: var(--display);
-    font-weight: 400;
-    letter-spacing: -0.015em;
-    font-variation-settings: 'opsz' 40;
-    font-size: clamp(1.3125rem, 1.2rem + 0.4vw, 1.5rem);
-  }
-
-  .short p {
-    margin-top: 0.7rem;
-    font-size: var(--fs-small);
-  }
-
-  @media (max-width: 56rem) {
-    .shorts {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>

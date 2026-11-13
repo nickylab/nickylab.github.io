@@ -1,0 +1,109 @@
+---
+// The case studies as ruled rows: what the study is, who wrote the paper, and where it was published.
+import Arrow from './Arrow.astro';
+import { caseStudies } from '../data/work';
+import { research, ME } from '../data/research';
+import { longDate } from '../data/site';
+
+interface Props {
+  /** Heading level for the titles. */
+  level?: 2 | 3;
+  /** Show the 1 sourced result of each study (Work page). */
+  results?: boolean;
+}
+const { level = 3, results = false } = Astro.props;
+const H = `h${level}` as 'h2' | 'h3';
+
+const rows = caseStudies.map((c) => {
+  const piece = research.find((p) => p.id === c.piece)!;
+  const links = piece.links.map((l) => ({
+    href: l.href,
+    text: l.label === 'PDF' ? 'PDF' : l.label === 'Read the paper' ? 'Paper' : `Article${l.note ? ` (${l.note})` : ''}`,
+  }));
+  return { ...c, piece, links, source: piece.kind === 'Discussion Paper' ? `PIER Discussion Paper No. ${piece.number}` : `PIER ${piece.kind}` };
+});
+---
+
+<div class="cols" aria-hidden="true">
+  <span>Title and materials</span>
+  <span>Authors of the paper</span>
+  <span>Source</span>
+</div>
+<ol class="rows" role="list">
+  {
+    rows.map((c) => (
+      <li class="row">
+        <div>
+          <H class="row-title">
+            <a href={`/work/${c.slug}/`}>{c.title}</a>
+            {c.role && <span class="tag solid">{c.role}</span>}
+          </H>
+          <p class="row-desc">{c.deck}</p>
+          {results && (
+            <p class="row-result">
+              <strong class="num">{c.stat.value}</strong> {c.stat.label}.{' '}
+              <span class="source">
+                Source: <a href={c.stat.source.href} rel="noopener">{`${c.stat.source.label}, ${c.stat.where}`}</a>
+              </span>
+            </p>
+          )}
+          <p class="row-links">
+            <a href={`/work/${c.slug}/`} aria-label={`Case study: ${c.title}`}>
+              Case study <Arrow />
+            </a>
+            {c.links.map((l) => (
+              <a href={l.href} rel="noopener" aria-label={`${l.text}: ${c.piece.gloss ?? c.piece.title}`}>
+                {l.text} <Arrow dir="out" />
+              </a>
+            ))}
+          </p>
+        </div>
+        <p class="row-sub">
+          <span class="visually-hidden">Authors of the paper: </span>
+          <Fragment set:html={c.piece.authors.map((a) => (a === ME ? `<strong>${a}</strong>` : a)).join(', ')} />
+        </p>
+        <p class="row-end">
+          <span class="visually-hidden">Source: </span>
+          {c.source}
+          <time class="when" datetime={c.date}>
+            {longDate(c.date)}
+          </time>
+        </p>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .rows {
+    margin: 0;
+  }
+
+  .row-title .tag {
+    margin-left: 0.5rem;
+  }
+
+  .row-sub :global(strong) {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .row-result {
+    margin-top: 0.5rem;
+    max-width: 34rem;
+    font-size: 0.84375rem;
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+
+  .row-result strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  @media (max-width: 40rem) {
+    .row-result {
+      font-size: 0.9375rem;
+    }
+  }
+</style>

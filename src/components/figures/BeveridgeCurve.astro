@@ -7,11 +7,9 @@
 import { beveridge, monthLabel } from '../../data/figures';
 
 interface Props {
-  /** "band" for the dark figure band, "paper" for a figure plate on a light page. */
-  tone?: 'band' | 'paper';
   id?: string;
 }
-const { tone = 'paper', id = 'beveridge' } = Astro.props;
+const { id = 'beveridge' } = Astro.props;
 
 const X = [8.4, 10.9];
 const Y = [4.1, 6.2];
@@ -43,7 +41,7 @@ const say = (p: (typeof pts)[number]) =>
   `${monthLabel(p.month, true)}: job seeker rate ${p.u.toFixed(1)} percent, vacancy rate ${p.v.toFixed(1)} percent, ${p.t.toFixed(2)} vacancies per job seeker.`;
 ---
 
-<figure class:list={['bc', `tone-${tone}`]} data-figure={id}>
+<figure class="bc" data-figure={id}>
   <div class="chart" role="group" aria-labelledby={`${id}-name`} aria-describedby={`${id}-desc`}>
     <p class="visually-hidden" id={`${id}-name`}>Chart: Thailand’s Beveridge curve from 1 online job platform, November 2020 to November 2021</p>
     <p class="visually-hidden" id={`${id}-desc`}>
@@ -322,15 +320,6 @@ const say = (p: (typeof pts)[number]) =>
     container-type: inline-size;
   }
 
-  .bc.tone-band {
-    --fg: var(--band-ink);
-    --fg-2: var(--band-ink-2);
-    --fg-3: var(--band-ink-2);
-    --line: var(--band-rule);
-    --hi: var(--band-accent);
-    --ground: var(--band);
-  }
-
   /* Frame: room at left for the vertical ticks and below for the horizontal ticks. */
   .chart {
     padding-left: 2.125rem;
@@ -396,19 +385,21 @@ const say = (p: (typeof pts)[number]) =>
     stroke: var(--fg);
     stroke-width: 1.5;
     stroke-linecap: round;
-    opacity: 0.62;
+    opacity: 0.5;
   }
 
   .seg.hi {
+    stroke: var(--hi);
     stroke-width: 2.5;
     opacity: 1;
   }
 
   /* Hairlines from the selected point to both axes, drawn under the trace. */
   .guide {
-    stroke: var(--hi);
+    stroke: var(--fg);
     stroke-width: 1;
-    opacity: 0.7;
+    stroke-dasharray: 1 3;
+    opacity: 0.75;
   }
 
   /* Ticks */
@@ -469,8 +460,9 @@ const say = (p: (typeof pts)[number]) =>
     transform: translateY(-50%);
     padding-right: 0;
     text-align: right;
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1.25;
+    color: var(--hi);
   }
 
   .narrow {
@@ -516,9 +508,9 @@ const say = (p: (typeof pts)[number]) =>
   .pt.on::before {
     width: 0.8125rem;
     height: 0.8125rem;
-    background: var(--hi);
-    border-color: var(--hi);
-    box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--hi) 22%, transparent);
+    background: var(--fg);
+    border-color: var(--fg);
+    box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--fg) 16%, transparent);
   }
 
   .pt.on {
@@ -543,11 +535,10 @@ const say = (p: (typeof pts)[number]) =>
   }
 
   .r-month {
-    font-family: var(--display);
-    font-size: 1.5rem;
+    font-size: 1.375rem;
+    font-weight: 600;
     line-height: 1.1;
-    letter-spacing: -0.015em;
-    font-variation-settings: 'opsz' 48;
+    letter-spacing: -0.03em;
   }
 
   .r-pair {
@@ -665,9 +656,14 @@ const say = (p: (typeof pts)[number]) =>
     }
 
     .readout {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(3, auto);
+      justify-content: space-between;
       column-gap: 0.75rem;
       row-gap: 0.85rem;
+    }
+
+    .r-k {
+      letter-spacing: 0.04em;
     }
 
     .r-month {
@@ -703,7 +699,7 @@ const say = (p: (typeof pts)[number]) =>
 
   @media print {
     .bc.armed .seg {
-      opacity: 0.62 !important;
+      opacity: 0.5 !important;
     }
     .bc.armed .seg.hi,
     .bc.armed .notes {

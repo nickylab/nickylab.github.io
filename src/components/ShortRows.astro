@@ -1,0 +1,43 @@
+---
+// Short entries without a case study: what the work was, where and when.
+import { shortEntries } from '../data/work';
+
+interface Props {
+  level?: 2 | 3;
+}
+const { level = 3 } = Astro.props;
+const H = `h${level}` as 'h2' | 'h3';
+---
+
+<div class="cols" aria-hidden="true">
+  <span>Work</span>
+  <span>Where</span>
+  <span>Period</span>
+</div>
+<ol class="rows" role="list">
+  {
+    shortEntries.map((s) => (
+      <li class="row">
+        <div>
+          <H class="row-title">{s.title}</H>
+          <p class="row-desc">{s.text}</p>
+        </div>
+        <p class="row-sub">
+          <span class="visually-hidden">Where: </span>
+          {s.meta[0]}
+        </p>
+        <p class="row-end">
+          <span class="visually-hidden">Period: </span>
+          {s.meta[1]}
+          <span class="when">{s.meta[2]}</span>
+        </p>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .rows {
+    margin: 0;
+  }
+</style>

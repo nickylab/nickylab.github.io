@@ -1,46 +1,73 @@
 ---
 // Share of each occupation group in 3 views of the Thai labor market.
 // Data: PIER Discussion Paper No. 232, Table 1, columns 1, 3 and 5.
+// A real table: the dots are decoration for the eye, and every value is printed at every screen size.
 import { sharesByGroup } from '../../data/figures';
 
 const max = 40;
 const pct = (v: number) => `${((v / max) * 100).toFixed(2)}%`;
 const ticks = [0, 10, 20, 30, 40];
+const legend = [`${sharesByGroup.series[0]}, vacancies`, `${sharesByGroup.series[1]}, vacancies`, `${sharesByGroup.series[2]}, Labour Force Survey`];
 ---
 
 <div class="sd">
   <ul class="legend" role="list" aria-hidden="true">
-    <li><span class="k k0"></span>{sharesByGroup.series[0]}, vacancies</li>
-    <li><span class="k k1"></span>{sharesByGroup.series[1]}, vacancies</li>
-    <li><span class="k k2"></span>{sharesByGroup.series[2]}, Labour Force Survey</li>
+    {
+      legend.map((l, i) => (
+        <li>
+          <span class={`m k${i}`} />
+          {l}
+        </li>
+      ))
+    }
   </ul>
-  <table>
+
+  <div class="scale scale-m" aria-hidden="true">
+    {ticks.map((t) => <span style={`left:${pct(t)}`}>{t}%</span>)}
+  </div>
+
+  <table role="table">
     <caption class="visually-hidden">Share of each occupation group, percent, by data source</caption>
-    <thead>
-      <tr>
-        <th scope="col" class="g">Occupation group</th>
-        <th scope="col" class="plot-h" aria-hidden="true">
+    <thead role="rowgroup">
+      <tr role="row">
+        <th role="columnheader" scope="col" class="g">Occupation group</th>
+        <th class="plot-h" aria-hidden="true">
           <span class="scale">{ticks.map((t) => <span style={`left:${pct(t)}`}>{t}%</span>)}</span>
         </th>
-        {sharesByGroup.series.map((s) => <th scope="col" class="n">{s}</th>)}
+        {
+          sharesByGroup.series.map((s) => (
+            <th role="columnheader" scope="col" class="n">
+              {s}
+            </th>
+          ))
+        }
       </tr>
     </thead>
-    <tbody>
+    <tbody role="rowgroup">
       {
         sharesByGroup.groups.map((g) => {
           const lo = Math.min(...g.values);
           const hi = Math.max(...g.values);
           return (
-            <tr>
-              <th scope="row" class="g">
+            <tr role="row">
+              <th role="rowheader" scope="row" class="g">
                 <span class="code num">{g.code}</span>
                 {g.name}
               </th>
               <td class="plot" aria-hidden="true">
-                <span class="range" style={`left:${pct(lo)};width:${pct(hi - lo)}`} />
-                {g.values.map((v, i) => <span class={`dot k${i}`} style={`left:${pct(v)}`} />)}
+                <span class="track">
+                  <span class="range" style={`left:${pct(lo)};width:${pct(hi - lo)}`} />
+                  <span class="dot k2" style={`left:${pct(g.values[2])}`} />
+                  <span class="dot k1" style={`left:${pct(g.values[1])}`} />
+                  <span class="dot k0" style={`left:${pct(g.values[0])}`} />
+                </span>
               </td>
-              {g.values.map((v) => <td class="n num">{v.toFixed(1)}</td>)}
+              {g.values.map((v, i) => (
+                <td role="cell" class="n num">
+                  <span class={`m k${i}`} aria-hidden="true" />
+                  {v.toFixed(1)}
+                </td>
+              ))}
             </tr>
           );
         })
@@ -53,9 +80,10 @@ const ticks = [0, 10, 20, 30, 40];
   .legend {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4rem 1.5rem;
+    gap: 0.35rem 1.5rem;
     margin: 0 0 1rem;
     font-size: 0.8125rem;
+    line-height: 1.4;
     color: var(--ink-2);
   }
 
@@ -65,28 +93,44 @@ const ticks = [0, 10, 20, 30, 40];
     gap: 0.5rem;
   }
 
-  .k {
-    display: inline-block;
-    width: 0.6875rem;
-    height: 0.6875rem;
-    border-radius: 50%;
+  /* The 3 markers. Each sits in the same 13 px box, so that rows and legend line up.
+     The ring is larger than the dot: when 2 values meet, the dot shows inside the ring. */
+  .m,
+  .dot {
     flex: none;
+    width: 0.8125rem;
+    height: 0.8125rem;
+    position: relative;
   }
 
-  .k0 {
+  .m::before,
+  .dot::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .k0::before {
+    width: 0.5625rem;
+    height: 0.5625rem;
+    border-radius: 50%;
     background: var(--accent);
+    box-shadow: 0 0 0 1.5px var(--paper-2);
   }
 
-  .k1 {
-    background: var(--paper-2);
-    box-shadow: inset 0 0 0 1.5px var(--ink);
+  .k1::before {
+    width: 0.8125rem;
+    height: 0.8125rem;
+    border-radius: 50%;
+    border: 1.5px solid var(--ink);
   }
 
-  .k2 {
-    background: var(--ink-3);
-    border-radius: 0;
+  .k2::before {
     width: 0.1875rem;
-    height: 0.875rem;
+    height: 0.9375rem;
+    background: var(--ink-3);
   }
 
   table {
@@ -96,46 +140,53 @@ const ticks = [0, 10, 20, 30, 40];
 
   th,
   td {
-    padding: 0.5rem 0;
+    padding: 0.4rem 0;
     font-weight: 400;
     text-align: left;
-    border-top: 1px solid var(--rule-2);
+    border-top: 1px solid var(--rule);
     vertical-align: middle;
   }
 
   thead th {
     border-top: 0;
     font-family: var(--mono);
-    font-size: var(--fs-micro);
+    font-size: 0.65625rem;
     letter-spacing: 0.05em;
     text-transform: uppercase;
     color: var(--ink-3);
     vertical-align: bottom;
-    padding-bottom: 0.6rem;
+    padding-bottom: 0.5rem;
   }
 
   .g {
-    width: 30%;
+    width: 29%;
     font-size: var(--fs-small);
     line-height: 1.3;
     padding-right: 0.75rem;
+    color: var(--ink);
+  }
+
+  thead .g {
+    color: var(--ink-3);
   }
 
   .code {
     font-family: var(--mono);
     font-size: var(--fs-micro);
     color: var(--ink-3);
-    margin-right: 0.6rem;
+    margin-right: 0.55rem;
   }
 
   .plot,
   .plot-h {
-    position: relative;
-    width: 34%;
+    width: 35%;
+    padding-inline: 0.9rem;
   }
 
-  .plot {
-    height: 2.25rem;
+  .track {
+    position: relative;
+    display: block;
+    height: 2rem;
     background: linear-gradient(to right, var(--rule) 1px, transparent 1px) 0 0 / 25% 100%;
     border-right: 1px solid var(--rule);
   }
@@ -143,20 +194,21 @@ const ticks = [0, 10, 20, 30, 40];
   .scale {
     position: relative;
     display: block;
-    height: 1em;
+    height: 1.2em;
   }
 
   .scale span {
     position: absolute;
     transform: translateX(-50%);
+    font-family: var(--mono);
+    font-size: 0.65625rem;
+    letter-spacing: 0.03em;
+    color: var(--ink-3);
+    white-space: nowrap;
   }
 
-  .scale span:first-child {
-    transform: none;
-  }
-
-  .scale span:last-child {
-    transform: translateX(-100%);
+  .scale-m {
+    display: none;
   }
 
   .range {
@@ -164,50 +216,102 @@ const ticks = [0, 10, 20, 30, 40];
     top: 50%;
     height: 1px;
     background: var(--ink-3);
+    opacity: 0.7;
   }
 
   .dot {
     position: absolute;
     top: 50%;
     transform: translate(-50%, -50%);
-    width: 0.6875rem;
-    height: 0.6875rem;
-    border-radius: 50%;
-  }
-
-  .dot.k2 {
-    width: 0.1875rem;
-    height: 0.9375rem;
-    border-radius: 0;
   }
 
   .n {
     width: 12%;
     text-align: right;
     font-family: var(--mono);
-    font-size: 0.8125rem;
+    font-size: 0.78125rem;
     padding-left: 0.5rem;
+    color: var(--ink);
   }
 
   thead .n {
-    font-size: var(--fs-micro);
-    line-height: 1.3;
+    font-size: 0.65625rem;
+    line-height: 1.35;
+    color: var(--ink-3);
   }
 
+  tbody .n .m {
+    display: none;
+  }
+
+  /* Narrow boxes: each group becomes a block. The name, then the dots, then the 3 values with their markers. */
   @media (max-width: 44rem) {
-    .n:not(:nth-of-type(1)) {
-      display: none;
+    table,
+    tbody,
+    tbody tr,
+    tbody th,
+    tbody td {
+      display: block;
+      width: auto;
     }
-    thead .n,
+
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    .scale-m {
+      display: block;
+      margin: 0 0.9rem 0.35rem;
+    }
+
+    tbody tr {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 1.25rem;
+      padding-block: 0.65rem 0.7rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    tbody th,
+    tbody td {
+      border-top: 0;
+      padding: 0;
+    }
+
+    tbody .g,
+    tbody .plot {
+      flex: 0 0 100%;
+    }
+
+    tbody .g {
+      font-size: 0.9375rem;
+    }
+
+    tbody .plot {
+      padding-inline: 0.9rem;
+      margin-block: 0.3rem 0.35rem;
+    }
+
+    .track {
+      height: 1.75rem;
+    }
+
     tbody .n {
-      display: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding-left: 0;
+      text-align: left;
+      font-size: 0.8125rem;
     }
-    .g {
-      width: 44%;
-    }
-    .plot,
-    .plot-h {
-      width: 56%;
+
+    tbody .n .m {
+      display: inline-block;
     }
   }
 </style>

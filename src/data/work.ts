@@ -15,6 +15,8 @@ export interface CaseStudy {
   role?: string;
   coauthors: string[];
   language?: string;
+  /** The id of the published piece in research.ts that this case study covers. */
+  piece: string;
   /** The one number shown beside the title on the home page. */
   stat: { value: string; label: string; source: Source; where: string };
 }
@@ -22,6 +24,7 @@ export interface CaseStudy {
 export const caseStudies: CaseStudy[] = [
   {
     slug: 'job-title-classifier',
+    piece: 'dp-228',
     no: '01',
     title: 'Sorting Thai job titles into occupation codes',
     seoTitle: 'Thai job titles into occupation codes',
@@ -39,6 +42,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'beveridge-curve',
+    piece: 'dp-232',
     no: '02',
     title: 'Building Thailand’s Beveridge curve from 2 data sources',
     seoTitle: 'Thailand’s Beveridge curve, 2 sources',
@@ -55,6 +59,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'half-half-payments',
+    piece: 'half-half-merchants',
     no: '03',
     title: 'Informal micro-entrepreneurs seen through the Half-Half program',
     seoTitle: 'Half-Half program: informal merchants',

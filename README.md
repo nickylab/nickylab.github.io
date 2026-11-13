@@ -20,13 +20,13 @@ Open http://localhost:4321/. The page reloads when you save a file.
 npm run build
 ```
 
-`npm run build` writes the finished site to `dist/`. Run it before you push if you changed more than text.
+`npm run build` writes the finished site to `dist/`. Run it before you push if you changed more than text. The build ends with a short pass (`scripts/typography.mjs`) that keeps terms such as "Half-Half" and "5-fold" on 1 line.
 
 ## Where to change things
 
 | To change | Edit this file |
 |---|---|
-| Name, hero line, descriptor, the 3 credential rows, email, links | `src/data/site.ts` |
+| Name, the rows beside the photo, the opening sentences, email, links, the "Updated" date | `src/data/site.ts` |
 | Numbers on the home page, case study titles and decks, short Work entries | `src/data/work.ts` |
 | The publication list | `src/data/research.ts` |
 | Roles and education | `src/data/career.ts` |
@@ -35,7 +35,8 @@ npm run build
 | Text of the About page | `src/pages/about/index.astro` |
 | Colors, type sizes, spacing | `src/styles/global.css` (the tokens at the top) |
 | Share images and icons | `scripts/make-images.mjs`, then `npm run images` |
-| The portrait | Replace `src/assets/portrait/photo.jpg`, then `npm run portrait` |
+| The photo | Replace `src/assets/portrait/photo.jpg` with a square photo of 800 px or more, then `npm run images` |
+| Show or hide the current employer | `showCurrentRole` in `src/data/site.ts` (1 switch for every page) |
 
 ## Add a publication
 
@@ -59,7 +60,8 @@ npm run build
 - Nothing about current work goes beyond the wording of the LinkedIn headline.
 - No employer logos. No "coming soon" items. No empty sections.
 - Thai titles stay in Thai with an English gloss and an "In Thai" tag. The English edition of the Beveridge article is tagged "Machine-translated".
-- The 2 Half-Half demo pages under `public/viz/` use invented values. They carry an "Illustrative figures" note, are hidden from search engines and are not linked from the site.
+- The 2 older Half-Half demo pages used invented values. Their addresses now lead to the Half-Half case study. The demos are kept in the tag `v1-card-grid`.
+- When the text or the data change, change `updated` in `src/data/site.ts`. The footer and the sitemap read it.
 - Writing: American English, plain words, numerals for counts, no em dashes.
 
 ## Folder map
@@ -70,13 +72,13 @@ npm run build
 ├── astro.config.mjs               Site address and fonts
 ├── public/                        Files copied to the site as they are
 │   ├── og/                        Share images (made by npm run images)
-│   ├── viz/                       Older interactive pages, kept at their old addresses
+│   ├── viz/                       Old addresses of 3 interactive pages (they redirect)
 │   ├── research/AB_beveridge/     Old address of the English article (redirects)
 │   └── wip.html                   Old placeholder page (redirects to the home page)
-├── scripts/                       Tools for images and the portrait. Not part of the build.
+├── scripts/                       make-images.mjs (share images, icons) and typography.mjs (last step of the build)
 └── src/
-    ├── assets/                    Fonts and portrait files
-    ├── components/                Header, footer, portrait, charts, lists
+    ├── assets/                    Fonts and the photo
+    ├── components/                Header, links, footer, rows of work and publications, charts
     ├── data/                      All content that repeats across pages
     ├── layouts/                   Page shell and the case study layout
     ├── pages/                     One file per page
@@ -87,8 +89,8 @@ npm run build
 
 | Old address | Now |
 |---|---|
-| `/viz/HH_money_dist.html` | Kept, with a note that the figures are illustrative |
-| `/viz/money_dist_plinko_v2.html` | Kept, with the same note |
+| `/viz/HH_money_dist.html` | Redirects to `/work/half-half-payments/` |
+| `/viz/money_dist_plinko_v2.html` | Redirects to `/work/half-half-payments/` |
 | `/viz/MP_interactive/policy_dashboard.html` | Redirects to `/MP-policy-dashboard/policy_dashboard.html` |
 | `/research/AB_beveridge/abridge-beveridge-curve-en.html` | Redirects to `/research/beveridge-curve-english-edition/` |
 | `/wip.html` | Redirects to the home page |
@@ -115,13 +117,13 @@ git push origin old-site
 
 Choose the `old-site` branch as the Pages source.
 
-## The portrait
+## The look
 
-The portrait on the home page is the photograph in `src/assets/portrait/photo.jpg`, printed as a fine line screen. A small WebGL program draws the lines in the browser at the exact pixel density of the screen. `npm run portrait` prepares 2 files from the photograph: `tone.webp` (the data the program reads) and `linescreen.webp` (a pre-drawn print for browsers without WebGL). The About page and the share images use the photograph as it is.
+The site is 1 centered column on white: Inter for text, Geist Mono for labels, zinc grays and 1 blue. Sections are ruled tables with a numbered head. The home page opens with the photo, the name, the links and a ruled table of roles. All of it follows the tokens at the top of `src/styles/global.css`, in light and in dark.
 
 ## Fonts
 
-Fraunces, Instrument Sans, Geist Mono and Anuphan are open-source fonts under the SIL Open Font License. The files are in `src/assets/fonts/` and are served from the site itself.
+Inter, Geist Mono and Anuphan (Thai) are open-source fonts under the SIL Open Font License. The files are in `src/assets/fonts/` and are served from the site itself.
 
 ## Analytics
 

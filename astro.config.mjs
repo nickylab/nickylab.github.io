@@ -18,26 +18,16 @@ export default defineConfig({
   devToolbar: { enabled: false },
   fonts: [
     {
-      // Display and titles. Variable on weight and optical size.
+      // Reading text, titles and interface.
       provider: fontProviders.local(),
-      name: 'Fraunces',
-      cssVariable: '--font-display',
-      fallbacks: ['Iowan Old Style', 'Palatino Linotype', 'Georgia', 'serif'],
-      options: {
-        variants: [
-          { weight: '100 900', style: 'normal', src: ['./src/assets/fonts/fraunces-latin-opsz-normal.woff2'], unicodeRange: LATIN },
-          { weight: '100 900', style: 'italic', src: ['./src/assets/fonts/fraunces-latin-opsz-italic.woff2'], unicodeRange: LATIN },
-        ],
-      },
-    },
-    {
-      // Reading text and interface.
-      provider: fontProviders.local(),
-      name: 'Instrument Sans',
+      name: 'Inter',
       cssVariable: '--font-text',
       fallbacks: ['Helvetica Neue', 'Arial', 'sans-serif'],
       options: {
-        variants: [{ weight: '400 700', style: 'normal', src: ['./src/assets/fonts/instrument-sans-latin-wght-normal.woff2'], unicodeRange: LATIN }],
+        variants: [
+          { weight: '100 900', style: 'normal', src: ['./src/assets/fonts/inter-latin-wght-normal.woff2'], unicodeRange: LATIN },
+          { weight: '100 900', style: 'italic', src: ['./src/assets/fonts/inter-latin-wght-italic.woff2'], unicodeRange: LATIN },
+        ],
       },
     },
     {

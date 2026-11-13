@@ -27,93 +27,80 @@ const exe = [
 ].find((p) => fs.existsSync(p));
 
 const css = `
-  @font-face { font-family: Fraunces; font-weight: 100 900; font-style: normal; src: url(${file('src/assets/fonts/fraunces-latin-opsz-normal.woff2')}); }
-  @font-face { font-family: Fraunces; font-weight: 100 900; font-style: italic; src: url(${file('src/assets/fonts/fraunces-latin-opsz-italic.woff2')}); }
-  @font-face { font-family: Sans; font-weight: 400 700; src: url(${file('src/assets/fonts/instrument-sans-latin-wght-normal.woff2')}); }
+  @font-face { font-family: Inter; font-weight: 100 900; font-style: normal; src: url(${file('src/assets/fonts/inter-latin-wght-normal.woff2')}); }
   @font-face { font-family: Mono; font-weight: 100 900; src: url(${file('src/assets/fonts/geist-mono-latin-wght-normal.woff2')}); }
   * { box-sizing: border-box; margin: 0; }
   html, body { width: 1200px; height: 630px; }
-  body { background: #f4f1e9; color: #15191b; font-family: Sans; -webkit-font-smoothing: antialiased; padding: 64px 72px; display: grid; }
-  .label { font: 500 20px/1 Mono; letter-spacing: .07em; text-transform: uppercase; color: #454b50; display: flex; align-items: center; gap: 18px; }
-  .label i { width: 44px; height: 1px; background: #454b50; display: block; }
-  .label b { color: #a4401f; font-weight: 500; }
-  .serif { font-family: Fraunces; font-weight: 300; letter-spacing: -0.034em; line-height: .98; font-variation-settings: 'opsz' 144; }
-  .green { color: #1b5644; font-style: italic; }
-  .muted { color: #454b50; }
-  .rule { border-top: 1px solid #15191b; }
+  body { background: #ffffff; color: #09090b; font-family: Inter; -webkit-font-smoothing: antialiased; padding: 68px 76px 60px; display: grid; }
+  .label { font: 500 19px/1 Mono; letter-spacing: .08em; text-transform: uppercase; color: #6b6b75; }
+  .muted { color: #52525b; }
+  .foot { padding-top: 22px; border-top: 2px solid #18181b; display: flex; justify-content: space-between; align-items: baseline; font-size: 25px; font-weight: 600; letter-spacing: -.015em; }
+  .foot span { font: 400 18px/1 Mono; letter-spacing: .04em; color: #6b6b75; }
 `;
 
 const home = `
   <style>${css}
-    body { grid-template-columns: 1fr 300px; column-gap: 56px; grid-template-rows: auto 1fr auto; }
-    .label { grid-column: 1 / -1; }
-    h1 { font-size: 86px; align-self: center; }
-    img { width: 300px; height: 375px; object-fit: cover; object-position: 50% 22%; border-radius: 3px; align-self: center; filter: saturate(.9); }
-    .foot { grid-column: 1 / -1; padding-top: 22px; font-size: 23.5px; white-space: nowrap; font-weight: 520; letter-spacing: -.01em; display: flex; justify-content: space-between; align-items: baseline; }
-    .foot span { font: 400 18px/1 Mono; letter-spacing: .05em; color: #686d71; }
+    body { grid-template-columns: 264px 1fr; column-gap: 60px; grid-template-rows: 1fr auto; align-items: center; }
+    img { width: 264px; height: 264px; object-fit: cover; border-radius: 12px; border: 1px solid #e4e4e7; }
+    h1 { font-size: 78px; font-weight: 500; letter-spacing: -0.04em; line-height: 1.02; margin-top: 20px; }
+    .desc { font-size: 31px; line-height: 1.35; margin-top: 26px; max-width: 20em; letter-spacing: -.01em; }
+    .foot { grid-column: 1 / -1; }
   </style>
-  <p class="label"><i></i>Economist · AI and machine learning</p>
-  <h1 class="serif">Nick Lertmethaphat <span class="green">turns new data into economic&nbsp;indicators.</span></h1>
   <img src="${file('src/assets/portrait/photo.jpg')}" alt="">
-  <p class="foot rule">Economist who builds machine learning for economic measurement.<span>nickylab.github.io</span></p>
+  <div>
+    <p class="label">Economist · Machine learning</p>
+    <h1>Nick Lertmethaphat</h1>
+    <p class="desc muted">Economist who builds machine learning for economic measurement.</p>
+  </div>
+  <p class="foot">Case studies, research and a short bio<span>nickylab.github.io</span></p>
 `;
 
 const study = (no, title, deck) => `
   <style>${css}
     body { grid-template-rows: auto 1fr auto; }
-    h1 { font-size: 78px; align-self: center; max-width: 13.5em; text-wrap: balance; }
-    .deck { font-size: 27px; line-height: 1.35; max-width: 31em; margin-top: 26px; }
-    .foot { padding-top: 22px; font-size: 26px; font-weight: 520; display: flex; justify-content: space-between; align-items: baseline; }
-    .foot span { font: 400 18px/1 Mono; letter-spacing: .05em; color: #686d71; }
+    h1 { font-size: 66px; font-weight: 600; letter-spacing: -0.035em; line-height: 1.06; max-width: 15em; text-wrap: balance; }
+    .deck { font-size: 29px; line-height: 1.4; max-width: 30em; margin-top: 26px; letter-spacing: -.005em; }
+    .nw { white-space: nowrap; }
   </style>
-  <p class="label"><i></i>Case study <b>No. ${no}</b></p>
-  <div style="align-self:center"><h1 class="serif">${title}</h1><p class="deck muted">${deck}</p></div>
-  <p class="foot rule">Nick Lertmethaphat<span>nickylab.github.io</span></p>
+  <p class="label">Case study ${no}</p>
+  <div style="align-self:center"><h1>${title}</h1><p class="deck muted">${deck}</p></div>
+  <p class="foot">Nick Lertmethaphat<span>nickylab.github.io</span></p>
 `;
 
-const page = (title) => `
-  <style>${css}
-    body { grid-template-rows: auto 1fr auto; }
-    h1 { font-size: 150px; align-self: center; }
-    .foot { padding-top: 22px; font-size: 26px; font-weight: 520; display: flex; justify-content: space-between; align-items: baseline; }
-    .foot span { font: 400 18px/1 Mono; letter-spacing: .05em; color: #686d71; }
+// The mark: a white N on near-black. The small icons have rounded corners, and the Apple icon fills its square.
+const icon = (size, round) => `
+  <style>
+    @font-face { font-family: Inter; font-weight: 100 900; src: url(${file('src/assets/fonts/inter-latin-wght-normal.woff2')}); }
+    * { box-sizing: border-box; margin: 0; }
+    html, body { width: ${size}px; height: ${size}px; background: transparent; }
+    div { width: 100%; height: 100%; display: grid; place-items: center; background: #09090b; border-radius: ${round ? Math.round(size * 0.22) : 0}px; }
+    p { font: 700 ${Math.round(size * 0.66)}px/1 Inter; color: #ffffff; letter-spacing: -0.04em; transform: translateY(-${(size * 0.01).toFixed(1)}px); }
   </style>
-  <p class="label"><i></i>Nick Lertmethaphat</p>
-  <h1 class="serif">${title}</h1>
-  <p class="foot rule">Economist who builds machine learning for economic measurement.<span>nickylab.github.io</span></p>
+  <div><p>N</p></div>
 `;
 
-const icon = (size) => `
-  <style>${css}
-    html, body { width: ${size}px; height: ${size}px; }
-    body { padding: 0; place-items: center; background: #15191b; }
-    p { font-family: Fraunces; font-weight: 400; font-size: ${Math.round(size * 0.72)}px; line-height: 1; color: #f4f1e9; font-variation-settings: 'opsz' 144; letter-spacing: -0.04em; transform: translateY(-${(size * 0.035).toFixed(1)}px); }
-    p i { font-style: normal; color: #7fd1b0; }
-  </style>
-  <p>N<i>.</i></p>
-`;
-
+const nw = (s) => `<span class="nw">${s}</span>`;
 const jobs = [
-  ['public/og/default.png', home, 1200, 630],
-  ['public/og/job-title-classifier.png', study('01', 'Sorting Thai job titles into occupation codes', 'A classifier turns hand-written Thai and English job titles into ISCO-08 occupation codes.'), 1200, 630],
-  ['public/og/beveridge-curve.png', study('02', 'Building Thailand’s Beveridge curve from 2 data sources', 'How a Beveridge curve can be built from job-center records and online job portals.'), 1200, 630],
-  ['public/og/half-half-payments.png', study('03', 'Informal micro-entrepreneurs seen through the Half-Half program', 'What payment records show about the merchants of Thailand’s Half-Half program.'), 1200, 630],
-  ['public/favicon-32.png', icon(32), 32, 32],
-  ['public/favicon-192.png', icon(192), 192, 192],
-  ['public/apple-touch-icon.png', icon(180), 180, 180],
+  ['public/og/default.png', home, 1200, 630, false],
+  ['public/og/job-title-classifier.png', study('01', 'Sorting Thai job titles into occupation codes', `A classifier turns hand-written Thai and English job titles into ${nw('ISCO-08')} occupation codes.`), 1200, 630, false],
+  ['public/og/beveridge-curve.png', study('02', 'Building Thailand’s Beveridge curve from 2 data sources', 'How a Beveridge curve can be built from job-center records and online job platforms.'), 1200, 630, false],
+  ['public/og/half-half-payments.png', study('03', `Informal micro-entrepreneurs seen through the ${nw('Half-Half')} program`, `What payment records show about the merchants of Thailand’s ${nw('Half-Half')} program.`), 1200, 630, false],
+  ['public/favicon-32.png', icon(32, true), 32, 32, true],
+  ['public/favicon-192.png', icon(192, true), 192, 192, true],
+  ['public/apple-touch-icon.png', icon(180, false), 180, 180, false],
 ];
 
 const browser = await chromium.launch({ executablePath: exe, headless: true });
 const tmp = path.join(root, '.astro', 'og-tmp.html');
 fs.mkdirSync(path.dirname(tmp), { recursive: true });
-for (const [out, html, w, h] of jobs) {
+for (const [out, html, w, h, clear] of jobs) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
   const p = await ctx.newPage();
   fs.writeFileSync(tmp, `<!doctype html><meta charset="utf-8">${html}`);
   await p.goto(pathToFileURL(tmp).href);
   await p.evaluate(() => document.fonts.ready);
   fs.mkdirSync(path.dirname(path.join(root, out)), { recursive: true });
-  await p.screenshot({ path: path.join(root, out), type: 'png' });
+  await p.screenshot({ path: path.join(root, out), type: 'png', omitBackground: clear });
   await ctx.close();
   console.log('wrote', out);
 }
@@ -121,3 +108,20 @@ await browser.close();
 fs.rmSync(tmp, { force: true });
 fs.copyFileSync(path.join(root, 'src/assets/portrait/photo.jpg'), path.join(root, 'public/og/portrait.jpg'));
 console.log('wrote public/og/portrait.jpg');
+
+// favicon.ico: the 32 px PNG inside an ICO container, for browsers and crawlers that ask for /favicon.ico.
+const png = fs.readFileSync(path.join(root, 'public/favicon-32.png'));
+const head = Buffer.alloc(22);
+head.writeUInt16LE(0, 0); // reserved
+head.writeUInt16LE(1, 2); // type: icon
+head.writeUInt16LE(1, 4); // 1 image
+head.writeUInt8(32, 6); // width
+head.writeUInt8(32, 7); // height
+head.writeUInt8(0, 8); // colors
+head.writeUInt8(0, 9); // reserved
+head.writeUInt16LE(1, 10); // planes
+head.writeUInt16LE(32, 12); // bits per pixel
+head.writeUInt32LE(png.length, 14); // size of the image data
+head.writeUInt32LE(22, 18); // offset of the image data
+fs.writeFileSync(path.join(root, 'public/favicon.ico'), Buffer.concat([head, png]));
+console.log('wrote public/favicon.ico');

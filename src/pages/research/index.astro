@@ -1,58 +1,58 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
-import Ledger from '../../components/Ledger.astro';
-import { research } from '../../data/research';
+import PieceRows from '../../components/PieceRows.astro';
+import Arrow from '../../components/Arrow.astro';
+import { research, ME } from '../../data/research';
 import { site } from '../../data/site';
 
-const papers = research.filter((p) => p.kind === 'Discussion Paper');
-const jsonld = papers.map((p) => ({
-  '@type': 'ScholarlyArticle',
+// One structured record for each piece, in the published author order.
+const jsonld = research.map((p) => ({
+  '@type': p.kind === 'Blog' ? 'Article' : 'ScholarlyArticle',
   headline: p.title,
   name: p.title,
+  ...(p.gloss ? { alternativeHeadline: p.gloss } : {}),
   datePublished: p.date,
-  inLanguage: 'en',
+  inLanguage: p.titleLang,
   url: p.links[0].href,
-  author: p.authors.map((a) => (a === 'Nuttapol Lertmethaphat' ? { '@id': `${site.url}/#person` } : { '@type': 'Person', name: a })),
+  author: p.authors.map((a) => (a === ME ? { '@id': `${site.url}/#person` } : { '@type': 'Person', name: a })),
   publisher: { '@type': 'Organization', name: 'Puey Ungphakorn Institute for Economic Research' },
-  isPartOf: { '@type': 'PublicationIssue', name: `PIER Discussion Paper No. ${p.number}` },
+  ...(p.number ? { isPartOf: { '@type': 'PublicationIssue', name: `PIER Discussion Paper No. ${p.number}` } } : {}),
 }));
 ---
 
-<Base title="Research" description="6 published pieces on job postings, the Beveridge curve, the Half-Half program and generative AI: 2 PIER Discussion Papers in English, 3 aBRIDGEd articles and 1 blog post in Thai." jsonld={jsonld}>
-  <PageHead label={`${research.length} pieces, newest first`} title="Research" lede={`The list has ${research.length} pieces and the newest is at the top. They are 2 Discussion Papers in English, and 3 aBRIDGEd articles and 1 blog post in Thai.`} />
+<Base
+  title="Research"
+  description="6 published pieces on job postings, the Beveridge curve, the Half-Half program and generative AI: 2 PIER Discussion Papers in English, 3 aBRIDGEd articles and 1 blog post in Thai."
+  jsonld={jsonld}
+>
+  <PageHead
+    label={`${research.length} pieces, newest first`}
+    title="Research"
+    lede={`The list has ${research.length} pieces and the newest is at the top. They are 2 Discussion Papers in English, and 3 aBRIDGEd articles and 1 blog post in Thai.`}
+  />
 
-  <section class="wrap section-b" aria-label="Published pieces">
-    <div class="band-grid">
-      <div class="band-label">
-        <p class="label">Published by PIER</p>
-        <p class="small muted note">
-          The Puey Ungphakorn Institute for Economic Research (PIER) has published my work under the name <strong>Nuttapol Lertmethaphat</strong>.
-        </p>
-        <p class="small muted note">Discussion Papers are the institute’s numbered research papers. aBRIDGEd articles explain research in plain language, in Thai.</p>
-        <p class="small note">
-          <a href={site.links.pier} rel="noopener">Publications at PIER</a>
-        </p>
-      </div>
-      <div class="band-body">
-        <Ledger pieces={research} full />
-      </div>
+  <section class="wrap sec" aria-labelledby="pier-title">
+    <div class="sec-head">
+      <h2 class="sec-label" id="pier-title">Published by PIER</h2>
+      <p class="sec-meta">{research.length} pieces</p>
     </div>
+    <p class="sec-note">
+      The Puey Ungphakorn Institute for Economic Research (PIER) has published my work under the name <strong>Nuttapol Lertmethaphat</strong>. Discussion Papers are the institute’s numbered
+      research papers. aBRIDGEd articles explain research in plain language, in Thai.
+    </p>
+    <p class="sec-note">
+      <a class="go quiet" href={site.links.pier} rel="noopener">
+        Publications at PIER <Arrow dir="out" />
+      </a>
+    </p>
+    <PieceRows pieces={research} level={3} full />
   </section>
 </Base>
 
 <style>
-  .section-b {
-    padding-bottom: var(--section);
-  }
-
-  .note {
-    margin-top: var(--s-4);
-    max-width: 17rem;
-  }
-
-  .note strong {
-    font-weight: 560;
+  .sec-note strong {
+    font-weight: 600;
     color: var(--ink);
   }
 </style>
